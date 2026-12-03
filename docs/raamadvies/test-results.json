@@ -1,0 +1,123 @@
+{
+  "browser": "Chromium",
+  "checks": [
+    {
+      "name": "partial-cheap",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "full-renovation",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "walls-extra",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "noise",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "heat-screens",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "condensation-unknown",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "wood",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "steel-security",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "rental",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "unknown",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "insulated-cheap",
+      "width": 390,
+      "status": "PASS"
+    },
+    {
+      "name": "partial-cheap",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "full-renovation",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "walls-extra",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "noise",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "heat-screens",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "condensation-unknown",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "wood",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "steel-security",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "rental",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "unknown",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "insulated-cheap",
+      "width": 1440,
+      "status": "PASS"
+    },
+    {
+      "name": "keyboard, focus, max-three, pruning, skip, edit, numbers",
+      "status": "PASS"
+    },
+    {
+      "name": "regional grant, VAT, VME, access, current glazing, sale EPC, C/D",
+      "status": "PASS"
+    }
+  ]
+}

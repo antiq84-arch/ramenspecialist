@@ -1,0 +1,11 @@
+{
+  "name": "raamadvies-audit-tests",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "playwright": "1.51.1"
+  }
+}
