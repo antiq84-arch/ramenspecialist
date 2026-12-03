@@ -1,0 +1,156 @@
+[
+  {
+    "number": 1,
+    "question": "Voor wie vernieuwt u de woning?",
+    "hint": "Kies wat het best past.",
+    "multiple": false,
+    "options": [
+      "Voor mezelf of mijn gezin",
+      "Voor langdurige verhuur",
+      "Voor vakantieverhuur",
+      "Om te verkopen"
+    ]
+  },
+  {
+    "number": 2,
+    "question": "Wat voor woning is het?",
+    "hint": "De woning helpt ons uw situatie beter te begrijpen.",
+    "multiple": false,
+    "options": [
+      "Vrijstaande woning",
+      "Halfopen bebouwing",
+      "Rijwoning",
+      "Appartement"
+    ]
+  },
+  {
+    "number": 3,
+    "question": "Welke werken plant u?",
+    "hint": "Meerdere antwoorden mogelijk.",
+    "multiple": true,
+    "options": [
+      "Ramen en deuren vervangen",
+      "Dak vernieuwen of isoleren",
+      "Muren isoleren",
+      "Vloer isoleren",
+      "Nieuwe verwarming of warmtepomp",
+      "Zonnepanelen",
+      "Nieuwbouw"
+    ]
+  },
+  {
+    "number": 4,
+    "question": "Wat is er nu al geïsoleerd?",
+    "hint": "Kies wat u weet. Twijfelt u? Dat mag.",
+    "multiple": true,
+    "options": [
+      "Dak",
+      "Alle buitenmuren",
+      "Een deel van de buitenmuren",
+      "Vloer",
+      "Nog niets",
+      "Ik weet het niet"
+    ]
+  },
+  {
+    "number": 5,
+    "question": "Wat wilt u vooral verbeteren?",
+    "hint": "Meerdere antwoorden mogelijk.",
+    "multiple": true,
+    "options": [
+      "Minder koude en tocht",
+      "Minder stookkosten / beter EPC",
+      "Minder straatlawaai",
+      "Minder hitte in de zomer",
+      "Condens of schimmel aanpakken",
+      "Veiliger wonen",
+      "Uitzicht en gebruiksgemak"
+    ]
+  },
+  {
+    "number": 6,
+    "question": "Hoe kijkt u naar het budget?",
+    "hint": "Zo stemmen we het advies af op wat voor u telt.",
+    "multiple": false,
+    "options": [
+      "Zo laag mogelijke aankoopprijs",
+      "Balans tussen prijs en praktisch voordeel",
+      "Extra investeren in comfort en isolatie",
+      "Ik heb een vast budget",
+      "Ik weet het nog niet"
+    ]
+  },
+  {
+    "number": 7,
+    "question": "Welk materiaal overweegt u?",
+    "hint": "U hoeft nog geen definitieve keuze te maken.",
+    "multiple": false,
+    "options": [
+      "PVC",
+      "Aluminium",
+      "Hout",
+      "Staal",
+      "Ik wil advies"
+    ]
+  },
+  {
+    "number": 8,
+    "question": "Wat wilt u vervangen?",
+    "hint": "Meerdere antwoorden mogelijk. Geef hieronder de aantallen die u al weet.",
+    "multiple": true,
+    "options": [
+      "Gewone ramen",
+      "Grote vaste ramen",
+      "Schuiframen",
+      "Buiten- of voordeuren"
+    ]
+  },
+  {
+    "number": 9,
+    "question": "Welke zonwering overweegt u?",
+    "hint": "Zonwering houdt de zon buiten voordat de kamer opwarmt.",
+    "multiple": false,
+    "options": [
+      "Rolluiken",
+      "Screens",
+      "Er is al buitenzonwering",
+      "Ik wil advies",
+      "Geen zonwering"
+    ]
+  },
+  {
+    "number": 10,
+    "question": "Hoe komt er nu verse lucht binnen?",
+    "hint": "Kies wat het dichtst bij uw situatie ligt.",
+    "multiple": false,
+    "options": [
+      "We zetten de ramen open",
+      "Via roosters in ramen of muren",
+      "Ventilator voert lucht af; verse lucht komt via roosters",
+      "Een systeem voert lucht aan én af",
+      "Ik weet het niet"
+    ]
+  },
+  {
+    "number": 11,
+    "question": "Is er glas dicht bij de vloer?",
+    "hint": "Bijvoorbeeld glazen deuren, een laag raam of een groot raam tot aan de vloer.",
+    "multiple": false,
+    "options": [
+      "Ja",
+      "Nee",
+      "Ik weet het niet"
+    ]
+  },
+  {
+    "number": 12,
+    "question": "Wilt u de mogelijkheden voor een premie bekijken?",
+    "hint": "We kunnen aangeven wat nog nagekeken moet worden.",
+    "multiple": false,
+    "options": [
+      "Ja, ik wil een premie aanvragen",
+      "Ik wil weten wat mogelijk is",
+      "Nee"
+    ]
+  }
+]
