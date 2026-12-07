@@ -1,21 +1,16 @@
 (() => {
-  const dynamic = {
-    nl:{add:'+ Voeg toe',reference:'richtmaat',one:'element',many:'elementen',less:'Eén minder',more:'Eén meer',count:'Aantal',toProperty:'Naar woning →',calculate:'Bereken →',result:'Resultaat',calculating:'Richtprijs wordt berekend',priceUnavailable:'Richtprijs tijdelijk niet beschikbaar',firstNameRequired:'Vul uw voornaam in.',invalidPostcode:'Vul een geldige Belgische postcode in (1000–9999).',postcodeTooLong:'Een Belgische postcode bestaat uit precies 4 cijfers.',unavailable:'Nog niet beschikbaar',notConnected:'De beveiligde prijsverbinding wordt nog gekoppeld. Uw keuzes zijn bewaard; er wordt geen verzonnen prijs getoond.',temporary:'Tijdelijk niet beschikbaar',serviceError:'De prijsservice reageert niet. Probeer opnieuw of vraag een gratis opmeting aan.',manual:'We controleren enkele technische punten persoonlijk na de opmeting.',standard:'Uw richtprijs is berekend met standaard referentiematen.',testEstimate:'Testprijs voor controle van de calculator. Dit is nog geen commerciële offerte.',testEmailUnavailable:'Testmodus: de PDF-email wordt pas actief na aansluiting van n8n.',contactInvalid:'Vul uw telefoonnummer en een geldig e-mailadres in.',crmMissing:'De CRM-verbinding wordt nog gekoppeld. Uw gegevens zijn niet verzonden.',received:'Berekening verzonden ✓',sendError:'Verzenden is tijdelijk niet gelukt. Probeer opnieuw.',vat6:'6% btw onder voorbehoud',vat21:'21% btw',double:'dubbel',triple:'driedubbel'},
-    fr:{add:'+ Ajouter',reference:'dimension indicative',one:'élément',many:'éléments',less:'Un en moins',more:'Un en plus',count:'Quantité',toProperty:'Vers le logement →',calculate:'Calculer →',result:'Résultat',calculating:'Calcul de l’estimation',priceUnavailable:'Estimation temporairement indisponible',firstNameRequired:'Saisissez votre prénom.',invalidPostcode:'Saisissez un code postal belge valide (1000–9999).',postcodeTooLong:'Un code postal belge comporte exactement 4 chiffres.',unavailable:'Pas encore disponible',notConnected:'La connexion sécurisée au service de prix est en cours. Vos choix sont conservés et aucun prix fictif n’est affiché.',temporary:'Temporairement indisponible',serviceError:'Le service de prix ne répond pas. Réessayez ou demandez un mesurage gratuit.',manual:'Nous vérifierons personnellement certains points techniques après le mesurage.',standard:'Votre estimation utilise des dimensions de référence standard.',testEstimate:'Prix de test destiné au contrôle du calculateur. Il ne s’agit pas encore d’une offre commerciale.',testEmailUnavailable:'Mode test : l’envoi du PDF sera activé après la connexion à n8n.',contactInvalid:'Saisissez votre numéro de téléphone et une adresse e-mail valide.',crmMissing:'La connexion CRM est en cours. Vos données n’ont pas été envoyées.',received:'Estimation envoyée ✓',sendError:'L’envoi a temporairement échoué. Réessayez.',vat6:'TVA 6 % sous réserve',vat21:'TVA 21 %',double:'double',triple:'triple'},
-    en:{add:'+ Add',reference:'reference size',one:'element',many:'elements',less:'One fewer',more:'One more',count:'Quantity',toProperty:'To property →',calculate:'Calculate →',result:'Result',calculating:'Estimate is being calculated',priceUnavailable:'Estimate temporarily unavailable',firstNameRequired:'Enter your first name.',invalidPostcode:'Enter a valid Belgian postcode (1000–9999).',postcodeTooLong:'A Belgian postcode must contain exactly 4 digits.',unavailable:'Not yet available',notConnected:'The secure pricing connection is still being set up. Your choices are saved and no invented price is shown.',temporary:'Temporarily unavailable',serviceError:'The pricing service is not responding. Try again or request a free measurement.',manual:'We will personally check several technical points after measurement.',standard:'Your estimate uses standard reference dimensions.',testEstimate:'Test price for checking the calculator. This is not yet a commercial quotation.',testEmailUnavailable:'Test mode: PDF email delivery will be enabled after n8n is connected.',contactInvalid:'Enter your phone number and a valid email address.',crmMissing:'The CRM connection is still being set up. Your details were not sent.',received:'Estimate sent ✓',sendError:'Sending failed temporarily. Please try again.',vat6:'6% VAT subject to approval',vat21:'21% VAT',double:'double',triple:'triple'}
+  // Single source of truth: localization/{nl,fr,en}.json → generated assets/i18n/snelleprijs.js (window.RS_SP_I18N).
+  const data = window.RS_SP_I18N || { nl: { dyn: {}, product: {}, text: {} } };
+  const languages = ['nl', 'fr', 'en'];
+  const routeLanguage = location.pathname.split('/').filter(Boolean)[0];
+  let language = languages.includes(routeLanguage) ? routeLanguage : 'nl';
+  const pick = (section, key) => data[language]?.[section]?.[key] ?? data.nl?.[section]?.[key];
+  window.rsT = (key, fallback = '') => pick('dyn', key) ?? fallback;
+  window.rsProductName = id => pick('product', id) ?? id;
+  window.rsText = source => data[language]?.text?.[source] ?? source;
+  window.rsLanguage = () => language;
+  window.rsSetLanguage = lang => {
+    // locale-runtime.js dispatches rs:languagechange right after this call.
+    language = languages.includes(lang) ? lang : 'nl';
   };
-  Object.assign(dynamic.nl,{emailRequired:'Vul een geldig e-mailadres in.',phoneRequired:'Vul een geldig telefoonnummer in.'});
-  Object.assign(dynamic.fr,{emailRequired:'Saisissez une adresse e-mail valide.',phoneRequired:'Saisissez un numéro de téléphone valide.'});
-  Object.assign(dynamic.en,{emailRequired:'Enter a valid email address.',phoneRequired:'Enter a valid phone number.'});
-  const products={
-    nl:{fixed:'Vast raam',tilt_turn:'Draai-kiepraam',two_sash:'Dubbel draai-kiepraam',three_sash:'Driedelig draai-kiepraam',panoramic_fixed:'Panoramisch vast raam',sliding:'Schuifraam',door:'Buitendeur',garage:'Sectionale garagepoort'},
-    fr:{fixed:'Fenêtre fixe',tilt_turn:'Fenêtre oscillo-battante',two_sash:'Fenêtre oscillo-battante à deux ouvrants',three_sash:'Fenêtre oscillo-battante à trois parties',panoramic_fixed:'Fenêtre panoramique fixe',sliding:'Baie coulissante',door:'Porte extérieure',garage:'Porte de garage sectionnelle'},
-    en:{fixed:'Fixed window',tilt_turn:'Tilt-and-turn window',two_sash:'Double tilt-and-turn window',three_sash:'Triple tilt-and-turn window',panoramic_fixed:'Panoramic fixed window',sliding:'Sliding window',door:'Exterior door',garage:'Sectional garage door'}
-  };
-  const routeLanguage=location.pathname.split('/').filter(Boolean)[0];
-  let language=['nl','fr','en'].includes(routeLanguage)?routeLanguage:'nl';
-  window.rsT=(key,fallback='')=>dynamic[language]?.[key]||dynamic.nl[key]||fallback;
-  window.rsProductName=id=>products[language]?.[id]||products.nl[id]||id;
-  window.rsLanguage=()=>language;
-  window.rsSetLanguage=lang=>{language=['nl','fr','en'].includes(lang)?lang:'nl';document.dispatchEvent(new CustomEvent('rs:languagechange'));};
 })();

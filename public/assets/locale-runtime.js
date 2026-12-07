@@ -145,7 +145,14 @@
 
   function addSwitcher() {
     const host = document.querySelector('#nav, header .nav, header .wrap, header .topbar, header .hdr-right, .page') || document.body;
-    if (!host || document.querySelector('.rs-language-switch')) return;
+    const existing = document.querySelector('.rs-language-switch');
+    if (existing) {
+      // Generated statically (works without JS); move it into the preferred header slot if there is one.
+      if (host && !host.matches('.page') && host !== document.body && existing.parentElement !== host) host.append(existing);
+      updateSwitcher(languageFromPath());
+      return;
+    }
+    if (!host) return;
     const nav = document.createElement('nav');
     nav.className = 'rs-language-switch';
     nav.setAttribute('aria-label', 'Language');
@@ -153,7 +160,9 @@
     nav.innerHTML = languageCodes.map(code => `<a href="${routes.pages[pageForPath()].routes[code]}" hreflang="${routes.languages[code].hreflang}" lang="${routes.languages[code].htmlLang}" aria-label="${accessibleNames[code]}" data-rs-language="${code}">${code.toUpperCase()}</a>`).join('');
     if (host.matches('.page')) host.prepend(nav);
     else host.append(nav);
+    if (document.getElementById('rs-language-switch-style')) { updateSwitcher(languageFromPath()); return; }
     const style = document.createElement('style');
+    style.id = 'rs-language-switch-style';
     style.textContent = '.rs-language-switch{display:inline-flex;align-items:center;gap:3px;margin-inline-start:8px;flex:none}.rs-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:42px;padding:0 7px;border-radius:8px;color:inherit;text-decoration:none;font:700 .82rem/1 system-ui,sans-serif}.rs-language-switch a[aria-current=page]{background:#e7efe9;color:#315f4b}.rs-language-switch a:focus-visible{outline:3px solid #234838;outline-offset:2px}@media(max-width:620px){.rs-language-switch{gap:0;margin-inline-start:4px}.rs-language-switch a{min-width:34px;min-height:40px;padding-inline:4px}}';
     document.head.append(style);
     updateSwitcher(languageFromPath());
@@ -207,12 +216,12 @@
 
   async function start() {
     try {
-      [routes, dictionaries] = await Promise.all([
-        fetch('/assets/locale-routes.json').then(response => { if (!response.ok) throw new Error('Route list unavailable'); return response.json(); }),
-        fetch('/assets/locale-dictionaries.json').then(response => { if (!response.ok) throw new Error('Translations unavailable'); return response.json(); })
-      ]);
+      routes = await fetch('/assets/locale-routes.json').then(response => { if (!response.ok) throw new Error('Route list unavailable'); return response.json(); });
       const pageKey = pageForPath();
       currentGroup = groupForPage(pageKey);
+      // One small dictionary per page group instead of every page in every language.
+      const groupDictionary = await fetch(`/assets/i18n/${currentGroup}.json`).then(response => { if (!response.ok) throw new Error('Translations unavailable'); return response.json(); });
+      dictionaries = Object.fromEntries(languageCodes.map(code => [code, { [currentGroup]: groupDictionary[code] || {} }]));
       addSwitcher();
       const currentLanguage = languageFromPath();
       window.rsTranslate = (source, params = {}) => translateValue(source, params, languageFromPath());

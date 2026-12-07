@@ -60,3 +60,16 @@
 - Cookies: `rs-language` (localStorage) і sessionStorage уже використовуються — їх треба перелічити.
 - Граматика й правопис NL: «Ons optimaal voorstel» → «Ons optimale voorstel»; «Anthraciet» → «Antraciet»; «stulp/stulpen» у конфігураторі → «vleugel(s)».
 - Внутрішні тексти, видимі клієнту: «Voor lancering juridisch laten controleren», «Google reviews worden gekoppeld…», «Raam Configurator v2».
+
+## Оновлення (claude/site-i18n-a-fixes)
+- Вихідні сторінки перенесено з `public/` у `localization/src/`. У `public/` лишаються лише згенеровані сторінки, тож Cloudflare Pages більше не підставляє стару NL-головну замість відсутніх адрес.
+- Генератор (`node scripts/generate-locales.mjs`) тепер створює:
+  - `public/404.html` і `public/{nl,fr,en}/404.html`;
+  - `public/robots.txt`;
+  - `public/sitemap.xml` (лише сторінки, відкриті для індексації, з alternates);
+  - словники `public/assets/i18n/<група>.json`;
+  - `public/assets/i18n/snelleprijs.js` (тексти Snelle Prijs з тих самих `localization/*.json`).
+- Перемикач мов є в статичному HTML (працює без JS). Runtime тільки переносить його в шапку й перехоплює клік.
+- `og:title`, `og:description` і `twitter:*` локалізовано. На сторінках без іконки додано `favicon.svg`.
+- Snelle Prijs: старі словники прибрано, тексти беруться через `rsT` / `rsText` / `rsProductName`, ціни форматуються через `Intl.NumberFormat` (EUR, за мовою).
+- Домен у `routes.json` → `origin` (зараз `https://www.ramenspecialist.com`). Після рішення www/apex — змінити цей один рядок і перегенерувати.

@@ -8,37 +8,37 @@
   },
   "pages": {
     "home": {
-      "source": "public/index.html",
+      "source": "localization/src/index.html",
       "routes": { "nl": "/nl/", "fr": "/fr/", "en": "/en/" },
       "indexable": true
     },
     "quickPrice": {
-      "source": "public/snelleprijs.html",
+      "source": "localization/src/snelleprijs.html",
       "routes": { "nl": "/nl/snelleprijs/", "fr": "/fr/prix-rapide/", "en": "/en/quick-price/" },
       "indexable": true
     },
     "quoteCheck": {
-      "source": "public/offerte-vergelijker.html",
+      "source": "localization/src/offerte-vergelijker.html",
       "routes": { "nl": "/nl/offertecheck/", "fr": "/fr/verification-devis/", "en": "/en/quote-check/" },
       "indexable": true
     },
     "configurator": {
-      "source": "public/configurator.html",
+      "source": "localization/src/configurator.html",
       "routes": { "nl": "/nl/configurator/", "fr": "/fr/configurateur/", "en": "/en/configurator/" },
       "indexable": false
     },
     "privacy": {
-      "source": "public/privacy.html",
+      "source": "localization/src/privacy.html",
       "routes": { "nl": "/nl/privacy/", "fr": "/fr/confidentialite/", "en": "/en/privacy/" },
       "indexable": false
     },
     "cookies": {
-      "source": "public/cookies.html",
+      "source": "localization/src/cookies.html",
       "routes": { "nl": "/nl/cookies/", "fr": "/fr/cookies/", "en": "/en/cookies/" },
       "indexable": false
     },
     "terms": {
-      "source": "public/algemene-voorwaarden.html",
+      "source": "localization/src/algemene-voorwaarden.html",
       "routes": { "nl": "/nl/algemene-voorwaarden/", "fr": "/fr/conditions-generales/", "en": "/en/terms/" },
       "indexable": false
     }

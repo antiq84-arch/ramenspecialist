@@ -529,7 +529,7 @@
   "Transparant opgenomen": "Repris de manière transparente"
  },
  "configurator": {
-    "Stulp 1 — kies openingstype": "Ouvrant 1 — choisissez le type d’ouverture",
+  "Stulp 1 — kies openingstype": "Ouvrant 1 — choisissez le type d’ouverture",
   "RamenSpecialist — Configurator": "RamenSpecialist — Configurateur",
   "Ramen": "Châssis",
   "Specialist": "Specialist",
@@ -736,5 +736,13 @@
   "Dit is nog geen definitieve contracttekst. De goedgekeurde voorwaarden worden hier vóór publicatie geplaatst.": "Ce n'est pas encore un texte contractuel définitif. Les conditions approuvées seront publiées ici avant la mise en ligne.",
   "Onderneming: A.F. Arthub BV — BTW BE 0803.940.651.": "Entreprise : A.F. Arthub BV — TVA BE 0803.940.651.",
   "De bindende prijs, technische specificaties, betalingstermijnen, uitvoering, garanties en bijzondere voorwaarden staan steeds in de individuele offerte en opdrachtbevestiging. Deze pagina vervangt die documenten niet.": "Le prix contraignant, les spécifications techniques, les délais de paiement, l'exécution, les garanties et les conditions particulières figurent toujours dans le devis individuel et la confirmation de commande. Cette page ne remplace pas ces documents."
+ },
+ "common": {
+  "Pagina niet gevonden": "Page introuvable",
+  "Deze pagina bestaat niet (meer). Kies hieronder waar u verder wilt.": "Cette page n'existe pas (ou plus). Choisissez ci-dessous où continuer.",
+  "Naar de startpagina": "Vers la page d'accueil",
+  "Bereken een richtprijs met Snelle Prijs": "Calculer un prix indicatif avec Snelle Prijs",
+  "Laat uw offertes nakijken met OfferteCheck": "Faire vérifier vos devis avec OfferteCheck",
+  "Taal": "Langue"
  }
 }
