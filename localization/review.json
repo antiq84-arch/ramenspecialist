@@ -1,0 +1,287 @@
+{
+ "review": [
+  {
+   "page": "index",
+   "nl": "🇧🇪 Belgische plaatsing · Heldere offerte · 10 jaar garantie",
+   "note": "Garantietermijn bevestigen (10 jaar, voorwaarden)"
+  },
+  {
+   "page": "index",
+   "nl": "Vrijblijvend · Geen verkoopdruk · Antwoord binnen 24 uur",
+   "note": "Antwoordtermijn 24 uur bevestigen (ook weekend?)"
+  },
+  {
+   "page": "index",
+   "nl": "10 jaar garantie",
+   "note": "Garantie bevestigen"
+  },
+  {
+   "page": "index",
+   "nl": "6% btw bij renovatie",
+   "note": "Btw: enkel neutraal; voorwaarden te controleren"
+  },
+  {
+   "page": "index",
+   "nl": "Upload 1–3 offertes en vergelijk prijs én volledige samenstelling.",
+   "note": "NL zegt 1–3, OfferteCheck accepteert 5: aantal gelijktrekken"
+  },
+  {
+   "page": "index",
+   "nl": "Anthraciet raam als optimale prijs-kwaliteitoplossing",
+   "note": "NL-spelling: 'Antraciet raam als optimale prijs-kwaliteitsoplossing'"
+  },
+  {
+   "page": "index",
+   "nl": "Gratis analyse van 1–3 offertes · Bedrijfsnamen worden niet getoond",
+   "note": "1–3 vs 5; en 'Bedrijfsnamen worden niet getoond' klopt niet met OfferteCheck (toont bestandsnaam als label)"
+  },
+  {
+   "page": "index",
+   "nl": "Ons optimaal voorstel",
+   "note": "NL-grammatica: 'Ons optimale voorstel'"
+  },
+  {
+   "page": "index",
+   "nl": "Illustratief voorbeeld: «Ons optimaal voorstel» toont een voorbeeldconfiguratie, geen gegarandeerd resultaat.",
+   "note": "NL-grammatica: 'Ons optimale voorstel'"
+  },
+  {
+   "page": "index",
+   "nl": "PVC · anthraciet · isolerende beglazing",
+   "note": "NL-spelling: 'antraciet'"
+  },
+  {
+   "page": "index",
+   "nl": "10 jaar garantie op ramen",
+   "note": "Garantie bevestigen"
+  },
+  {
+   "page": "index",
+   "nl": "5 jaar op glas, beslag en plaatsingswerken",
+   "note": "Garantie bevestigen"
+  },
+  {
+   "page": "index",
+   "nl": "Google reviews worden gekoppeld zodra het bedrijfsprofiel en de reviewlink zijn bevestigd.",
+   "note": "Interne tekst zichtbaar voor klanten — overwegen te verbergen"
+  },
+  {
+   "page": "index",
+   "nl": "Premies en 6% btw bij renovatie",
+   "note": "Neutraal houden; voorwaarden te controleren"
+  },
+  {
+   "page": "index",
+   "nl": "Bij renovatiewerken kan 6% btw gelden wanneer aan de wettelijke voorwaarden is voldaan. Anders geldt doorgaans 21%.",
+   "note": "Btw-tekst: bevestigen met officiële bron"
+  },
+  {
+   "page": "index",
+   "nl": "10 jaar op ramen en 5 jaar op glas, beslag en plaatsingswerken, binnen de toepasselijke garantievoorwaarden.",
+   "note": "Garantie bevestigen"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Prijsniveau",
+   "note": "Wordt verwijderd volgens beslissing Budget/Optimaal (aparte taak)"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Meer warmte- en geluidscomfort",
+   "note": "Claim 'geluidscomfort' bij driedubbel glas is niet automatisch waar; overwegen: 'Meer warmtecomfort'"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "RamenSpecialist mag mijn contactgegevens en projectvoorkeuren gebruiken voor gepersonaliseerde advertenties en om vergelijkbare doelgroepen te maken via advertentieplatformen zoals Meta en Google. Ik kan deze toestemming altijd intrekken.",
+   "note": "Afgesproken: geen advertentie-toestemming in calculator (v2). Tekst wordt waarschijnlijk verwijderd"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Renovatie · 6%",
+   "note": "Btw: neutraal, voorwaarden te controleren"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Privéwoning ouder dan 10 jaar, onder wettelijke voorwaarden",
+   "note": "Btw-voorwaarden bevestigen met officiële bron"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Stuur mijn berekening als PDF",
+   "note": "Knop verstuurt e-mail met PDF; label ev. 'Mail mij mijn berekening (PDF)'"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "Testmodus: de PDF-email wordt pas actief na aansluiting van n8n.",
+   "note": "Klanttekst noemt 'n8n' — intern; NL vervangen door 'na aansluiting'"
+  },
+  {
+   "page": "snelleprijs",
+   "nl": "De CRM-verbinding wordt nog gekoppeld. Uw gegevens zijn niet verzonden.",
+   "note": "Klanttekst noemt 'CRM' — intern; NL ev. 'De verbinding is nog niet actief.'"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Franse versie volgt",
+   "note": "Tooltip verwijderen zodra FR/EN live zijn"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Engelse versie volgt",
+   "note": "Tooltip verwijderen zodra FR/EN live zijn"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Ik bevestig dat deze offertes voor mij bestemd zijn en dat ik ze voor deze vergelijking mag uploaden. Ik vraag RamenSpecialist om de documenten automatisch te analyseren en het resultaat per e-mail te bezorgen.",
+   "note": "'automatisch' + 'per e-mail' botst met afspraak: eerste rapporten handmatig nagekeken vóór verzending"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Objectieve vergelijking",
+   "note": "'Objectief' terwijl eigen voorstel in laatste kolom staat — claim heroverwegen"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Anthraciet raam met MDF-afwerking aan drie dagkanten en een aparte vensterbank",
+   "note": "NL-spelling: 'Antraciet'"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Indicatief vanaf €45 per lopende meter",
+   "note": "Prijs — niet wijzigen; bedrag bevestigen"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Vliegenraam in een anthraciet raam",
+   "note": "NL-spelling: 'antraciet'"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Verwijder {name}",
+   "note": "Nieuw: de '×'-knop heeft nu geen aria-label — toevoegen"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "De analyseverbinding is nog niet aangesloten. Open de testlink met ?demo=1.",
+   "note": "Klanttekst verwijst naar ?demo=1 — verwijderen (afspraak: geen demo-links voor klanten)"
+  },
+  {
+   "page": "offertecheck",
+   "nl": "Ons optimaal voorstel",
+   "note": "NL-grammatica: 'Ons optimale voorstel' (ook inconsistent met kop)"
+  },
+  {
+   "page": "configurator",
+   "nl": "Raam Configurator v2",
+   "note": "Interne versienaam — verbergen voor klanten"
+  },
+  {
+   "page": "configurator",
+   "nl": "Aantal stulpen",
+   "note": "NL-term: 'stulp' is vakjargon voor middenaansluiting zonder stijl; bedoeld is 'vleugels' → NL 'Aantal vleugels'"
+  },
+  {
+   "page": "configurator",
+   "nl": "Openingstype per stulp",
+   "note": "NL: 'per vleugel'"
+  },
+  {
+   "page": "configurator",
+   "nl": "＋ Toevoegen aan bestelling",
+   "note": "'Bestelling' suggereert bestellen; voor klanten liever 'aanvraag' / 'demande' / 'request'"
+  },
+  {
+   "page": "configurator",
+   "nl": "Bestelling",
+   "note": "Zie opmerking 'bestelling'"
+  },
+  {
+   "page": "configurator",
+   "nl": "Inbraakwerend ±3 min — vereist door verzekeraar",
+   "note": "Claim 'vereist door verzekeraar' niet algemeen waar; NL ev. 'vaak gevraagd door verzekeraars'"
+  },
+  {
+   "page": "configurator",
+   "nl": "Hoge beveiliging ±5 min — banken, juweliers",
+   "note": "Doelgroep-claim bevestigen"
+  },
+  {
+   "page": "configurator",
+   "nl": "✅ Specificatie ontvangen! Onze adviseur neemt binnen 24u contact op.",
+   "note": "24u-belofte bevestigen; tool gebruikt alert()/confirm() — vervangen door eigen dialoog"
+  },
+  {
+   "page": "legal",
+   "nl": "Voor lancering juridisch laten controleren.",
+   "note": "Interne opmerking zichtbaar op live pagina"
+  },
+  {
+   "page": "legal",
+   "nl": "Deze tekst beschrijft de datastroom van de calculator, maar vervangt geen advies van een Belgische privacyjurist.",
+   "note": "Interne opmerking"
+  },
+  {
+   "page": "legal",
+   "nl": "Verwerkingsverantwoordelijke: A.F. Arthub BV, BTW BE 0803.940.651.",
+   "note": "Maatschappelijke zetel/adres ontbreekt — toevoegen (feit te bevestigen)"
+  },
+  {
+   "page": "legal",
+   "nl": "Wanneer u de calculator gebruikt, verwerken wij uw naam, contactgegevens, postcode, projectkeuzes, taal en herkomst van de aanvraag om uw berekening te bewaren, uw aanvraag te behandelen, een afspraak of offerte voor te bereiden en noodzakelijke vragen telefonisch of per e-mail te verduidelijken. Een onvoltooide aanvraag kan als cold lead in ons CRM worden bewaard zodat wij de door u gestarte berekening kunnen opvolgen.",
+   "note": "Feit bevestigen: worden onvoltooide aanvragen écht opgeslagen? Rechtsgrond ontbreekt. OfferteCheck (bestanden, AI/OpenAI) wordt niet beschreven"
+  },
+  {
+   "page": "legal",
+   "nl": "Alleen wanneer u hiervoor het afzonderlijke optionele vakje aanvinkt, mogen wij uw contactgegevens en projectvoorkeuren gebruiken voor gepersonaliseerde reclame en voor het maken van vergelijkbare doelgroepen. Hiervoor kunnen gehashte contactkenmerken en doelgroepinformatie worden aangeboden aan advertentieplatformen zoals Meta en Google. Het platform probeert deze gegevens te koppelen aan een bestaand account en kan op basis daarvan een aangepaste of vergelijkbare doelgroep vormen. Deze toestemming is niet nodig om een prijsberekening of PDF te ontvangen en kan altijd worden ingetrokken.",
+   "note": "Afgesproken (07.12): geen contactgegevens naar advertentieplatformen en geen advertentie-vinkje in calculator — paragraaf klopt niet meer met v2"
+  },
+  {
+   "page": "legal",
+   "nl": "Advertentiecookies of pixels worden pas geplaatst nadat u daarvoor afzonderlijk toestemming hebt gegeven via de cookie-instellingen. Een toestemming voor doelgroepen in de calculator vervangt dus geen toestemming voor niet-essentiële cookies.",
+   "note": "Er bestaan nog geen cookie-instellingen op de site — bevestigen"
+  },
+  {
+   "page": "legal",
+   "nl": "Technische dienstverleners die het formulier, de automatisering, e-mail of ons CRM ondersteunen, verwerken gegevens uitsluitend in onze opdracht. Gegevens worden alleen met een zelfstandige uitvoeringspartner gedeeld wanneer u daarvoor afzonderlijk toestemming geeft of wanneer dit later noodzakelijk wordt voor een door u gevraagde uitvoering en u daarover vooraf bent geïnformeerd. Wij verkopen geen contactgegevens.",
+   "note": "Dienstverleners niet bij naam/land (Cloudflare, Monday, n8n-host, e-mail, OpenAI); doorgifte buiten EU niet vermeld"
+  },
+  {
+   "page": "legal",
+   "nl": "Onvoltooide calculatoraanvragen worden maximaal 90 dagen bewaard. Voltooide aanvragen en offertes worden maximaal 24 maanden bewaard, tenzij een langere wettelijke of contractuele bewaartermijn geldt. Bewijs van een marketingtoestemming wordt bewaard zolang die toestemming wordt gebruikt en gedurende de noodzakelijke bewijsperiode daarna. Na intrekking stoppen wij toekomstig gebruik voor dat doel.",
+   "note": "Termijnen 90 d / 24 m bevestigen; geüploade offertes (OfferteCheck) ontbreken"
+  },
+  {
+   "page": "legal",
+   "nl": "U kunt toestemming altijd intrekken via het bovenstaande e-mailadres. Dit heeft geen invloed op verwerking die vóór de intrekking rechtmatig plaatsvond. U kunt ook bezwaar maken tegen direct marketing en vragen om inzage, verbetering, verwijdering, beperking of overdracht van uw gegevens. Een bezwaar tegen direct marketing wordt steeds gerespecteerd.",
+   "note": "Recht op klacht bij de Gegevensbeschermingsautoriteit ontbreekt"
+  },
+  {
+   "page": "legal",
+   "nl": "De homepage gebruikt lokaal gehoste lettertypes en iconen en stuurt daarvoor geen verzoek naar Google Fonts of een icon-CDN.",
+   "note": "Technisch bevestigen per pagina (ook snelleprijs/offertecheck)"
+  },
+  {
+   "page": "legal",
+   "nl": "Functionele opslag die strikt nodig is voor een gekozen taal of formulierstatus wordt hier vóór lancering gespecificeerd. Niet-noodzakelijke analyse- of marketingcookies mogen pas na toestemming worden geplaatst.",
+   "note": "Feitelijk: localStorage 'rs-language' en sessionStorage worden al gebruikt — opsommen"
+  }
+ ],
+ "notes": {
+  "snelleprijs": [
+   "snellerprijs-i18n.js bevat verouderde sleutels die niet meer in snelleprijs.html staan (o.a. 'Stel uw project', 'Muggenschermen', 'Inbouwrolluik', 'Ik heb het … gelezen', 'Naam', 'Telefoon', 'Bewaar uw berekening en vraag een gratis opmeting aan'): opruimen.",
+   "Bestaande FR gebruikt 'fenêtres' en 'Estimation rapide' als titel: vervangen door 'châssis' en productnaam 'Snelle Prijs' (redactionele beslissing).",
+   "Bestaande FR/EN noemt richtprijs 'estimation/estimate'; hier consequent 'prix indicatif / indicative price'.",
+   "De NL-zin 'Stel uw ramenproject samen' is gesplitst in twee elementen; FR/EN-volgorde wijkt af — beter één string met <span> als markup in de vertaling."
+  ],
+  "offertecheck": [
+   "Hardcoded metadata.language:'nl' → document.documentElement.lang gebruiken.",
+   "Demo-waarden ('76 mm · 2 dichtingen', '€ 12.480 incl. btw', 'p. 2' …) zijn synthetisch; geen vertaling nodig buiten demo, wel getallennotatie per taal (FR '0,6', EN '0.6').",
+   "Deze staging-versie wijkt af van de afgesproken v2 (voornaam/postcode verplicht, automatische analyse, demo-hint): eerst functioneel gelijktrekken, dan vertalen."
+  ],
+  "configurator": [
+   "De interne spec-tekst ('🪟 RAAM SPECIFICATIE…') gaat naar het team; die hoeft niet vertaald te worden — taal van de klant als veld meesturen.",
+   "Afgesproken: configurator voorlopig niet actief, plaat 'In ontwikkeling'. Prioriteit: enkel de plaat vertalen; volledige tool later.",
+   "Staging configurator.html heeft geen noindex; live wel. Noindex behouden zolang 'in ontwikkeling'."
+  ]
+ }
+}
