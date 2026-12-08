@@ -1620,6 +1620,14 @@
         if (active && active !== document.body && document.contains(active)) active.focus({ preventScroll: true });
       });
       prune();
+      // FR/EN: keep the quiz hidden until the translations are loaded, so Dutch text never flashes.
+      if (!/^nl/i.test(document.documentElement.lang) && typeof window.rsTranslate !== "function") {
+        const pending = [quiz, document.getElementById("preset")].filter(Boolean);
+        pending.forEach((el) => { el.style.visibility = "hidden"; });
+        const reveal = () => pending.forEach((el) => { el.style.visibility = ""; });
+        document.addEventListener("rs:languagechange", reveal, { once: true });
+        setTimeout(reveal, 3000);
+      }
       renderStep();
     </script>
   </body>

@@ -609,7 +609,7 @@
       <span><!--rs-i18n:VXcgd29uaW5nLiBVdyBwcmlvcml0ZWl0ZW4u-->Votre logement. Vos priorités.</span>
     <nav class="rs-language-switch" data-rs-position="top" aria-label="Choix de la langue"><a href="/nl/raamadvies/" lang="nl-BE" hreflang="nl-BE" data-rs-language="nl">NL</a><a href="/fr/conseil-fenetres/" lang="fr-BE" hreflang="fr-BE" data-rs-language="fr" aria-current="page">FR</a><a href="/en/window-advice/" lang="en" hreflang="en" data-rs-language="en">EN</a></nav></header>
     <main class="wrap">
-      <div class="eyebrow"><!--rs-i18n:UGVyc29vbmxpamsgcmFhbWFkdmllcw-->Conseil châssis personnalisé</div>
+      <div class="eyebrow"><!--rs-i18n:UGVyc29vbmxpamsgcmFhbWFkdmllcw-->Conseil personnalisé pour vos châssis</div>
       <h1><!--rs-i18n:V2Vsa2UgcmFtZW4gcGFzc2VuIGJpaiB1dyB3b25pbmc_-->Quels châssis conviennent à votre habitation ?</h1>
       <p class="intro"><!--rs-i18n:MTIgdnJhZ2VuIG92ZXIgdXcgd29uaW5nIGVuIHV3IHdlbnNlbi4gVSBrcmlqZ3QgZWVuIGVlcnN0ZSBhZHZpZXMsCiAgICAgICAgem9uZGVyIHZha2tlbm5pcyBub2RpZyB0ZSBoZWJiZW4u-->
         12 questions sur votre logement et vos besoins. Recevez un premier conseil, sans connaissances techniques.
@@ -1629,6 +1629,14 @@
         if (active && active !== document.body && document.contains(active)) active.focus({ preventScroll: true });
       });
       prune();
+      // FR/EN: keep the quiz hidden until the translations are loaded, so Dutch text never flashes.
+      if (!/^nl/i.test(document.documentElement.lang) && typeof window.rsTranslate !== "function") {
+        const pending = [quiz, document.getElementById("preset")].filter(Boolean);
+        pending.forEach((el) => { el.style.visibility = "hidden"; });
+        const reveal = () => pending.forEach((el) => { el.style.visibility = ""; });
+        document.addEventListener("rs:languagechange", reveal, { once: true });
+        setTimeout(reveal, 3000);
+      }
       renderStep();
     </script>
   <a class="rs-whatsapp" href="https://wa.me/32485950740" target="_blank" rel="noopener noreferrer" aria-label="Contactez-nous sur WhatsApp"><span aria-hidden="true">◉</span> WhatsApp</a>

@@ -790,7 +790,7 @@
   },
   "raamadvies": {
     "Raamadvies — RamenSpecialist": "Conseil châssis — RamenSpecialist",
-    "Persoonlijk raamadvies": "Conseil châssis personnalisé",
+    "Persoonlijk raamadvies": "Conseil personnalisé pour vos châssis",
     "Welke ramen passen bij uw woning?": "Quels châssis conviennent à votre habitation ?",
     "12 vragen over uw woning en uw wensen. U krijgt een eerste advies, zonder vakkennis nodig te hebben.": "12 questions sur votre logement et vos besoins. Recevez un premier conseil, sans connaissances techniques.",
     "Uw woning. Uw prioriteiten.": "Votre logement. Vos priorités.",
@@ -1139,7 +1139,8 @@
     "Vul een heel getal van 0 of meer in.": "Indiquez un nombre entier égal ou supérieur à 0.",
     "Voortgang": "Progression",
     "Uw advies in vijf punten": "Votre conseil en cinq points",
-    "Wijzig: {title}": "Modifier : {title}"
+    "Wijzig: {title}": "Modifier : {title}",
+    "Ja": "Oui"
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Portes sectionnelles",
