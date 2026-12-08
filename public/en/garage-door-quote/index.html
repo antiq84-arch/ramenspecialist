@@ -115,9 +115,9 @@
           <p class="gq-hint"><!--rs-i18n:SGV0IHN5c3RlZW0gaGFuZ3QgYWYgdmFuIGRlIHJ1aW10ZSByb25kIGRlIG9wZW5pbmcuIFR3aWpmZWx0IHU_IExhYXQgb25zIGtpZXplbi4-->The system depends on the space around the opening. Not sure? Let us choose.</p>
           <div class="gq-options gq-options-4">
             <label class="gq-opt"><input type="radio" name="system" value="auto" checked><span><!--rs-i18n:TGFhdCBvbnMga2llemVu-->Let us choose</span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="T"><span><!--rs-i18n:RC1HQVRFIFQ-->D-GATE T<small><!--rs-i18n:VHJla3ZlcmVuIGxhbmdzIGRlIHppamthbnRlbg-->Tension springs along the sides</small></span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="U"><span><!--rs-i18n:RC1HQVRFIFU-->D-GATE U<small><!--rs-i18n:VG9yc2lldmVlciB2b29yYWFu-->Torsion spring at the front</small></span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="B"><span><!--rs-i18n:RC1HQVRFIEI-->D-GATE B<small><!--rs-i18n:VG9yc2lldmVlciBhY2h0ZXJhYW4-->Rear torsion spring</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="T"><span><!--rs-i18n:VHJla3ZlcmVu-->Extension springs<small><!--rs-i18n:TGFuZ3MgZGUgemlqa2FudGVu-->Along the sides</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="U"><span><!--rs-i18n:VG9yc2lldmVlciB2b29yYWFu-->Torsion spring at the front<small><!--rs-i18n:SW4gZGUgcnVpbXRlIGJvdmVuIGRlIG9wZW5pbmc-->In the space above the opening</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="B"><span><!--rs-i18n:VG9yc2lldmVlciBhY2h0ZXJhYW4-->Rear torsion spring<small><!--rs-i18n:QWNodGVyYWFuIG9uZGVyIGhldCBwbGFmb25k-->At the back under the ceiling</small></span></label>
           </div>
           <div class="gq-advice" id="systemAdvice" aria-live="polite"></div>
         </fieldset>
@@ -126,7 +126,7 @@
           <p class="gq-label"><!--rs-i18n:RGlrdGU-->Thickness</p>
           <div class="gq-options">
             <label class="gq-opt"><input type="radio" name="thickness" value="40" checked><span><!--rs-i18n:NDAgbW0-->40 mm<small><!--rs-i18n:TWVlc3RlIGtsZXVyZW4gZW4gb3B0aWVz-->Most colours and options</small></span></label>
-            <label class="gq-opt"><input type="radio" name="thickness" value="60"><span><!--rs-i18n:NjAgbW0-->60 mm<small><!--rs-i18n:RW5rZWwgYmlqIEQtR0FURSBV-->D-GATE U only</small></span></label>
+            <label class="gq-opt"><input type="radio" name="thickness" value="60"><span><!--rs-i18n:NjAgbW0-->60 mm<small><!--rs-i18n:TmlldCBiaWogZWxrIHN5c3RlZW0-->Not with every system</small></span></label>
           </div>
           <p class="gq-label"><!--rs-i18n:UmliYmVscw-->Ribs</p>
           <div class="gq-options gq-options-3">
@@ -231,7 +231,7 @@
     const ONLY40 = ["9016", "9005", "dm9005", "dm7039"];
     const LABELS = {
       situation: { new: "Nieuwe garagepoort", replace: "Bestaande poort vervangen" },
-      system: { auto: "Laat ons kiezen", T: "D-GATE T", U: "D-GATE U", B: "D-GATE B" },
+      system: { auto: "Laat ons kiezen", T: "Trekveren", U: "Torsieveer vooraan", B: "Torsieveer achteraan" },
       ribs: { F: "Zonder ribbels", L: "Lage ribbels", V: "Hoge ribbels" },
       colour: { "9016": "RAL 9016 wit*", "9005": "RAL 9005 zwart*", "7016": "RAL 7016 antracietgrijs", dm9005: "RAL 9005 Deep Mat*", dm7016: "RAL 7016 Deep Mat", dm7039: "RAL 7039 Deep Mat*", "golden-oak": "Gouden eik", walnut: "Noten", "turner-oak": "Turner Oak", "anthracite-foil": "Antraciet", "ulti-matt": "Antraciet Ulti-Matt", ral: "RAL-kleur naar keuze" },
       inside: { "9010": "Wit (RAL 9010)", ral: "RAL-kleur naar keuze" },
@@ -281,9 +281,9 @@
       const ok = fits();
       if (ok === null) msgs.system.push(["info", tr("Vul breedte en hoogte in voor een eerste advies.")]);
       else if (!ok.length) msgs.system.push(["warn", tr("Met deze maten past geen standaardsysteem. We zoeken samen een oplossing.")]);
-      else msgs.system.push(["ok", tr("Op basis van uw maten passen: {list}.", { list: ok.map((k) => "D-GATE " + k).join(", ") })]);
-      if (ok && ["T", "U", "B"].includes(system) && !ok.includes(system)) msgs.system.push(["warn", tr("D-GATE {s} past mogelijk niet bij uw maten. We controleren dit bij de opmeting.", { s: system })]);
-      if (thick === "60" && (system === "T" || system === "B")) msgs.system.push(["warn", tr("Panelen van 60 mm zijn enkel mogelijk bij D-GATE U.")]);
+      else msgs.system.push(["ok", tr("Op basis van uw maten passen: {list}.", { list: ok.map((k) => tr(LABELS.system[k])).join(", ") })]);
+      if (ok && ["T", "U", "B"].includes(system) && !ok.includes(system)) msgs.system.push(["warn", tr("Het gekozen systeem past mogelijk niet bij uw maten. We controleren dit bij de opmeting.")]);
+      if (thick === "60" && (system === "T" || system === "B")) msgs.system.push(["warn", tr("Panelen van 60 mm zijn niet bij elk systeem mogelijk. We controleren dit in uw voorstel.")]);
       if (thick === "60" && ONLY40.includes(colour)) msgs.system.push(["warn", tr("Deze kleur is enkel mogelijk bij panelen van 40 mm.")]);
       if (thick === "60" && drive === "manual") msgs.drive.push(["warn", tr("Manuele bediening is enkel mogelijk bij panelen van 40 mm.")]);
       const paint = (id, list) => { document.getElementById(id).innerHTML = list.map(([t, m]) => `<p class="gq-msg gq-${t}">${esc(m)}</p>`).join(""); };

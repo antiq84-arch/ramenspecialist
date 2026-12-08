@@ -38,7 +38,7 @@ if (!text(contact.name)) throw new Error('Name is required');
 if (!text(contact.email) && !text(contact.phone)) throw new Error('Email or phone is required');
 
 const G = {
-  system: { auto: 'Laat ons kiezen', T: 'D-GATE T (trekveren zijkant)', U: 'D-GATE U (torsieveer vooraan)', B: 'D-GATE B (torsieveer achteraan)' },
+  system: { auto: 'Laat ons kiezen', T: 'Trekveren (zijkant)', U: 'Torsieveer vooraan', B: 'Torsieveer achteraan' },
   ribs: { F: 'zonder ribbels', L: 'lage ribbels', V: 'hoge ribbels' },
   colour: { '9016': 'RAL 9016 wit', '9005': 'RAL 9005 zwart', '7016': 'RAL 7016 antraciet', dm9005: 'RAL 9005 Deep Mat', dm7016: 'RAL 7016 Deep Mat', dm7039: 'RAL 7039 Deep Mat', 'golden-oak': 'Gouden eik', walnut: 'Noten', 'turner-oak': 'Turner Oak', 'anthracite-foil': 'Antraciet folie', 'ulti-matt': 'Antraciet Ulti-Matt', ral: 'RAL naar keuze' },
   drive: { electric: 'Elektrische motor', prepared: 'Voorbereid op motor', manual: 'Manueel' },
@@ -60,7 +60,7 @@ if (source === 'raamadvies-v1') {
   selection = [
     g.sizes_known && g.width_mm && g.height_mm ? `Opening ${g.width_mm} × ${g.height_mm} mm` : 'Maten nog te meten',
     [g.side_left_mm && `A ${g.side_left_mm}`, g.side_right_mm && `B ${g.side_right_mm}`, g.headroom_mm && `C ${g.headroom_mm}`, g.depth_mm && `D ${g.depth_mm}`].filter(Boolean).join(' · '),
-    `Systeem: ${G.system[g.system] || g.system}${g.systems_fitting?.length ? ` (past volgens maten: ${g.systems_fitting.join(', ')})` : ''}`,
+    `Systeem: ${G.system[g.system] || g.system}${g.systems_fitting?.length ? ` (past volgens maten: ${g.systems_fitting.map((k) => G.system[k] || k).join(', ')})` : ''}`,
     `Paneel ${g.panel_thickness_mm} mm, ${G.ribs[g.ribs] || g.ribs}`,
     `Buiten: ${G.colour[g.colour_outside] || g.colour_outside}${g.colour_outside_ral ? ` ${g.colour_outside_ral}` : ''}`,
     `Binnen: ${g.colour_inside === 'ral' ? `RAL ${text(g.colour_inside_ral)}` : 'RAL 9010 wit'}`,

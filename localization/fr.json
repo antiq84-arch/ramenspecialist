@@ -217,7 +217,9 @@
     "Stel uw garagepoort samen": "Composez votre porte de garage",
     "Bekijk systemen en kleuren →": "Voir les systèmes et les couleurs →",
     "Ontdek onze garagepoorten": "Découvrez nos portes de garage",
-    "Weet u al wat u wilt? Stel uw poort samen →": "Vous savez déjà ce que vous voulez ? Composez votre porte →"
+    "Weet u al wat u wilt? Stel uw poort samen →": "Vous savez déjà ce que vous voulez ? Composez votre porte →",
+    "Moderne sectionale garagepoort": "Porte de garage sectionnelle moderne",
+    "RamenSpecialist.com home": "RamenSpecialist.com — accueil"
   },
   "snelleprijs": {
     "2000": "2000",
@@ -1493,7 +1495,20 @@
     "Extra comfort": "Confort supplémentaire",
     "Een codeklavier aan de muur, bediening via uw smartphone of LED-verlichting in de rail.": "Un clavier à code mural, une commande par smartphone ou un éclairage LED dans le rail.",
     "Weet u wat u wilt?": "Vous savez ce que vous voulez ?",
-    "Kies maten, systeem, paneel, kleur, ramen en bediening. U ontvangt een voorstel op maat.": "Choisissez les dimensions, le système, le panneau, la couleur, les fenêtres et la commande. Vous recevez une proposition sur mesure."
+    "Kies maten, systeem, paneel, kleur, ramen en bediening. U ontvangt een voorstel op maat.": "Choisissez les dimensions, le système, le panneau, la couleur, les fenêtres et la commande. Vous recevez une proposition sur mesure.",
+    "Sfeerbeeld van de fabrikant": "Image d’ambiance du fabricant",
+    "Trekveren": "Ressorts de traction",
+    "Geïsoleerde panelen houden de garage beter op temperatuur. 60 mm is mogelijk bij bepaalde systemen.": "Les panneaux isolés maintiennent mieux la température du garage. Le 60 mm est possible avec certains systèmes.",
+    "Uit de catalogus": "Extrait du catalogue",
+    "Schema van een poort met trekveren; de plaats van de veren is blauw omlijnd": "Schéma d’une porte à ressorts de traction ; l’emplacement des ressorts est entouré en bleu",
+    "Schema van een poort met torsieveer vooraan; de plaats van de veren is blauw omlijnd": "Schéma d’une porte à ressort de torsion à l’avant ; l’emplacement des ressorts est entouré en bleu",
+    "Schema van een poort met torsieveer achteraan; de plaats van de veren is blauw omlijnd": "Schéma d’une porte à ressort de torsion à l’arrière ; l’emplacement des ressorts est entouré en bleu",
+    "Langs de zijkanten": "Le long des côtés",
+    "In de ruimte boven de opening": "Dans l’espace au-dessus de l’ouverture",
+    "Achteraan onder het plafond": "À l’arrière sous le plafond",
+    "Niet bij elk systeem": "Pas avec tous les systèmes",
+    "Het gekozen systeem past mogelijk niet bij uw maten. We controleren dit bij de opmeting.": "Le système choisi ne convient peut-être pas à vos dimensions. Nous le vérifierons lors du métré.",
+    "Panelen van 60 mm zijn niet bij elk systeem mogelijk. We controleren dit in uw voorstel.": "Les panneaux de 60 mm ne sont pas possibles avec tous les systèmes. Nous le vérifions dans votre proposition."
   },
   "common": {
     "Pagina niet gevonden": "Page introuvable",

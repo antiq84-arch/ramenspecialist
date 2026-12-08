@@ -111,9 +111,9 @@
           <p class="gq-hint">Het systeem hangt af van de ruimte rond de opening. Twijfelt u? Laat ons kiezen.</p>
           <div class="gq-options gq-options-4">
             <label class="gq-opt"><input type="radio" name="system" value="auto" checked><span>Laat ons kiezen</span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="T"><span>D-GATE T<small>Trekveren langs de zijkanten</small></span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="U"><span>D-GATE U<small>Torsieveer vooraan</small></span></label>
-            <label class="gq-opt"><input type="radio" name="system" value="B"><span>D-GATE B<small>Torsieveer achteraan</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="T"><span>Trekveren<small>Langs de zijkanten</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="U"><span>Torsieveer vooraan<small>In de ruimte boven de opening</small></span></label>
+            <label class="gq-opt"><input type="radio" name="system" value="B"><span>Torsieveer achteraan<small>Achteraan onder het plafond</small></span></label>
           </div>
           <div class="gq-advice" id="systemAdvice" aria-live="polite"></div>
         </fieldset>
@@ -122,7 +122,7 @@
           <p class="gq-label">Dikte</p>
           <div class="gq-options">
             <label class="gq-opt"><input type="radio" name="thickness" value="40" checked><span>40 mm<small>Meeste kleuren en opties</small></span></label>
-            <label class="gq-opt"><input type="radio" name="thickness" value="60"><span>60 mm<small>Enkel bij D-GATE U</small></span></label>
+            <label class="gq-opt"><input type="radio" name="thickness" value="60"><span>60 mm<small>Niet bij elk systeem</small></span></label>
           </div>
           <p class="gq-label">Ribbels</p>
           <div class="gq-options gq-options-3">
@@ -227,7 +227,7 @@
     const ONLY40 = ["9016", "9005", "dm9005", "dm7039"];
     const LABELS = {
       situation: { new: "Nieuwe garagepoort", replace: "Bestaande poort vervangen" },
-      system: { auto: "Laat ons kiezen", T: "D-GATE T", U: "D-GATE U", B: "D-GATE B" },
+      system: { auto: "Laat ons kiezen", T: "Trekveren", U: "Torsieveer vooraan", B: "Torsieveer achteraan" },
       ribs: { F: "Zonder ribbels", L: "Lage ribbels", V: "Hoge ribbels" },
       colour: { "9016": "RAL 9016 wit*", "9005": "RAL 9005 zwart*", "7016": "RAL 7016 antracietgrijs", dm9005: "RAL 9005 Deep Mat*", dm7016: "RAL 7016 Deep Mat", dm7039: "RAL 7039 Deep Mat*", "golden-oak": "Gouden eik", walnut: "Noten", "turner-oak": "Turner Oak", "anthracite-foil": "Antraciet", "ulti-matt": "Antraciet Ulti-Matt", ral: "RAL-kleur naar keuze" },
       inside: { "9010": "Wit (RAL 9010)", ral: "RAL-kleur naar keuze" },
@@ -277,9 +277,9 @@
       const ok = fits();
       if (ok === null) msgs.system.push(["info", tr("Vul breedte en hoogte in voor een eerste advies.")]);
       else if (!ok.length) msgs.system.push(["warn", tr("Met deze maten past geen standaardsysteem. We zoeken samen een oplossing.")]);
-      else msgs.system.push(["ok", tr("Op basis van uw maten passen: {list}.", { list: ok.map((k) => "D-GATE " + k).join(", ") })]);
-      if (ok && ["T", "U", "B"].includes(system) && !ok.includes(system)) msgs.system.push(["warn", tr("D-GATE {s} past mogelijk niet bij uw maten. We controleren dit bij de opmeting.", { s: system })]);
-      if (thick === "60" && (system === "T" || system === "B")) msgs.system.push(["warn", tr("Panelen van 60 mm zijn enkel mogelijk bij D-GATE U.")]);
+      else msgs.system.push(["ok", tr("Op basis van uw maten passen: {list}.", { list: ok.map((k) => tr(LABELS.system[k])).join(", ") })]);
+      if (ok && ["T", "U", "B"].includes(system) && !ok.includes(system)) msgs.system.push(["warn", tr("Het gekozen systeem past mogelijk niet bij uw maten. We controleren dit bij de opmeting.")]);
+      if (thick === "60" && (system === "T" || system === "B")) msgs.system.push(["warn", tr("Panelen van 60 mm zijn niet bij elk systeem mogelijk. We controleren dit in uw voorstel.")]);
       if (thick === "60" && ONLY40.includes(colour)) msgs.system.push(["warn", tr("Deze kleur is enkel mogelijk bij panelen van 40 mm.")]);
       if (thick === "60" && drive === "manual") msgs.drive.push(["warn", tr("Manuele bediening is enkel mogelijk bij panelen van 40 mm.")]);
       const paint = (id, list) => { document.getElementById(id).innerHTML = list.map(([t, m]) => `<p class="gq-msg gq-${t}">${esc(m)}</p>`).join(""); };
