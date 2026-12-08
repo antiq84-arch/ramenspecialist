@@ -1652,7 +1652,7 @@
           utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))),
           contact: { name: v("firstName"), email: v("email"), phone: v("phone") },
           project: { postcode: v("postcode") },
-          quiz: { answers, details: f, homepage_context: context || null },
+          quiz: { answers, details: f, homepage_context: context || null, summary_nl: visibleQuestions().filter((q) => answers[q.id].length).map((q) => `${q.title} ${answers[q.id].map((id) => q.options.find((o) => o[0] === id)?.[1] || id).join(", ")}`) },
           advice: { proposal: r.proposal, why: r.why, checks: r.checks, ventilation: r.ventilation },
           consent: { privacy_notice_presented: true, privacy_notice_version: "2026-12-08", manager_contact_acknowledged: true, request_acknowledged_at: new Date().toISOString(), marketing_personalisation: false, partner_sharing: false },
           submitted_at: new Date().toISOString(),
