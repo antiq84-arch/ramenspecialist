@@ -204,7 +204,11 @@
     "We maken eerst een AI-concept. Een adviseur controleert de inhoud en mailt u de beoordeling, zodat u prijs en samenstelling beter kunt vergelijken.": "We first prepare an AI draft. An adviser checks it and emails you the review, helping you compare both price and specification.",
     "AI-concept met controle door een adviseur · Resultaat volgt per e-mail": "AI draft checked by an adviser · Review sent by email",
     "Krijg advies over staal →": "Get advice on steel →",
-    "Sectionale garagepoort uit de D-GATE-catalogus": "Sectional garage door from the D-GATE catalogue"
+    "Sectionale garagepoort uit de D-GATE-catalogus": "Sectional garage door from the D-GATE catalogue",
+    "Upload uw offerte en we geven u een snel, eerlijk antwoord.": "Upload your quote and we’ll give you a quick, honest answer.",
+    "Gratis · vergelijking met behulp van AI": "Free · comparison made with the help of AI",
+    "Upload uw offerte en we geven u een snel, eerlijk antwoord over prijs en samenstelling.": "Upload your quote and we’ll give you a quick, honest answer on price and specification.",
+    "Vergelijking gemaakt met behulp van AI · Resultaat per e-mail": "Comparison made with the help of AI · Result by email"
   },
   "snelleprijs": {
     "2000": "2000",
@@ -565,7 +569,8 @@
     "6% of 21% na controle": "6% or 21% after checking",
     "Na technische opmeting": "After technical measurement",
     "Transparant opgenomen": "Included transparently",
-    "De OfferteCheck is nog niet geopend. Mail uw offertes naar info@ramenspecialist.com of probeer het later opnieuw.": "OfferteCheck is not open yet. Email your quotes to info@ramenspecialist.com or try again later."
+    "De OfferteCheck is nog niet geopend. Mail uw offertes naar info@ramenspecialist.com of probeer het later opnieuw.": "OfferteCheck is not open yet. Email your quotes to info@ramenspecialist.com or try again later.",
+    "Deze vergelijking is gemaakt met behulp van AI.": "This comparison was made with the help of AI."
   },
   "configurator": {
     "Stulp 1 — kies openingstype": "Sash 1 — choose opening type",
@@ -1141,7 +1146,9 @@
     "Uw advies in vijf punten": "Your advice in five points",
     "Wijzig: {title}": "Edit: {title}",
     "Ja": "Yes",
-    "/ Raamadvies": "/ Window advice"
+    "/ Raamadvies": "/ Window advice",
+    "Een helder vertrekpunt voor uw woning": "A clear starting point for your home",
+    "U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.": "See which points to consider as you plan your next step."
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Sectional garage doors",

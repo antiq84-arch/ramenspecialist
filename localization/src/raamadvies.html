@@ -1515,7 +1515,7 @@
         save();
         screen = "result";
         const r = recommendation();
-        quiz.innerHTML = `<span class="tag">Uw voorlopige raamadvies</span><h2 class="result-title" id="result-title" tabindex="-1">Een vertrekpunt voor uw woning</h2><dl class="recommendation" aria-label="${tr("Uw advies in vijf punten")}">${[
+        quiz.innerHTML = `<span class="tag">Uw voorlopige raamadvies</span><h2 class="result-title" id="result-title" tabindex="-1">${tr("Een helder vertrekpunt voor uw woning")}</h2><p class="hint">${tr("U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.")}</p><dl class="recommendation" aria-label="${tr("Uw advies in vijf punten")}">${[
           ["Ons voorstel", r.proposal],
           ["Waarom", r.why],
           ["Hier loont extra geld", r.spend],
