@@ -23,7 +23,7 @@
   };
 
   const groupForPage = page => ({
-    home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
+    home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', garageQuote: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
     configurator: 'configurator', privacy: 'legal', cookies: 'legal', terms: 'legal'
   })[page] || 'index';
 

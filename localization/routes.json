@@ -46,6 +46,15 @@
       },
       "indexable": true
     },
+    "garageQuote": {
+      "source": "localization/src/garagepoort-offerte.html",
+      "routes": {
+        "nl": "/nl/garagepoort-offerte/",
+        "fr": "/fr/devis-porte-de-garage/",
+        "en": "/en/garage-door-quote/"
+      },
+      "indexable": true
+    },
     "quickPrice": {
       "source": "localization/src/snelleprijs.html",
       "routes": {

@@ -10,12 +10,12 @@ const dictionaries = Object.fromEntries(await Promise.all(languages.map(async la
   JSON.parse(await readFile(path.join(root, `localization/${lang}.json`), 'utf8'))
 ])));
 const groupForPage = {
-  home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
+  home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', garageQuote: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
   configurator: 'configurator', privacy: 'legal', cookies: 'legal', terms: 'legal'
 };
 const sourceRoutes = {
   'index.html': 'home', 'raamadvies.html': 'quiz', 'prototypes/raamadvies/index.html': 'quiz',
-  'garagepoorten.html': 'garage', 'snelleprijs.html': 'quickPrice',
+  'garagepoorten.html': 'garage', 'garagepoort-offerte.html': 'garageQuote', 'snelleprijs.html': 'quickPrice',
   'offerte-vergelijker.html': 'quoteCheck', 'configurator.html': 'configurator',
   'snelleprijs': 'quickPrice', 'prix-rapide': 'quickPrice', 'quick-price': 'quickPrice',
   'offerte-vergelijker': 'quoteCheck', 'offertecheck': 'quoteCheck', 'verification-devis': 'quoteCheck', 'quote-check': 'quoteCheck',
