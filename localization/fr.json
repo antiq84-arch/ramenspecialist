@@ -809,7 +809,8 @@
     "Algemene voorwaarden": "Conditions générales",
     "Dit is nog geen definitieve contracttekst. De goedgekeurde voorwaarden worden hier vóór publicatie geplaatst.": "Ce n'est pas encore un texte contractuel définitif. Les conditions approuvées seront publiées ici avant la mise en ligne.",
     "Onderneming: A.F. Arthub BV — BTW BE 0803.940.651.": "Entreprise : A.F. Arthub BV — TVA BE 0803.940.651.",
-    "De bindende prijs, technische specificaties, betalingstermijnen, uitvoering, garanties en bijzondere voorwaarden staan steeds in de individuele offerte en opdrachtbevestiging. Deze pagina vervangt die documenten niet.": "Le prix contraignant, les spécifications techniques, les délais de paiement, l'exécution, les garanties et les conditions particulières figurent toujours dans le devis individuel et la confirmation de commande. Cette page ne remplace pas ces documents."
+    "De bindende prijs, technische specificaties, betalingstermijnen, uitvoering, garanties en bijzondere voorwaarden staan steeds in de individuele offerte en opdrachtbevestiging. Deze pagina vervangt die documenten niet.": "Le prix contraignant, les spécifications techniques, les délais de paiement, l'exécution, les garanties et les conditions particulières figurent toujours dans le devis individuel et la confirmation de commande. Cette page ne remplace pas ces documents.",
+    "Gegevens die niet meer tot een persoon herleidbaar zijn, kunnen wij gebruiken om onze dienstverlening te verbeteren.": "Les données qui ne permettent plus d’identifier une personne peuvent être utilisées pour améliorer nos services."
   },
   "raamadvies": {
     "Raamadvies — RamenSpecialist": "Conseil châssis — RamenSpecialist",
@@ -1166,7 +1167,27 @@
     "Ja": "Oui",
     "/ Raamadvies": "/ Conseil châssis",
     "Een helder vertrekpunt voor uw woning": "Un point de départ clair pour votre habitation",
-    "U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.": "Vous voyez les points à prendre en compte pour la suite de votre projet."
+    "U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.": "Vous voyez les points à prendre en compte pour la suite de votre projet.",
+    "Laat uw gegevens achter. Uw antwoorden en advies sturen we mee, zodat u niets opnieuw hoeft uit te leggen.": "Laissez vos coordonnées. Nous joignons vos réponses et le conseil, vous n’avez donc rien à réexpliquer.",
+    "Voornaam *": "Prénom *",
+    "Telefoon": "Téléphone",
+    "E-mailadres": "Adresse e-mail",
+    "Postcode *": "Code postal *",
+    "Vul een telefoonnummer of e-mailadres in.": "Indiquez un numéro de téléphone ou une adresse e-mail.",
+    "Ik vraag een gratis adviesgesprek. Een adviseur mag mij uitsluitend over deze aanvraag contacteren. Lees ons": "Je demande un entretien-conseil gratuit. Un conseiller peut me contacter uniquement au sujet de cette demande. Lisez notre",
+    "privacybeleid": "politique de confidentialité",
+    "Verstuur mijn aanvraag": "Envoyer ma demande",
+    "Liever direct contact? Bel": "Vous préférez un contact direct ? Appelez le",
+    "of mail naar": "ou écrivez à",
+    "Vul uw voornaam in.": "Indiquez votre prénom.",
+    "Vul een geldig e-mailadres in.": "Indiquez une adresse e-mail valide.",
+    "Vul een Belgische postcode van 4 cijfers in.": "Indiquez un code postal belge à 4 chiffres.",
+    "Bevestig uw aanvraag om verder te gaan.": "Confirmez votre demande pour continuer.",
+    "Bedankt, uw aanvraag is goed ontvangen.": "Merci, nous avons bien reçu votre demande.",
+    "Een adviseur neemt contact op om een moment voor het gesprek af te spreken.": "Un conseiller vous contactera pour fixer un moment pour l’entretien.",
+    "Testmodus": "Mode test",
+    "Er is niets verzonden. In de echte versie gaat uw aanvraag naar een adviseur.": "Rien n’a été envoyé. Dans la version réelle, votre demande est transmise à un conseiller.",
+    "Verzenden is niet gelukt. Probeer het opnieuw of bel ons op +32 485 95 07 40.": "L’envoi a échoué. Réessayez ou appelez-nous au +32 485 95 07 40."
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Portes sectionnelles",

@@ -809,7 +809,8 @@
     "Algemene voorwaarden": "Terms and conditions",
     "Dit is nog geen definitieve contracttekst. De goedgekeurde voorwaarden worden hier vóór publicatie geplaatst.": "This is not yet a final contract text. The approved terms will be published here before launch.",
     "Onderneming: A.F. Arthub BV — BTW BE 0803.940.651.": "Company: A.F. Arthub BV — VAT BE 0803.940.651.",
-    "De bindende prijs, technische specificaties, betalingstermijnen, uitvoering, garanties en bijzondere voorwaarden staan steeds in de individuele offerte en opdrachtbevestiging. Deze pagina vervangt die documenten niet.": "The binding price, technical specifications, payment terms, execution, guarantees and special conditions are always set out in the individual quote and order confirmation. This page does not replace those documents."
+    "De bindende prijs, technische specificaties, betalingstermijnen, uitvoering, garanties en bijzondere voorwaarden staan steeds in de individuele offerte en opdrachtbevestiging. Deze pagina vervangt die documenten niet.": "The binding price, technical specifications, payment terms, execution, guarantees and special conditions are always set out in the individual quote and order confirmation. This page does not replace those documents.",
+    "Gegevens die niet meer tot een persoon herleidbaar zijn, kunnen wij gebruiken om onze dienstverlening te verbeteren.": "Data that can no longer be linked to a person may be used to improve our services."
   },
   "raamadvies": {
     "Raamadvies — RamenSpecialist": "Window advice — RamenSpecialist",
@@ -1165,7 +1166,27 @@
     "Ja": "Yes",
     "/ Raamadvies": "/ Window advice",
     "Een helder vertrekpunt voor uw woning": "A clear starting point for your home",
-    "U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.": "See which points to consider as you plan your next step."
+    "U ziet welke aandachtspunten belangrijk zijn voor uw volgende stap.": "See which points to consider as you plan your next step.",
+    "Laat uw gegevens achter. Uw antwoorden en advies sturen we mee, zodat u niets opnieuw hoeft uit te leggen.": "Leave your details. We send your answers and advice along, so you don’t have to explain anything again.",
+    "Voornaam *": "First name *",
+    "Telefoon": "Phone",
+    "E-mailadres": "Email address",
+    "Postcode *": "Postcode *",
+    "Vul een telefoonnummer of e-mailadres in.": "Enter a phone number or email address.",
+    "Ik vraag een gratis adviesgesprek. Een adviseur mag mij uitsluitend over deze aanvraag contacteren. Lees ons": "I request a free advice consultation. An adviser may contact me about this request only. Read our",
+    "privacybeleid": "privacy policy",
+    "Verstuur mijn aanvraag": "Send my request",
+    "Liever direct contact? Bel": "Prefer direct contact? Call",
+    "of mail naar": "or email",
+    "Vul uw voornaam in.": "Enter your first name.",
+    "Vul een geldig e-mailadres in.": "Enter a valid email address.",
+    "Vul een Belgische postcode van 4 cijfers in.": "Enter a 4-digit Belgian postcode.",
+    "Bevestig uw aanvraag om verder te gaan.": "Please confirm your request to continue.",
+    "Bedankt, uw aanvraag is goed ontvangen.": "Thank you, we have received your request.",
+    "Een adviseur neemt contact op om een moment voor het gesprek af te spreken.": "An adviser will contact you to arrange a time for the consultation.",
+    "Testmodus": "Test mode",
+    "Er is niets verzonden. In de echte versie gaat uw aanvraag naar een adviseur.": "Nothing has been sent. In the live version your request goes to an adviser.",
+    "Verzenden is niet gelukt. Probeer het opnieuw of bel ons op +32 485 95 07 40.": "Sending failed. Please try again or call us on +32 485 95 07 40."
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Sectional garage doors",

@@ -584,7 +584,8 @@
           transition: none !important;
         }
       }
-    </style>
+          .lead-note,.lead-alt{font-size:13px;color:#5d6264;margin:6px 0}.lead-consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0;cursor:pointer}.lead-consent input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#315f4b}.lead-error{color:#a32d2d;font-weight:700;font-size:14px;min-height:1em;margin:4px 0}.lead-actions{display:flex;flex-wrap:wrap;gap:10px}#lead-done{background:#e7efe9;border-radius:10px;padding:14px;margin:10px 0}#lead-done h3{margin:0 0 6px}
+</style>
     <meta property="og:type" content="website">
   <meta property="og:title" content="Window advice — RamenSpecialist">
   <meta property="og:description" content="Not sure which windows you need? Answer 12 simple questions and get a first, no-obligation piece of window advice.">
@@ -640,16 +641,23 @@
     <footer><!--rs-i18n:UmFtZW5TcGVjaWFsaXN0IMK3IFZvb3Jsb3BpZyByYWFtYWR2aWVzLiBEZSBkZWZpbml0aWV2ZSBrZXV6ZSB2b2xndCBuYSBlZW4KICAgICAgY29udHJvbGUgdmFuIHV3IHdvbmluZyBlbiBkZSBtYXRlbi4-->
       RamenSpecialist · Initial window advice. The final choice follows a check of your home and measurements.
     <nav class="rs-language-switch" data-rs-position="bottom" aria-label="Choose language (bottom of page)"><a href="/nl/raamadvies/" lang="nl-BE" hreflang="nl-BE" data-rs-language="nl">NL</a><a href="/fr/conseil-fenetres/" lang="fr-BE" hreflang="fr-BE" data-rs-language="fr">FR</a><a href="/en/window-advice/" lang="en" hreflang="en" data-rs-language="en" aria-current="page">EN</a></nav></footer>
-    <dialog id="contact">
-      <h2><!--rs-i18n:R3JhdGlzIGFkdmllc2dlc3ByZWs-->Free advice call</h2>
-      <p><!--rs-i18n:T25saW5lIGVlbiBhZnNwcmFhayBib2VrZW4ga2FuIG5vZyBuaWV0LiBCZWwgb25zIG9w-->
-        Booking an appointment online is not possible yet. Call us on
-        <a href="tel:+32485950740">+32 485 95 07 40</a><!--rs-i18n:LCBtYWlsIG5hYXI-->, email
-        <a href="mailto:info@ramenspecialist.com">info@ramenspecialist.com</a><!--rs-i18n:b2Ygc3R1dXIgb25zIGVlbiBiZXJpY2h0IHZpYSBXaGF0c0FwcC4-->
-        or send us a message on WhatsApp.
-      </p>
-      <button class="primary" id="close-contact" type="button"><!--rs-i18n:U2x1aXRlbg-->Close</button>
+    <dialog id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title"><!--rs-i18n:R3JhdGlzIGFkdmllc2dlc3ByZWs-->Free advice call</h2>
+      <p><!--rs-i18n:TGFhdCB1dyBnZWdldmVucyBhY2h0ZXIuIFV3IGFudHdvb3JkZW4gZW4gYWR2aWVzIHN0dXJlbiB3ZSBtZWUsIHpvZGF0IHUgbmlldHMgb3BuaWV1dyBob2VmdCB1aXQgdGUgbGVnZ2VuLg-->Leave your details. We send your answers and advice along, so you don’t have to explain anything again.</p>
+      <form id="lead-form" novalidate>
+        <label class="field"><!--rs-i18n:Vm9vcm5hYW0gKg-->First name *<input name="firstName" autocomplete="given-name"></label>
+        <label class="field"><!--rs-i18n:VGVsZWZvb24-->Phone<input name="phone" type="tel" autocomplete="tel"></label>
+        <label class="field"><!--rs-i18n:RS1tYWlsYWRyZXM-->Email address<input name="email" type="email" autocomplete="email"></label>
+        <label class="field"><!--rs-i18n:UG9zdGNvZGUgKg-->Postcode *<input name="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code"></label>
+        <p class="lead-note"><!--rs-i18n:VnVsIGVlbiB0ZWxlZm9vbm51bW1lciBvZiBlLW1haWxhZHJlcyBpbi4-->Enter a phone number or email address.</p>
+        <label class="lead-consent"><input type="checkbox" name="consent"><span><!--rs-i18n:SWsgdnJhYWcgZWVuIGdyYXRpcyBhZHZpZXNnZXNwcmVrLiBFZW4gYWR2aXNldXIgbWFnIG1paiB1aXRzbHVpdGVuZCBvdmVyIGRlemUgYWFudnJhYWcgY29udGFjdGVyZW4uIExlZXMgb25z-->I request a free advice consultation. An adviser may contact me about this request only. Read our <a href="/en/privacy/" data-rs-route="privacy" data-rs-suffix=""><!--rs-i18n:cHJpdmFjeWJlbGVpZA-->privacy policy</a>.</span></label>
+        <p class="lead-error" id="lead-error" role="alert"></p>
+        <div class="lead-actions"><button class="primary" type="submit"><!--rs-i18n:VmVyc3R1dXIgbWlqbiBhYW52cmFhZw-->Send my request</button><button class="secondary" id="close-contact" type="button"><!--rs-i18n:U2x1aXRlbg-->Close</button></div>
+      </form>
+      <div id="lead-done" hidden tabindex="-1"></div>
+      <p class="lead-alt"><!--rs-i18n:TGlldmVyIGRpcmVjdCBjb250YWN0PyBCZWw-->Prefer direct contact? Call <a href="tel:+32485950740">+32 485 95 07 40</a><!--rs-i18n:b2YgbWFpbCBuYWFy--> or email <a href="mailto:info@ramenspecialist.com">info@ramenspecialist.com</a>.</p>
     </dialog>
+    <script src="/assets/runtime-config.js"></script>
     <script>
       "use strict";
       // Translation of dynamic texts through the shared dictionary (locale-runtime.js); NL until it has loaded.
@@ -1621,6 +1629,50 @@
       }
       document.getElementById("close-contact").onclick = () =>
         document.getElementById("contact").close();
+      let leadSession;
+      try { leadSession = sessionStorage.getItem("raamadvies-session"); } catch {}
+      if (!leadSession) { leadSession = "ra-" + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(16).slice(2)); try { sessionStorage.setItem("raamadvies-session", leadSession); } catch {} }
+      document.getElementById("lead-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget, v = (n) => form.elements[n].value.trim();
+        const errors = [];
+        if (!v("firstName")) errors.push(tr("Vul uw voornaam in."));
+        if (!v("phone") && !v("email")) errors.push(tr("Vul een telefoonnummer of e-mailadres in."));
+        if (v("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("email"))) errors.push(tr("Vul een geldig e-mailadres in."));
+        if (!/^\d{4}$/.test(v("postcode"))) errors.push(tr("Vul een Belgische postcode van 4 cijfers in."));
+        if (!form.elements.consent.checked) errors.push(tr("Bevestig uw aanvraag om verder te gaan."));
+        const errorBox = document.getElementById("lead-error");
+        errorBox.textContent = errors.join(" ");
+        if (errors.length) return;
+        const r = recommendation();
+        const payload = {
+          schema_version: "raamadvies-1.0", event: "lead_complete", status: "warm_lead", source: "raamadvies-v1",
+          request_id: "ra-" + Date.now(), session_id: leadSession, language: (document.documentElement.lang || "nl").slice(0, 2),
+          page_url: location.href.split("#")[0], referrer: document.referrer || "",
+          utm: Object.fromEntries([...new URLSearchParams(location.search)].filter(([k]) => k.startsWith("utm_"))),
+          contact: { name: v("firstName"), email: v("email"), phone: v("phone") },
+          project: { postcode: v("postcode") },
+          quiz: { answers, details: f, homepage_context: context || null },
+          advice: { proposal: r.proposal, why: r.why, checks: r.checks, ventilation: r.ventilation },
+          consent: { privacy_notice_presented: true, privacy_notice_version: "2026-12-08", manager_contact_acknowledged: true, request_acknowledged_at: new Date().toISOString(), marketing_personalisation: false, partner_sharing: false },
+          submitted_at: new Date().toISOString(),
+        };
+        const done = document.getElementById("lead-done"), button = form.querySelector('button[type="submit"]');
+        const endpoint = window.RS_LEAD_ENDPOINT;
+        button.disabled = true;
+        try {
+          if (endpoint) {
+            const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+            if (!res.ok) throw new Error("raamadvies-lead");
+            done.innerHTML = `<h3>${esc(tr("Bedankt, uw aanvraag is goed ontvangen."))}</h3><p>${esc(tr("Een adviseur neemt contact op om een moment voor het gesprek af te spreken."))}</p>`;
+          } else {
+            done.innerHTML = `<h3>${esc(tr("Testmodus"))}</h3><p>${esc(tr("Er is niets verzonden. In de echte versie gaat uw aanvraag naar een adviseur."))}</p>`;
+          }
+          form.hidden = true; done.hidden = false; done.focus();
+        } catch {
+          errorBox.textContent = tr("Verzenden is niet gelukt. Probeer het opnieuw of bel ons op +32 485 95 07 40.");
+        } finally { button.disabled = false; }
+      });
       document.addEventListener("rs:languagechange", () => {
         const active = document.activeElement;
         if (screen === "result") showResult();
