@@ -193,7 +193,7 @@
     "Geen exacte offerte; de uitvoering bepaalt de eindprijs.": "Ce n’est pas un devis définitif ; le prix final dépendra de la configuration.",
     "Stel ramen per positie gedetailleerd samen.": "Composez vos châssis en détail, position par position.",
     "In ontwikkeling — nog niet beschikbaar.": "En développement — pas encore disponible.",
-    "Ook garagepoorten": "Portes de garage également",
+    "Ook garagepoorten": "Portes de garage aussi",
     "Bekijk systemen, veren, kleuren en afwerkingen.": "Découvrez les systèmes, ressorts, couleurs et finitions.",
     "Evenwichtige keuze": "Choix équilibré",
     "by A.F. Arthub BV": "par A.F. Arthub BV",
@@ -208,7 +208,14 @@
     "Upload uw offerte en we geven u een snel, eerlijk antwoord.": "Envoyez-nous votre devis et nous vous donnons une réponse rapide et honnête.",
     "Gratis · vergelijking met behulp van AI": "Gratuit · comparaison réalisée à l’aide de l’IA",
     "Upload uw offerte en we geven u een snel, eerlijk antwoord over prijs en samenstelling.": "Envoyez-nous votre devis et nous vous donnons une réponse rapide et honnête sur le prix et la composition.",
-    "Vergelijking gemaakt met behulp van AI · Resultaat per e-mail": "Comparaison réalisée à l’aide de l’IA · Résultat par e-mail"
+    "Vergelijking gemaakt met behulp van AI · Resultaat per e-mail": "Comparaison réalisée à l’aide de l’IA · Résultat par e-mail",
+    "Garagepoorten op maat": "Portes de garage sur mesure",
+    "Sectionale poorten in uw kleur, met het veersysteem dat past bij uw garage en met elektrische bediening. Stel uw poort samen en ontvang een voorstel op maat.": "Des portes sectionnelles dans votre couleur, avec le système de ressorts adapté à votre garage et une commande électrique. Composez votre porte et recevez une proposition sur mesure.",
+    "Drie systemen: veren langs de zijkant, vooraan of achteraan": "Trois systèmes : ressorts sur le côté, à l’avant ou à l’arrière",
+    "Glad, houtnerf of Deep Mat, met of zonder ribbels": "Lisse, imitation bois ou Deep Mat, avec ou sans rainures",
+    "Manueel of met motor en afstandsbediening": "Manuelle ou motorisée avec télécommande",
+    "Stel uw garagepoort samen": "Composez votre porte de garage",
+    "Bekijk systemen en kleuren →": "Voir les systèmes et les couleurs →"
   },
   "snelleprijs": {
     "2000": "2000",
@@ -579,7 +586,8 @@
     "Meer inbraakveiligheid": "Plus de sécurité contre l’effraction",
     "Binnen mijn budget blijven": "Rester dans mon budget",
     "Mijn budget (€, incl. btw)": "Mon budget (€, TVA comprise)",
-    "Uw bestanden worden alleen voor deze analyse verwerkt. Een adviseur mag u uitsluitend over deze aanvraag contacteren. Technische gegevens en prijzen uit de offertes gebruiken we zonder uw naam of adres, anoniem, voor onze marktanalyse. Lees ons": "Vos fichiers sont traités uniquement pour cette analyse. Un conseiller peut vous contacter uniquement au sujet de cette demande. Nous utilisons les données techniques et les prix des devis de manière anonyme, sans votre nom ni votre adresse, pour notre analyse du marché. Lisez notre"
+    "Uw bestanden worden alleen voor deze analyse verwerkt. Een adviseur mag u uitsluitend over deze aanvraag contacteren. Technische gegevens en prijzen uit de offertes gebruiken we zonder uw naam of adres, anoniem, voor onze marktanalyse. Lees ons": "Vos fichiers sont traités uniquement pour cette analyse. Un conseiller peut vous contacter uniquement au sujet de cette demande. Nous utilisons les données techniques et les prix des devis de manière anonyme, sans votre nom ni votre adresse, pour notre analyse du marché. Lisez notre",
+    "Geanonimiseerde gegevens kunnen worden gebruikt om onze dienstverlening te verbeteren.": "Des données anonymisées peuvent être utilisées pour améliorer nos services."
   },
   "configurator": {
     "Stulp 1 — kies openingstype": "Ouvrant 1 — choisissez le type d’ouverture",
