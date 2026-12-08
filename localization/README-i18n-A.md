@@ -73,3 +73,9 @@
 - `og:title`, `og:description` і `twitter:*` локалізовано. На сторінках без іконки додано `favicon.svg`.
 - Snelle Prijs: старі словники прибрано, тексти беруться через `rsT` / `rsText` / `rsProductName`, ціни форматуються через `Intl.NumberFormat` (EUR, за мовою).
 - Домен у `routes.json` → `origin` (зараз `https://www.ramenspecialist.com`). Після рішення www/apex — змінити цей один рядок і перегенерувати.
+
+## Інтеграція v4 (claude/site-v4-preview)
+- Додано з ZIP `codex-site-quiz-i18n-56ce2e6-fixed-v4`: квіз Raamadvies (`/nl/raamadvies/`, `/fr/conseil-fenetres/`, `/en/window-advice/`) і гаражні ворота (`/nl/garagepoorten/`, `/fr/portes-de-garage/`, `/en/garage-doors/`). Їхні вихідні сторінки лежать у `localization/src/`.
+- Взято з v4: генератор (нижній перемикач, WhatsApp, `og:*`, тема `mailto`), runtime, словники, `_redirects`, `functions/_middleware.js`.
+- Лишилося з цієї гілки: 404 для кожної мови (група `common`), `_headers` з noindex і fallback для favicon.
+- Snelle Prijs тепер бере тексти з `assets/i18n/snelleprijs-dyn.js` (`RS_SP_DYN`). Старий `assets/i18n/snelleprijs.js` більше не підключається жодною сторінкою, але файл залишено.

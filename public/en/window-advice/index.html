@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Window advice — RamenSpecialist</title>
+    <meta name="description" content="Not sure which windows you need? Answer 12 simple questions and get a first, no-obligation piece of window advice.">
+    <link rel="icon" href="/assets/favicon.svg" />
+    <style>
+      @font-face {
+        font-family: DM;
+        src: url("/assets/fonts/dm-sans-latin.woff2");
+      }
+      @font-face {
+        font-family: Serif;
+        src: url("/assets/fonts/dm-serif-display-latin.woff2");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #faf8f4;
+        color: #292d2f;
+        font:
+          16px/1.55 DM,
+          Arial,
+          sans-serif;
+      }
+      button,
+      input,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+      }
+      header {
+        border-bottom: 1px solid #d9d5cd;
+        padding: 20px 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+      }
+      .brand img {
+        width: 30px;
+      }
+      header span {
+        font-size: 13px;
+        color: #676c69;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 50px auto;
+        padding: 0 28px;
+      }
+      .eyebrow {
+        color: #315f4b;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Serif, Georgia, serif;
+        font-weight: 400;
+        line-height: 1.08;
+      }
+      h1 {
+        font-size: clamp(38px, 5vw, 64px);
+        max-width: 800px;
+        margin: 16px 0;
+      }
+      .intro {
+        max-width: 680px;
+        color: #676c69;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 28px;
+        margin-top: 35px;
+      }
+      .preset {
+        margin: 0 0 16px;
+        padding: 14px 18px;
+        border: 1px solid #c9dccf;
+        border-left: 5px solid #37624f;
+        border-radius: 14px;
+        background: #eef5f0;
+      }
+      .preset p {
+        margin: 0;
+      }
+      .preset p + p {
+        margin-top: 4px;
+        color: #4f5552;
+        font-size: 0.95rem;
+      }
+      .card {
+        background: white;
+        border: 1px solid #d9d5cd;
+        border-radius: 20px;
+        padding: 34px;
+        box-shadow: 0 18px 54px #292d2f09;
+      }
+      .progress {
+        height: 5px;
+        background: #e7efe9;
+        border-radius: 4px;
+        margin: 14px 0 30px;
+      }
+      .progress div {
+        height: 100%;
+        background: #315f4b;
+        border-radius: 4px;
+        transition: width 0.2s;
+      }
+      .step {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #676c69;
+      }
+      h2 {
+        font-size: 34px;
+        margin: 0 0 12px;
+      }
+      .hint {
+        color: #676c69;
+        margin: 0 0 25px;
+      }
+      .options {
+        display: grid;
+        gap: 10px;
+      }
+      .option {
+        background: #faf8f4;
+        border: 1px solid #d9d5cd;
+        border-radius: 11px;
+        padding: 16px 18px;
+        text-align: left;
+        color: #292d2f;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+      .option:before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border: 1px solid #aeb8af;
+        border-radius: 50%;
+        flex: none;
+      }
+      .option[aria-pressed="true"] {
+        border-color: #315f4b;
+        background: #e7efe9;
+      }
+      .option[aria-pressed="true"]:before {
+        background: #315f4b;
+        box-shadow: inset 0 0 0 4px #e7efe9;
+      }
+      .option:hover {
+        border-color: #315f4b;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      textarea:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #b84f2a;
+        outline-offset: 3px;
+      }
+      .follow {
+        margin-top: 22px;
+        padding: 20px;
+        background: #f3efe8;
+        border-radius: 12px;
+      }
+      .field {
+        display: block;
+        font-size: 14px;
+        margin: 12px 0;
+      }
+      .field input,
+      .field textarea {
+        display: block;
+        width: 100%;
+        background: white;
+        border: 1px solid #c9c7bf;
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 7px;
+      }
+      .field textarea {
+        min-height: 75px;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px solid #eee9e0;
+        margin-top: 28px;
+        padding-top: 24px;
+      }
+      .primary {
+        background: #b84f2a;
+        color: white;
+        border: 0;
+        border-radius: 9px;
+        padding: 14px 24px;
+        font-weight: 700;
+      }
+      .primary:hover {
+        background: #9e3f1f;
+      }
+      .secondary {
+        border: 0;
+        background: transparent;
+        color: #315f4b;
+        padding: 12px;
+      }
+      .secondary:disabled {
+        opacity: 0.3;
+        cursor: default;
+      }
+      .aside {
+        background: #e7efe9;
+        padding: 26px;
+        border-radius: 18px;
+        align-self: start;
+      }
+      .aside h3 {
+        font-size: 27px;
+        margin: 15px 0;
+      }
+      .aside p,
+      .aside li {
+        font-size: 14px;
+        color: #466151;
+      }
+      .aside ul {
+        padding-left: 20px;
+      }
+      .note {
+        font-size: 12px;
+        color: #676c69;
+        margin-top: 18px;
+      }
+      .error {
+        color: #9e3f1f;
+        font-size: 14px;
+      }
+      .resultlead {
+        background: #234838;
+        color: #fff;
+        padding: 30px;
+        border-radius: 14px;
+        margin: 24px 0;
+      }
+      .resultlead h2 {
+        color: #fff;
+      }
+      .resultlead p {
+        color: #e1e9e3;
+      }
+      .tag {
+        display: inline-block;
+        padding: 5px 10px;
+        border-radius: 30px;
+        background: #e7efe9;
+        color: #315f4b;
+        font-size: 12px;
+      }
+      .advice {
+        display: grid;
+        gap: 12px;
+      }
+      .advice article {
+        border-bottom: 1px solid #e8e3da;
+        padding: 10px 0 18px;
+      }
+      .advice h3 {
+        font-size: 26px;
+        margin: 8px 0;
+      }
+      details {
+        border-bottom: 1px solid #d9d5cd;
+        padding: 16px 0;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      details p {
+        color: #676c69;
+        font-size: 15px;
+      }
+      .answers {
+        font-size: 14px;
+      }
+      .answers strong {
+        display: block;
+        color: #315f4b;
+        margin-top: 15px;
+      }
+      footer {
+        max-width: 1180px;
+        margin: 50px auto;
+        padding: 20px 28px;
+        border-top: 1px solid #d9d5cd;
+        font-size: 12px;
+        color: #676c69;
+      }
+      .check {
+        font-size: 28px;
+        color: #315f4b;
+      }
+      @media (max-width: 800px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .aside {
+          order: 2;
+        }
+        .wrap {
+          margin: 30px auto;
+          padding: 0 18px;
+        }
+        .card {
+          padding: 24px 20px;
+        }
+        h2 {
+          font-size: 29px;
+        }
+        header span {
+          display: none;
+        }
+        .actions {
+          gap: 10px;
+        }
+        .primary {
+          padding: 14px 18px;
+        }
+      }
+
+      header {
+        padding: 14px 5%;
+      }
+      .wrap {
+        margin: 28px auto;
+      }
+      h1 {
+        font-size: clamp(34px, 4vw, 48px);
+        margin: 10px 0;
+      }
+      .layout {
+        margin-top: 24px;
+      }
+      .card {
+        padding: 28px;
+      }
+      .option {
+        cursor: pointer;
+        align-items: flex-start;
+      }
+      .option:before {
+        display: none;
+      }
+      .option input {
+        appearance: none;
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin: 3px 0 0;
+        border: 1.5px solid #6c7d71;
+        border-radius: 50%;
+        background: white;
+      }
+      .option input[type="checkbox"] {
+        border-radius: 4px;
+      }
+      .option input:checked {
+        background: #315f4b;
+        border-color: #315f4b;
+        box-shadow: inset 0 0 0 4px white;
+      }
+      .option input[type="checkbox"]:checked {
+        box-shadow: none;
+        background: #315f4b;
+      }
+      .option input[type="checkbox"]:checked:after {
+        content: "✓";
+        display: block;
+        color: white;
+        text-align: center;
+        line-height: 17px;
+        font-size: 15px;
+      }
+      .option:has(input:checked) {
+        background: #e7efe9;
+        border-color: #315f4b;
+      }
+      .option:focus-within {
+        outline: 2px solid #315f4b;
+        outline-offset: 2px;
+      }
+      .options {
+        border: 0;
+        padding: 0;
+        margin: 0;
+        min-width: 0;
+      }
+      fieldset {
+        min-width: 0;
+      }
+      .follow:empty {
+        display: none;
+      }
+      .follow fieldset {
+        border: 0;
+        margin: 16px 0;
+        padding: 0;
+      }
+      .follow legend {
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .follow .option {
+        background: white;
+        padding: 10px;
+      }
+      .field select {
+        font: inherit;
+        width: 100%;
+        padding: 12px;
+        margin-top: 7px;
+        border: 1px solid #767d73;
+        border-radius: 8px;
+        background: white;
+      }
+      .hint,
+      .step,
+      .note {
+        color: #555c56;
+      }
+      .recommendation {
+        margin: 22px 0;
+        background: #e7efe9;
+        border-radius: 14px;
+        padding: 8px 20px;
+      }
+      .recommendation div {
+        display: grid;
+        grid-template-columns: 175px 1fr;
+        gap: 12px;
+        padding: 13px 0;
+        border-bottom: 1px solid #c5d5c9;
+      }
+      .recommendation div:last-child {
+        border: 0;
+      }
+      .recommendation dt {
+        font-weight: 700;
+        color: #234838;
+      }
+      .recommendation dd {
+        margin: 0;
+      }
+      .result-title {
+        font-size: 32px;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+        margin: 20px 0;
+      }
+      .cta a {
+        color: #234838;
+      }
+      .cta .primary {
+        color: white;
+        text-decoration: none;
+      }
+      .summary-row {
+        padding: 15px 0;
+        border-bottom: 1px solid #d9d5cd;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+      }
+      .summary-row h3 {
+        font:
+          700 16px DM,
+          sans-serif;
+        margin: 0;
+      }
+      .summary-row p {
+        margin: 6px 0;
+        color: #555c56;
+      }
+      .error:empty {
+        display: none;
+      }
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      button,
+      a,
+      input,
+      select,
+      textarea {
+        touch-action: manipulation;
+      }
+      .secondary {
+        font-weight: 600;
+      }
+      .aside details {
+        font-size: 14px;
+      }
+      a {
+        overflow-wrap: anywhere;
+      }
+      dialog {
+        border: 1px solid #d9d5cd;
+        border-radius: 16px;
+        padding: 28px;
+        max-width: min(500px, 90vw);
+        color: #292d2f;
+      }
+      dialog::backdrop {
+        background: #23483877;
+      }
+      @media (max-width: 800px) {
+        .card {
+          padding: 22px 18px;
+        }
+        .wrap {
+          padding: 0 16px;
+        }
+        .recommendation {
+          padding: 6px 14px;
+        }
+        .recommendation div {
+          grid-template-columns: 1fr;
+          gap: 4px;
+        }
+        .actions {
+          flex-wrap: wrap;
+        }
+        .aside {
+          padding: 22px;
+        }
+        .cta {
+          align-items: stretch;
+          flex-direction: column;
+        }
+        .cta .primary {
+          text-align: center;
+        }
+        .layout {
+          gap: 20px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+    <meta property="og:type" content="website">
+  <meta property="og:title" content="Window advice — RamenSpecialist">
+  <meta property="og:description" content="Not sure which windows you need? Answer 12 simple questions and get a first, no-obligation piece of window advice.">
+  <meta property="og:image" content="https://www.ramenspecialist.com/assets/hero-house.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Window advice — RamenSpecialist">
+  <meta name="twitter:description" content="Not sure which windows you need? Answer 12 simple questions and get a first, no-obligation piece of window advice.">
+  <link rel="canonical" href="https://www.ramenspecialist.com/en/window-advice/">
+  <link rel="alternate" hreflang="nl-BE" href="https://www.ramenspecialist.com/nl/raamadvies/">
+  <link rel="alternate" hreflang="fr-BE" href="https://www.ramenspecialist.com/fr/conseil-fenetres/">
+  <link rel="alternate" hreflang="en" href="https://www.ramenspecialist.com/en/window-advice/">
+  <link rel="alternate" hreflang="x-default" href="https://www.ramenspecialist.com/nl/raamadvies/">
+  <meta property="og:locale" content="en_BE">
+  <meta property="og:url" content="https://www.ramenspecialist.com/en/window-advice/">
+<style>.rs-language-switch{display:flex;align-items:center;gap:4px;flex-shrink:0}.rs-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:38px;padding:0 7px;border-radius:7px;color:inherit;text-decoration:none;font:700 .8rem/1 system-ui,sans-serif}.rs-language-switch a[aria-current=page]{background:#f2e7df;color:#a33c12}.rs-language-switch a:focus-visible{outline:3px solid #234838;outline-offset:2px}.rs-lang-footer{display:flex;justify-content:center;padding:20px 16px 96px}.rs-whatsapp{position:fixed;z-index:25;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 17px;border-radius:99px;background:#168b52;color:#fff;text-decoration:none;font:700 .9rem/1 system-ui,sans-serif;box-shadow:0 8px 25px #0003}.rs-whatsapp:focus-visible{outline:3px solid #153f2d;outline-offset:3px}@media(max-width:620px){header>.rs-language-switch{padding:10px 16px}header .rs-language-switch{gap:0}header .rs-language-switch a{min-width:32px;min-height:36px}.rs-whatsapp{bottom:88px;right:12px}}</style></head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="/assets/favicon.svg" alt="" /><!--rs-i18n:UmFtZW5TcGVjaWFsaXN0-->RamenSpecialist
+        <span>/ Raamadvies</span>
+      </div>
+      <span><!--rs-i18n:VXcgd29uaW5nLiBVdyBwcmlvcml0ZWl0ZW4u-->Your home. Your priorities.</span>
+    <nav class="rs-language-switch" data-rs-position="top" aria-label="Choose language"><a href="/nl/raamadvies/" lang="nl-BE" hreflang="nl-BE" data-rs-language="nl">NL</a><a href="/fr/conseil-fenetres/" lang="fr-BE" hreflang="fr-BE" data-rs-language="fr">FR</a><a href="/en/window-advice/" lang="en" hreflang="en" data-rs-language="en" aria-current="page">EN</a></nav></header>
+    <main class="wrap">
+      <div class="eyebrow"><!--rs-i18n:UGVyc29vbmxpamsgcmFhbWFkdmllcw-->Personal window advice</div>
+      <h1><!--rs-i18n:V2Vsa2UgcmFtZW4gcGFzc2VuIGJpaiB1dyB3b25pbmc_-->Which windows suit your home?</h1>
+      <p class="intro"><!--rs-i18n:MTIgdnJhZ2VuIG92ZXIgdXcgd29uaW5nIGVuIHV3IHdlbnNlbi4gVSBrcmlqZ3QgZWVuIGVlcnN0ZSBhZHZpZXMsCiAgICAgICAgem9uZGVyIHZha2tlbm5pcyBub2RpZyB0ZSBoZWJiZW4u-->
+        Answer 12 questions about your home and what matters to you. Get initial advice with no technical knowledge needed.
+      </p>
+      <div class="layout">
+        <div class="preset" id="preset" data-no-translate hidden></div>
+        <section class="card" id="quiz" aria-label="Window advice" data-rs-source-aria-label="UmFhbWFkdmllcw"></section>
+        <aside class="aside">
+          <h2 style="font-size: 27px"><!--rs-i18n:RWVyc3QgYmVncmlqcGVuLg-->Understand first.<br /><!--rs-i18n:RGFuIGtpZXplbi4-->Then choose.</h2>
+          <p><!--rs-i18n:V2Uga2lqa2VuIG5hYXIgdXcgd29uaW5nLCB1dyBwbGFubmVuIGVuIHdhdCB1IGJlbGFuZ3JpamsgdmluZHQu-->We look at your home, your plans and what matters to you.</p>
+          <ul>
+            <li><!--rs-i18n:MTIgdnJhZ2VuIG1ldCBnZXJpY2h0ZSB2ZXJ2b2xndnJhZ2Vu-->12 questions with relevant follow-up questions</li>
+            <li><!--rs-i18n:VSBrdW50IHV3IGFudHdvb3JkZW4gYWFucGFzc2Vu-->You can change your answers</li>
+            <li><!--rs-i18n:RWVuIGFkdmllcywgZ2VlbiBiZXN0ZWxsaW5n-->Advice, not an order</li>
+          </ul>
+          <details>
+            <summary><!--rs-i18n:V2F0IGJldGVrZW50IDc2IG1tPw-->What does 76 mm mean?</summary>
+            <p><!--rs-i18n:RGF0IGlzIGRlIGRpZXB0ZSB2YW4gZWVuIFBWQy1wcm9maWVsLCB2YW4gYmlubmVuIG5hYXIgYnVpdGVuLiBIZXQKICAgICAgICAgICAgICBpcyBuaWV0IGRlIGRpa3RlIHZhbiBoZXQgcGxhc3RpYy4gTWVlciBtaWxsaW1ldGVycyBiZXRla2VudCBuaWV0CiAgICAgICAgICAgICAgdmFuemVsZiBlZW4gYmV0ZXIgcmFhbS4-->
+              It is the installation depth of a PVC profile, measured from inside to outside. It is not the thickness of the plastic. More millimetres do not automatically mean a better window.
+            </p>
+          </details>
+          <p class="note"><!--rs-i18n:VXcgYW50d29vcmRlbiB3b3JkZW4gbmlldCB2ZXJzdHV1cmQuIFplIGJsaWp2ZW4gYWxsZWVuIGluIGRlemUKICAgICAgICAgICAgYnJvd3NlcnNlc3NpZSBiZXdhYXJkLg-->
+            Your answers are not sent. They are only kept in this browser session.
+          </p>
+        </aside>
+      </div>
+    </main>
+    <footer><!--rs-i18n:UmFtZW5TcGVjaWFsaXN0IMK3IFZvb3Jsb3BpZyByYWFtYWR2aWVzLiBEZSBkZWZpbml0aWV2ZSBrZXV6ZSB2b2xndCBuYSBlZW4KICAgICAgY29udHJvbGUgdmFuIHV3IHdvbmluZyBlbiBkZSBtYXRlbi4-->
+      RamenSpecialist · Initial window advice. The final choice follows a check of your home and measurements.
+    <nav class="rs-language-switch" data-rs-position="bottom" aria-label="Choose language (bottom of page)"><a href="/nl/raamadvies/" lang="nl-BE" hreflang="nl-BE" data-rs-language="nl">NL</a><a href="/fr/conseil-fenetres/" lang="fr-BE" hreflang="fr-BE" data-rs-language="fr">FR</a><a href="/en/window-advice/" lang="en" hreflang="en" data-rs-language="en" aria-current="page">EN</a></nav></footer>
+    <dialog id="contact">
+      <h2><!--rs-i18n:R3JhdGlzIGFkdmllc2dlc3ByZWs-->Free advice call</h2>
+      <p><!--rs-i18n:T25saW5lIGVlbiBhZnNwcmFhayBib2VrZW4ga2FuIG5vZyBuaWV0LiBCZWwgb25zIG9w-->
+        Booking an appointment online is not possible yet. Call us on
+        <a href="tel:+32485950740">+32 485 95 07 40</a><!--rs-i18n:LCBtYWlsIG5hYXI-->, email
+        <a href="mailto:info@ramenspecialist.com">info@ramenspecialist.com</a><!--rs-i18n:b2Ygc3R1dXIgb25zIGVlbiBiZXJpY2h0IHZpYSBXaGF0c0FwcC4-->
+        or send us a message on WhatsApp.
+      </p>
+      <button class="primary" id="close-contact" type="button"><!--rs-i18n:U2x1aXRlbg-->Close</button>
+    </dialog>
+    <script>
+      "use strict";
+      // Translation of dynamic texts through the shared dictionary (locale-runtime.js); NL until it has loaded.
+      const tr = (source, params = {}) => {
+        const lead = source.match(/^\s*/)[0], trail = source.match(/\s*$/)[0];
+        if (typeof window.rsTranslate !== "function") return source.replace(/\{(\w+)\}/g, (m, k) => params[k] ?? m);
+        const out = window.rsTranslate(source, params);
+        return out === source ? out : lead + out.trim() + trail;
+      };
+
+      "use strict";
+      // Stable keys keep business rules independent of customer copy.
+      const questions = [
+        {
+          id: "purpose",
+          title: "Voor wie vernieuwt u de woning?",
+          hint: "Kies wat het best past.",
+          options: [
+            ["self", "Voor mezelf of mijn gezin"],
+            ["rental", "Voor langdurige verhuur"],
+            ["holiday", "Voor vakantieverhuur"],
+            ["sale", "Om te verkopen"],
+            ["unknown", "Ik weet het nog niet"],
+          ],
+        },
+        {
+          id: "home",
+          title: "Wat voor woning is het?",
+          hint: "Hierna vragen we ook naar het bouwjaar en uw huidige ramen.",
+          options: [
+            ["detached", "Vrijstaande woning"],
+            ["semi", "Halfopen bebouwing"],
+            ["terrace", "Rijwoning"],
+            ["apartment", "Appartement"],
+            ["unknown", "Ik weet het niet"],
+          ],
+        },
+        {
+          id: "works",
+          title: "Welke werken plant u?",
+          multi: true,
+          hint: "Meerdere antwoorden mogelijk. Kies alleen wat u nog wilt doen.",
+          options: [
+            ["windows", "Alleen ramen en/of deuren"],
+            ["roof", "Dak vernieuwen of isoleren"],
+            ["walls", "Muren isoleren"],
+            ["floor", "Vloer isoleren"],
+            ["heating", "Nieuwe verwarming of warmtepomp"],
+            ["solar", "Zonnepanelen"],
+            ["newbuild", "Nieuwbouw"],
+            ["unknown", "Ik weet het nog niet"],
+          ],
+        },
+        {
+          id: "insulation",
+          title: "Wat is er nu al geïsoleerd?",
+          multi: true,
+          hint: "Meerdere antwoorden mogelijk. Dit gaat over de huidige woning, niet over uw plannen.",
+          options: [
+            ["roof", "Dak"],
+            ["walls", "Alle buitenmuren"],
+            ["partial", "Een deel van de buitenmuren"],
+            ["floor", "Vloer"],
+            ["none", "Nog niets"],
+            ["unknown", "Ik weet het niet"],
+          ],
+        },
+        {
+          id: "goals",
+          title: "Wat wilt u vooral verbeteren?",
+          multi: true,
+          hint: "Meerdere antwoorden mogelijk. Kies maximaal 3 doelen.",
+          options: [
+            ["cold", "Minder koude en tocht"],
+            ["energy", "Minder stookkosten / beter EPC"],
+            ["noise", "Minder lawaai van buiten"],
+            ["heat", "Minder hitte in de zomer"],
+            ["condensation", "Condens of schimmel aanpakken"],
+            ["security", "Veiliger wonen"],
+            ["look", "Uitzicht en gebruiksgemak"],
+            ["replace", "Gewoon oude ramen vervangen"],
+            ["unknown", "Ik weet het nog niet"],
+          ],
+        },
+        {
+          id: "budget",
+          title: "Hoe kijkt u naar het budget?",
+          hint: "Zo stemmen we het advies af op wat voor u telt.",
+          options: [
+            ["cheap", "Zo laag mogelijke aankoopprijs"],
+            ["balance", "Balans tussen prijs en praktisch voordeel"],
+            ["extra", "Extra investeren in comfort en isolatie"],
+            ["fixed", "Ik heb een vast budget"],
+            ["unknown", "Ik weet het nog niet"],
+          ],
+        },
+        {
+          id: "material",
+          title: "Welk materiaal overweegt u?",
+          hint: "U hoeft nog geen definitieve keuze te maken.",
+          options: [
+            ["pvc", "PVC"],
+            ["aluminium", "Aluminium"],
+            ["wood", "Hout"],
+            ["steel", "Staal"],
+            ["advice", "Ik wil advies"],
+          ],
+        },
+        {
+          id: "items",
+          title: "Wat wilt u vervangen?",
+          multi: true,
+          hint: "Meerdere antwoorden mogelijk. U kunt aantallen en de toegang tot uw woning hieronder invullen.",
+          options: [
+            ["windows", "Gewone ramen"],
+            ["large", "Grote vaste ramen"],
+            ["sliding", "Schuiframen"],
+            ["doors", "Buiten- of voordeuren"],
+            ["unknown", "Ik weet het nog niet"],
+          ],
+        },
+        {
+          id: "shade",
+          title: "Welke zonwering overweegt u?",
+          hint: "Buitenzonwering houdt de zon tegen voordat de kamer opwarmt.",
+          options: [
+            ["shutters", "Rolluiken"],
+            ["screens", "Screens"],
+            ["existing", "Er is al buitenzonwering"],
+            ["advice", "Ik wil advies"],
+            ["none", "Geen zonwering"],
+          ],
+        },
+        {
+          id: "ventilation",
+          title: "Hoe komt er nu verse lucht binnen?",
+          hint: "Kies wat het dichtst bij uw situatie ligt.",
+          options: [
+            ["open", "We zetten de ramen open"],
+            ["vents", "Via roosters in ramen of muren"],
+            ["c", "Ventilator voert lucht af; verse lucht komt via roosters"],
+            ["d", "Een systeem voert lucht aan én af"],
+            ["unknown", "Ik weet het niet"],
+          ],
+        },
+        {
+          id: "lowglass",
+          title: "Is er glas dicht bij de vloer?",
+          hint: "Bijvoorbeeld een laag raam. Twijfelt u? Dan kijken we dit na.",
+          options: [
+            ["yes", "Ja"],
+            ["no", "Nee"],
+            ["unknown", "Ik weet het niet"],
+          ],
+        },
+        {
+          id: "grant",
+          title: "Wilt u de mogelijkheden voor een premie bekijken?",
+          hint: "We kijken de actuele voorwaarden na. Dit advies geeft nog geen recht op een premie.",
+          options: [
+            ["yes", "Ja, ik wil een premie aanvragen"],
+            ["explore", "Ik wil weten wat mogelijk is"],
+            ["no", "Nee"],
+          ],
+        },
+      ];
+      const fieldOptions = {
+        year: [
+          ["pre1950", "vóór 1950"],
+          ["1950-1980", "1950–1980"],
+          ["1981-2005", "1981–2005"],
+          ["2006-2015", "2006–2015"],
+          ["post2015", "na 2015"],
+          ["unknown", "Weet ik niet"],
+        ],
+        current: [
+          ["single", "Enkel glas"],
+          ["oldDouble", "Oud dubbel glas"],
+          ["recent", "Recente ramen"],
+          ["unknown", "Weet ik niet"],
+        ],
+        region: [
+          ["flanders", "Vlaanderen"],
+          ["brussels", "Brussel"],
+          ["wallonia", "Wallonië"],
+          ["outside", "Buiten België"],
+          ["unknown", "Ik weet het niet"],
+        ],
+        vme: [
+          ["yes", "Ja"],
+          ["no", "Nee"],
+          ["unknown", "Ik weet het niet"],
+        ],
+        timing: [
+          ["3", "Binnen 3 maanden"],
+          ["6", "Binnen 3–6 maanden"],
+          ["12", "Binnen 6–12 maanden"],
+          ["later", "Later of in fases"],
+          ["unknown", "Ik weet het nog niet"],
+        ],
+        noise: [
+          ["road", "Drukke weg"],
+          ["rail", "Trein of tram"],
+          ["plane", "Vliegtuigen"],
+          ["voices", "Buren of stemmen"],
+          ["other", "Ander geluid"],
+          ["unknown", "Ik weet het niet"],
+        ],
+        parking: [
+          ["yes", "Ja"],
+          ["no", "Nee"],
+          ["unknown", "Ik weet het niet"],
+        ],
+        access: [
+          ["clear", "Geen trappen of smalle doorgang"],
+          ["stairs", "Trappen"],
+          ["narrow", "Smalle doorgang"],
+          ["both", "Trappen en een smalle doorgang"],
+          ["unknown", "Ik weet het niet"],
+        ],
+      };
+      let answers = Object.fromEntries(questions.map((q) => [q.id, []])),
+        f = {},
+        step = 0,
+        editing = false,
+        screen = "question";
+      const storageKey = "raamadvies-v2";
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(storageKey));
+        if (saved) {
+          for (const q of questions) {
+            answers[q.id] = (saved.answers?.[q.id] || []).filter((v) =>
+              q.options.some((o) => o[0] === v),
+            );
+          }
+          f = saved.f || {};
+          step = Number.isInteger(saved.step)
+            ? Math.max(0, Math.min(11, saved.step))
+            : 0;
+        }
+      } catch {}
+      // Context from the homepage (e.g. ?budget=cheap, ?material=wood, ?context=custom).
+      // Supported answers are pre-selected once per link; "custom" is kept as separate, visible context.
+      const presetMap = { budget: ["cheap", "balance"], material: ["pvc", "aluminium", "wood", "steel"] };
+      let context = "";
+      try {
+        const params = new URLSearchParams(location.search);
+        const applied = sessionStorage.getItem("raamadvies-preset") || "";
+        if (params.get("context") === "custom") sessionStorage.setItem("raamadvies-context", "custom");
+        context = sessionStorage.getItem("raamadvies-context") || "";
+        if (location.search && location.search !== applied) {
+          for (const [id, allowed] of Object.entries(presetMap)) {
+            const value = params.get(id);
+            if (allowed.includes(value)) answers[id] = [value];
+          }
+          sessionStorage.setItem("raamadvies-preset", location.search);
+          sessionStorage.setItem(storageKey, JSON.stringify({ answers, f, step }));
+        }
+      } catch {}
+      function renderPreset() {
+        const box = document.getElementById("preset");
+        if (!box) return;
+        const params = new URLSearchParams(location.search);
+        const parts = [];
+        for (const [id, allowed] of Object.entries(presetMap)) {
+          const value = params.get(id);
+          if (!allowed.includes(value) || !answers[id].includes(value)) continue;
+          const q = questions.find((x) => x.id === id);
+          const label = q.options.find((o) => o[0] === value)[1];
+          parts.push(`${esc(tr(id === "budget" ? "Budget:" : "Materiaal:"))} <strong>${esc(tr(label))}</strong>`);
+        }
+        if (context === "custom") parts.push(`<strong>${esc(tr("Maatwerk: bijzondere afmetingen of wensen"))}</strong>`);
+        if (!parts.length) { box.hidden = true; box.innerHTML = ""; return; }
+        box.innerHTML = `<p>${esc(tr("Gekozen op de startpagina:"))} ${parts.join(" · ")}</p><p>${esc(tr(context === "custom" ? "We houden er rekening mee en bespreken uw wensen bij het adviesgesprek. U kunt uw antwoorden altijd wijzigen." : "Dit antwoord is al ingevuld. U kunt het bij de vragen altijd wijzigen."))}</p>`;
+        box.hidden = false;
+      }
+      const quiz = document.getElementById("quiz");
+      const esc = (v) =>
+        String(v ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const has = (id, value) => answers[id].includes(value);
+      const isNew = () => has("works", "newbuild");
+      const complex = () =>
+        ["large", "sliding", "doors"].some((v) => has("items", v));
+      function visibleQuestions() {
+        return questions.filter(
+          (q) =>
+            !(isNew() && ["insulation", "ventilation"].includes(q.id)) &&
+            !(complex() && q.id === "lowglass"),
+        );
+      }
+      function save() {
+        try {
+          sessionStorage.setItem(
+            storageKey,
+            JSON.stringify({ answers, f, step }),
+          );
+        } catch {}
+      }
+      function activeFields() {
+        const active = new Set();
+        for (const q of visibleQuestions()) {
+          if (!answers[q.id].length) continue;
+          active.add("extra_" + q.id);
+          if (q.id === "home") {
+            ["year", "current", "region", "postcode"].forEach((k) =>
+              active.add(k),
+            );
+            if (has("home", "apartment"))
+              ["floor", "vme"].forEach((k) => active.add(k));
+          }
+          if (q.id === "works") active.add("timing");
+          if (q.id === "goals") {
+            if (has("goals", "noise"))
+              ["noise", "noiseRooms"].forEach((k) => active.add(k));
+            if (has("goals", "condensation")) active.add("condensation");
+          }
+          if (q.id === "budget" && has("budget", "fixed"))
+            ["budget", "scope"].forEach((k) => active.add(k));
+          if (q.id === "items") {
+            answers.items
+              .filter((v) => v !== "unknown")
+              .forEach((v) => active.add("count_" + v));
+            ["parking", "access", "accessNote"].forEach((k) => active.add(k));
+          }
+          if (q.id === "shade") {
+            if (["shutters", "screens"].some((v) => has("shade", v)))
+              ["shadeCount", "shadeWhere"].forEach((k) => active.add(k));
+            active.add("sun");
+          }
+          if (q.id === "lowglass" && has("lowglass", "yes"))
+            active.add("lowglass");
+        }
+        return active;
+      }
+      function prune() {
+        for (const q of questions) {
+          if (!visibleQuestions().includes(q)) answers[q.id] = [];
+        }
+        const active = activeFields();
+        for (const k of Object.keys(f)) {
+          if (!active.has(k)) delete f[k];
+        }
+      }
+      function input(key, label, type = "text", placeholder = "") {
+        return `<label class="field">${label}<input data-field="${key}" type="${type}" ${type === "number" ? 'min="0" step="1" inputmode="numeric"' : ""} value="${esc(f[key])}" placeholder="${esc(placeholder)}"></label>`;
+      }
+      function select(key, label, options) {
+        return `<label class="field">${label}<select data-field="${key}"><option value="">Kies een optie</option>${options.map(([v, t]) => `<option value="${v}" ${f[key] === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+      }
+      function radioField(key, label, options) {
+        return `<fieldset role="radiogroup" aria-labelledby="label-${key}"><legend id="label-${key}">${label}</legend><div class="options">${options.map(([v, t]) => `<label class="option"><input type="radio" name="field-${key}" data-field="${key}" value="${v}" ${f[key] === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
+      }
+      function follow(q) {
+        if (!answers[q.id].length) return "";
+        let s = "";
+        if (q.id === "home") {
+          s =
+            radioField(
+              "year",
+              "Wanneer is de woning ongeveer gebouwd?",
+              fieldOptions.year,
+            ) +
+            radioField(
+              "current",
+              "Hoe oud zijn de huidige ramen?",
+              fieldOptions.current,
+            ) +
+            select(
+              "region",
+              "In welk gewest ligt de woning?",
+              fieldOptions.region,
+            ) +
+            input(
+              "postcode",
+              "Postcode (optioneel)",
+              "text",
+              "Bijvoorbeeld 2070",
+            );
+          if (has("home", "apartment"))
+            s +=
+              input("floor", "Op welke verdieping? (optioneel)") +
+              radioField(
+                "vme",
+                "Is er toestemming van de vereniging van mede-eigenaars (VME)?",
+                fieldOptions.vme,
+              );
+        }
+        if (q.id === "works")
+          s = select(
+            "timing",
+            "Wanneer wilt u de ramen en deuren plaatsen?",
+            fieldOptions.timing,
+          );
+        if (q.id === "goals") {
+          if (has("goals", "noise"))
+            s +=
+              select("noise", "Wat hoort u buiten?", fieldOptions.noise) +
+              input(
+                "noiseRooms",
+                "Welke kamers of hoeveel ramen liggen aan die kant?",
+                "text",
+                "Bijvoorbeeld 3 ramen van de slaapkamers",
+              );
+          if (has("goals", "condensation"))
+            s += input(
+              "condensation",
+              "Waar ziet u condens of schimmel?",
+              "text",
+              "Op het glas, tussen het glas of op de muur?",
+            );
+        }
+        if (q.id === "budget" && has("budget", "fixed"))
+          s =
+            input("budget", "Uw richtbudget in euro (optioneel)", "number") +
+            input(
+              "scope",
+              "Wat moet daarin zitten? (optioneel)",
+              "text",
+              "Bijvoorbeeld ramen, plaatsing en rolluiken",
+            );
+        if (q.id === "items") {
+          for (const v of answers.items.filter((v) => v !== "unknown"))
+            s += input(
+              "count_" + v,
+              "Aantal: " +
+                q.options.find((o) => o[0] === v)[1].toLowerCase() +
+                " (optioneel)",
+              "number",
+            );
+          s +=
+            radioField(
+              "parking",
+              "Kunnen we vlakbij parkeren?",
+              fieldOptions.parking,
+            ) +
+            radioField(
+              "access",
+              "Zijn er trappen of een smalle doorgang?",
+              fieldOptions.access,
+            ) +
+            input(
+              "accessNote",
+              "Wat moeten we weten over de toegang? (optioneel)",
+              "text",
+              "Bijvoorbeeld een poort of een raam op de derde verdieping",
+            );
+        }
+        if (q.id === "shade") {
+          if (["shutters", "screens"].some((v) => has("shade", v)))
+            s +=
+              input("shadeCount", "Voor hoeveel ramen? (optioneel)", "number") +
+              input(
+                "shadeWhere",
+                "Waar zijn ze nodig? (optioneel)",
+                "text",
+                "Bijvoorbeeld de slaapkamers aan de straatkant",
+              );
+          s += input(
+            "sun",
+            "Welke kamers worden warm, en wanneer? (optioneel)",
+            "text",
+            "Bijvoorbeeld de woonkamer in de namiddag",
+          );
+        }
+        if (q.id === "lowglass" && has("lowglass", "yes"))
+          s += input("lowglass", "Om welke ramen gaat het? (optioneel)");
+        return `${s ? '<div class="follow">' + s + "</div>" : ""}<details><summary>Wilt u iets toevoegen?</summary><label class="field">Extra informatie (optioneel)<textarea data-field="extra_${q.id}" placeholder="Wat moeten we nog weten?">${esc(f["extra_" + q.id])}</textarea></label></details>`;
+      }
+      function bindFields() {
+        quiz.querySelectorAll("[data-field]").forEach((e) => {
+          e.addEventListener(e.type === "radio" ? "change" : "input", () => {
+            let value = e.value;
+            if (e.type === "number" && value !== "" && Number(value) < 0) {
+              value = "0";
+              e.value = value;
+            }
+            f[e.dataset.field] = value;
+            save();
+          });
+        });
+      }
+      function error(text) {
+        document.getElementById("error").textContent = text;
+      }
+      function choose(q, value, checked) {
+        let selected = q.multi
+          ? checked
+            ? [...answers[q.id], value]
+            : answers[q.id].filter((v) => v !== value)
+          : [value];
+        if (q.multi && checked) {
+          const exclusives =
+            q.id === "works"
+              ? ["windows", "newbuild", "unknown"]
+              : q.id === "insulation"
+                ? ["none", "unknown"]
+                : ["unknown"];
+          if (exclusives.includes(value)) selected = [value];
+          else selected = selected.filter((v) => !exclusives.includes(v));
+          if (q.id === "insulation" && value === "walls")
+            selected = selected.filter((v) => v !== "partial");
+          if (q.id === "insulation" && value === "partial")
+            selected = selected.filter((v) => v !== "walls");
+        }
+        if (q.id === "goals" && selected.length > 3) {
+          quiz.querySelector(`[data-answer="${value}"]`).checked = false;
+          error("Kies maximaal 3 doelen.");
+          return;
+        }
+        answers[q.id] = selected;
+        prune();
+        save();
+        quiz
+          .querySelectorAll("[data-answer]")
+          .forEach((e) => (e.checked = selected.includes(e.value)));
+        // Keep the option nodes (and focus) intact. Only dependent fields are updated.
+        document.getElementById("follow").innerHTML = follow(q);
+        bindFields();
+        error("");
+      }
+      function renderStep(focus = false) {
+        renderPreset();
+        screen = "question";
+        prune();
+        let q = questions[step];
+        if (!visibleQuestions().includes(q)) {
+          step = questions.indexOf(visibleQuestions()[0]);
+          q = questions[step];
+        }
+        const visible = visibleQuestions(),
+          n = visible.indexOf(q) + 1,
+          pct = Math.round((n / visible.length) * 100);
+        quiz.innerHTML = `<div class="step"><span>${tr("Vraag {n} van {total}", { n, total: visible.length })}</span><span>${pct}%</span></div><div class="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><h2 id="step-title" tabindex="-1" aria-live="polite">${q.title}</h2><p class="hint" id="step-hint">${q.hint}</p><fieldset class="options" ${q.multi ? "" : 'role="radiogroup"'} aria-labelledby="step-title" aria-describedby="step-hint"><legend class="sr-only">${q.title}</legend>${q.options.map(([v, t]) => `<label class="option"><input type="${q.multi ? "checkbox" : "radio"}" ${q.multi ? "" : 'role="radio"'} name="answer-${q.id}" data-answer="${v}" value="${v}" ${has(q.id, v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</fieldset><div id="follow">${follow(q)}</div><p class="error" id="error" role="alert" aria-live="assertive"></p><div class="actions"><button class="secondary" id="back" type="button" ${n === 1 && !editing ? "disabled" : ""}>${editing ? "Terug naar overzicht" : "← Vorige"}</button><button class="primary" id="next" type="button">${editing ? "Terug naar mijn advies" : n === visible.length ? "Bekijk mijn advies" : "Volgende →"}</button></div>`;
+        quiz
+          .querySelectorAll("[data-answer]")
+          .forEach((e) =>
+            e.addEventListener("change", () => choose(q, e.value, e.checked)),
+          );
+        bindFields();
+        document.getElementById("back").onclick = () => {
+          if (editing) {
+            editing = false;
+            showSummary();
+            return;
+          }
+          step = questions.indexOf(visible[visible.indexOf(q) - 1]);
+          save();
+          renderStep(true);
+        };
+        document.getElementById("next").onclick = () => {
+          if (!answers[q.id].length) {
+            error("Kies een antwoord om verder te gaan.");
+            return;
+          }
+          const invalid = [...quiz.querySelectorAll("input[type=number]")].find(
+            (e) => !e.validity.valid,
+          );
+          if (invalid) {
+            error("Vul een heel getal van 0 of meer in.");
+            invalid.focus();
+            return;
+          }
+          if (editing) {
+            editing = false;
+            const missing = visibleQuestions().find(
+              (v) => !answers[v.id].length,
+            );
+            if (missing) {
+              editing = true;
+              step = questions.indexOf(missing);
+              renderStep(true);
+            } else showResult();
+            return;
+          }
+          const current = visibleQuestions(),
+            i = current.indexOf(q);
+          if (i === current.length - 1) showResult();
+          else {
+            step = questions.indexOf(current[i + 1]);
+            save();
+            renderStep(true);
+          }
+        };
+        if (focus) document.getElementById("step-title").focus();
+      }
+      function recommendation() {
+        const plannedFull =
+          isNew() || (has("works", "roof") && has("works", "walls"));
+        const alreadyInsulated =
+          has("insulation", "roof") && has("insulation", "walls");
+        const cheap = has("budget", "cheap"),
+          extra = has("budget", "extra"),
+          pvc = has("material", "pvc") || has("material", "advice");
+        const names = {
+          pvc: tr("PVC-ramen"),
+          aluminium: tr("aluminium ramen"),
+          wood: tr("houten ramen"),
+          steel: tr("stalen ramen"),
+          advice: tr("PVC-ramen"),
+        };
+        let proposal,
+          why,
+          spend = [],
+          saveOn = [],
+          checks = [],
+          notes = [];
+        if (cheap) {
+          proposal = pvc
+            ? tr("Vergelijk PVC-ramen van 70 en 76 mm.")
+            : tr("Vergelijk eenvoudige uitvoeringen van ") +
+              names[answers.material[0]] +
+              ".";
+          why = tr("U kiest voor een zo laag mogelijke aankoopprijs.");
+          if (plannedFull)
+            why +=
+              tr(" U plant ook nieuwbouw of een brede renovatie. Bespaar daarom niet zonder de isolatie mee te vergelijken.");
+          else if (alreadyInsulated)
+            why +=
+              tr(" Uw woning is al geïsoleerd. Vergelijk daarom ook wat 76 mm extra kost.");
+          spend.push(
+            tr("Goede plaatsing en een warme afstandhouder bij dubbel glas"),
+          );
+          saveOn.push(
+            tr("Vergelijk dubbel en driedubbel glas op prijs en nut voor uw woning"),
+          );
+        } else if (extra) {
+          proposal = pvc
+            ? tr("Vergelijk PVC-ramen van 76 en 82 mm, met driedubbel glas.")
+            : tr("Vergelijk goed isolerende ") +
+              names[answers.material[0]] +
+              tr(" met driedubbel glas.");
+          why = tr("U wilt extra investeren in comfort en isolatie.");
+          spend.push(tr("Driedubbel glas mee laten berekenen"));
+          saveOn.push(
+            tr("Kies 82 mm alleen als het extra voordeel bij uw woning past"),
+          );
+        } else {
+          proposal = pvc
+            ? plannedFull
+              ? tr("Vergelijk PVC-ramen rond 82 mm met driedubbel glas.")
+              : tr("Start met PVC-ramen rond 76 mm.")
+            : tr("Start met ") + names[answers.material[0]] + ".";
+          const reasons = {
+            balance: tr("U zoekt praktisch voordeel voor een redelijke prijs."),
+            unknown:
+              tr("U koos nog geen budget. We nemen een evenwichtige middenweg als vertrekpunt."),
+            fixed:
+              tr("U heeft een vast budget. We vergelijken eerst wat binnen dat bedrag past."),
+          };
+          why = reasons[answers.budget[0]] || reasons.unknown;
+          if (plannedFull)
+            why +=
+              tr(" U plant nieuwbouw of een brede aanpak met dak- en muurisolatie.");
+          else if (alreadyInsulated)
+            why +=
+              tr(" Uw woning is al geïsoleerd; we kijken wat de ramen nog kunnen verbeteren.");
+          spend.push(
+            plannedFull
+              ? tr("Driedubbel glas mee laten berekenen")
+              : tr("Goede plaatsing; dubbel en driedubbel glas vergelijken"),
+          );
+          saveOn.push(
+            tr("Extra opties kiezen waar u er dagelijks voordeel van heeft"),
+          );
+        }
+        if (!pvc)
+          saveOn = saveOn.map((s) =>
+            s.replace(
+              tr("Kies 82 mm alleen als het extra voordeel bij uw woning past"),
+              tr("Vergelijk eenvoudige vormen en afwerkingen"),
+            ),
+          );
+        if (has("material", "advice"))
+          notes.push(
+            tr("We gaan uit van PVC: de meest gekozen prijs-kwaliteit. Aluminium of hout kan ook."),
+          );
+        if (has("goals", "noise")) {
+          spend.push(tr("Akoestisch glas alleen in de kamers aan de lawaaikant"));
+          checks.push(tr("Geluidswering van glas, roosters en plaatsing"));
+          notes.push(
+            tr("U wilt minder lawaai van buiten.") +
+              (f.noiseRooms
+                ? tr(" Het gaat om: ") + f.noiseRooms + "."
+                : tr(" We vragen nog welke kamers aan de lawaaikant liggen.")) +
+              tr(" Driedubbel glas is niet automatisch stiller."),
+          );
+        }
+        if (has("shade", "screens"))
+          spend.push(
+            tr("Screens") +
+              (f.shadeCount ? tr(" voor ") + f.shadeCount + tr(" ramen") : "") +
+              (f.shadeWhere ? tr(" bij ") + f.shadeWhere : ""),
+          );
+        else if (has("shade", "shutters"))
+          spend.push(
+            tr("Rolluiken") +
+              (f.shadeCount ? tr(" voor ") + f.shadeCount + tr(" ramen") : "") +
+              (f.shadeWhere ? tr(" bij ") + f.shadeWhere : ""),
+          );
+        else if (has("goals", "heat"))
+          spend.push(tr("Buitenzonwering bij de kamers die te warm worden"));
+        if (f.sun) notes.push(tr("Zon en warmte: ") + f.sun + ".");
+        let ventilation;
+        if (isNew())
+          ventilation =
+            tr("Bij nieuwbouw stemmen we de ramen af op het geplande ventilatiesysteem. Dat plan is nog na te kijken.");
+        else if (has("ventilation", "d"))
+          ventilation =
+            tr("Uw systeem voert lucht aan én af (systeem D). Ventilatieroosters in de ramen zijn niet nodig bij een correct werkend systeem. We kijken het systeem na.");
+        else if (has("ventilation", "c"))
+          ventilation =
+            tr("Uw ventilator voert lucht af (systeem C). Voorzie ventilatieroosters in de nieuwe ramen van droge kamers, zoals de woonkamer en slaapkamers. Bestaande toevoer en het nodige debiet zijn na te kijken.");
+        else if (has("ventilation", "vents"))
+          ventilation =
+            tr("U heeft roosters in ramen of muren. We kijken na of die voldoende verse lucht geven. Neem de nodige roosters mee op bij het vervangen van ramen.");
+        else
+          ventilation =
+            tr("Voorzie ventilatieroosters in de nieuwe ramen van droge kamers, zoals de woonkamer en slaapkamers. We kijken eerst na hoeveel verse lucht nodig is en hoe de lucht wordt afgevoerd. Alleen ramen openzetten is geen vaste luchttoevoer.");
+        checks.push(
+          isNew()
+            ? tr("Ventilatieplan")
+            : has("ventilation", "d")
+              ? tr("Werking van systeem D")
+              : tr("Ventilatieroosters en luchttoevoer"),
+        );
+        if (has("goals", "security")) {
+          spend.push(
+            tr("Inbraakwerend beslag en gelaagd glas op de benedenverdieping"),
+          );
+          notes.push(
+            tr("Inbraakwerend beslag en gelaagd glas op de benedenverdieping. Weerstandsklasse RC2 bespreken we bij het bezoek. Een los onderdeel maakt het raam nog niet RC2."),
+          );
+        }
+        if (has("goals", "condensation")) {
+          checks.push(tr("Oorzaak van condens of schimmel"));
+          notes.push(
+            tr("Nieuwe ramen garanderen niet dat condens of schimmel verdwijnt. We bekijken eerst de oorzaak.") +
+              (f.condensation ? tr(" U ziet dit: ") + f.condensation + "." : ""),
+          );
+        }
+        if (complex()) {
+          checks.push(tr("Veiligheidsglas en gewicht van driedubbel glas"));
+          notes.push(
+            tr("U koos grote vaste ramen, schuiframen of buitendeuren: veiligheidsglas nagaan en gewicht van driedubbel glas nagaan."),
+          );
+        } else if (has("lowglass", "yes") || has("lowglass", "unknown")) {
+          checks.push(tr("Veiligheidsglas bij laag glas"));
+          if (f.lowglass) notes.push(tr("Laag glas: ") + f.lowglass + ".");
+        }
+        if (has("purpose", "rental")) {
+          notes.push(
+            tr("Voor langdurige verhuur leggen we de nadruk op duurzaam en onderhoudsarm."),
+          );
+          saveOn.push(tr("Eenvoudige afwerkingen die weinig onderhoud vragen"));
+        }
+        if (has("purpose", "sale"))
+          notes.push(
+            tr("Bij verkoop kijken we het EPC-attest na. Een betere EPC-score door nieuwe ramen is niet gegarandeerd."),
+          );
+        if (has("purpose", "holiday"))
+          checks.push(tr("Btw-tarief voor vakantieverhuur na te kijken"));
+        if (f.year && !isNew()) {
+          if (
+            ["pre1950", "1950-1980", "1981-2005", "2006-2015"].includes(f.year)
+          )
+            notes.push(
+              tr("Uw woning lijkt ouder dan 10 jaar. Mogelijk geldt 6% btw voor levering met plaatsing. Eerste ingebruikname, privégebruik en facturatie zijn na te kijken; het bouwjaar alleen volstaat niet."),
+            );
+          else
+            notes.push(
+              tr("Of uw woning ouder dan 10 jaar is en voor 6% btw in aanmerking komt, is na te kijken."),
+            );
+        }
+        if (!has("grant", "no")) {
+          if (["brussels", "wallonia", "outside"].includes(f.region))
+            notes.push(
+              tr("De Vlaamse premie geldt niet voor dit adres; we bekijken de regels van uw gewest of locatie."),
+            );
+          else
+            notes.push(
+              tr("Uw recht op een premie, de aanvraagdatum en de ventilatievoorwaarden zijn na te kijken. Een premie is niet gegarandeerd."),
+            );
+          checks.push(tr("Premievoorwaarden"));
+        }
+        if (has("home", "apartment"))
+          checks.push(
+            tr("Toestemming VME") +
+              (f.vme === "yes" ? tr(" bevestigen") : tr(" na te kijken")),
+          );
+        if (
+          f.parking === "no" ||
+          ["stairs", "narrow", "both"].includes(f.access)
+        )
+          checks.push(tr("Parkeren en toegang voor de plaatsing"));
+        if (f.budget)
+          notes.push(
+            tr("Uw richtbudget: € ") +
+              f.budget +
+              (f.scope ? tr(" voor ") + f.scope : "") +
+              tr(". Dit is geen prijsberekening; haalbaarheid is na te kijken."),
+          );
+        if (f.current === "single")
+          notes.push(
+            tr("U heeft enkel glas. Vergelijk welk nieuw glas bij uw woning past; we beloven geen vaste besparing."),
+          );
+        if (f.current === "oldDouble")
+          notes.push(
+            tr("U heeft oud dubbel glas. We kijken naar de huidige staat en het voordeel van nieuw glas."),
+          );
+        if (f.current === "recent")
+          notes.push(
+            tr("Uw ramen zijn recent. Laat eerst nakijken of vervangen nodig is of een gerichte ingreep volstaat."),
+          );
+        if (has("goals", "energy"))
+          checks.push(tr("Mogelijke invloed op EPC en energieverbruik"));
+        checks.push(tr("Maten en plaatsing"));
+        if (context === "custom")
+          checks.push(tr("Maatwerk: bijzondere afmetingen of wensen bespreken we bij het adviesgesprek"));
+        return {
+          proposal,
+          why,
+          spend: spend.join(". ") + ".",
+          saveOn: saveOn.join(". ") + ".",
+          checks: checks.join("; ") + ".",
+          notes,
+          ventilation,
+        };
+      }
+      const glossary = [
+        [
+          "Profiel: wat zeggen 70, 76 en 82 mm?",
+          "Dit is de montage-diepte van een PVC-profiel, van binnen naar buiten. Het is niet de dikte van het plastic. 70 mm is een basiskeuze, 76 mm een vertrekpunt voor balans. 82 mm is vooral interessant bij nieuwbouw of een brede aanpak met isolatie. Dit is geen vaste regel. Glas, dichtingen en plaatsing tellen ook mee. Deze maten gebruiken we niet als advies voor aluminium, hout of staal.",
+        ],
+        [
+          "Dubbel of driedubbel glas?",
+          "Dubbel glas heeft twee glasbladen, driedubbel glas heeft er drie. Driedubbel glas houdt warmte meestal beter binnen, maar is zwaarder en vaak duurder. We bekijken of het extra voordeel past bij uw woning, de ramen en uw budget.",
+        ],
+        [
+          "Wat is een warme afstandhouder?",
+          "De afstandhouder zit tussen de glasbladen, langs de rand. Een warme afstandhouder (warm edge) is meestal een goedkope verbetering bij dubbel glas. Hij beperkt warmteverlies en verkleint de kans op condens aan de glasrand. Hij maakt dubbel glas niet beter isolerend dan driedubbel glas.",
+        ],
+        [
+          "Welk glas helpt tegen lawaai?",
+          "Driedubbel glas is niet automatisch stiller. Voor geluid kiezen we aangepast akoestisch glas, gericht op de kamers aan de lawaaikant. Ook de roosters, dichtingen en plaatsing tellen mee. De geluidswaarde Rw is nog te bepalen.",
+        ],
+        [
+          "Wat is veiligheidsglas?",
+          "Gelaagd glas heeft een folie die scherven bijeenhoudt. Gehard glas is sterker en breekt in kleine stukjes. Ze zijn niet zomaar uitwisselbaar. We bepalen welk glas nodig is op basis van de plaats en het risico, met controle volgens NBN S 23-002.",
+        ],
+        [
+          "Waarvoor dienen de dichtingen?",
+          "Dichtingen helpen tegen lucht en water tussen de bewegende delen. Meer dichtingen alleen bewijst niet dat een raam beter is. We vergelijken het volledige gekozen raam.",
+        ],
+        [
+          "Ug, Uw en EPC eenvoudig uitgelegd",
+          "Ug geeft het warmteverlies door het glas aan. Uw gaat over het volledige raam, dus glas en profiel samen. Een lager getal betekent minder warmteverlies. EPC beoordeelt de woning als geheel. Een vaste verbetering of besparing kunnen we op basis van deze vragen niet beloven.",
+        ],
+      ];
+      function showResult() {
+        renderPreset();
+        prune();
+        save();
+        screen = "result";
+        const r = recommendation();
+        quiz.innerHTML = `<span class="tag">Uw voorlopige raamadvies</span><h2 class="result-title" id="result-title" tabindex="-1">Een vertrekpunt voor uw woning</h2><dl class="recommendation" aria-label="Uw advies in vijf punten">${[
+          ["Ons voorstel", r.proposal],
+          ["Waarom", r.why],
+          ["Hier loont extra geld", r.spend],
+          ["Hier kunt u besparen", r.saveOn],
+          ["Nog na te kijken", r.checks],
+        ]
+          .map(([t, v]) => `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>`)
+          .join(
+            "",
+          )}</dl><div class="cta"><button class="primary" id="plan" type="button">Plan een gratis adviesgesprek</button><a href="/en/quick-price/" data-rs-route="quickPrice" data-rs-suffix="">Bereken een richtprijs</a><a href="/en/quote-check/" data-rs-route="quoteCheck" data-rs-suffix="">Heeft u al offertes? Laat ze nakijken</a></div><h3 style="font-size:27px">Wat betekent dit voor u?</h3><p id="ventilation-advice">${esc(r.ventilation)}</p>${r.notes.map((n) => `<p>${esc(n)}</p>`).join("")}<details><summary>Uw aantallen en praktische informatie</summary>${practicalSummary()}</details><h3 style="font-size:27px">Even uitgelegd</h3>${glossary.map(([t, p]) => `<details><summary>${t}</summary><p>${p}</p></details>`).join("")}<details><summary>Officiële informatie over premie en btw</summary><p>Uw situatie en de regels op de aanvraag- en factuurdatum zijn na te kijken.</p><p><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-ramen-en-deuren">Mijn VerbouwPremie: ramen en deuren</a></p><p><a href="https://www.vlaanderen.be/bouwen-wonen-en-energie/bouwen-en-verbouwen/premies-voor-renovatie/mijn-verbouwpremie/mijn-verbouwpremie-voor-ramen-en-deuren/ventilatievoorwaarden-mijn-verbouwpremie">Ventilatievoorwaarden</a></p><p><a href="https://financien.belgium.be/nl/particulieren/woning/verbouwen">FOD Financiën: btw bij verbouwen</a></p></details><div class="actions"><button class="secondary" id="edit" type="button">Antwoorden aanpassen</button><button class="secondary" id="restart" type="button">Nieuwe test</button></div>`;
+        document.getElementById("plan").onclick = () =>
+          document.getElementById("contact").showModal();
+        document.getElementById("edit").onclick = showSummary;
+        document.getElementById("restart").onclick = () => {
+          answers = Object.fromEntries(questions.map((q) => [q.id, []]));
+          f = {};
+          step = 0;
+          editing = false;
+          save();
+          renderStep(true);
+        };
+        document.getElementById("result-title").focus();
+      }
+      const fieldLabels = {
+        year: "Bouwjaar",
+        current: "Huidige ramen",
+        region: "Gewest",
+        postcode: "Postcode",
+        floor: "Verdieping",
+        vme: "Toestemming VME",
+        timing: "Planning",
+        noise: "Geluidsbron",
+        noiseRooms: "Kamers aan de lawaaikant",
+        condensation: "Condens of schimmel",
+        budget: "Richtbudget (€)",
+        scope: "Wat zit in het budget",
+        parking: "Parkeren vlakbij",
+        access: "Trappen of doorgang",
+        accessNote: "Toegang",
+        shadeCount: "Aantal ramen met zonwering",
+        shadeWhere: "Plaats zonwering",
+        sun: "Zon en warmte",
+        lowglass: "Laag glas",
+      };
+      function fieldLabel(key) {
+        return (
+          (fieldLabels[key] && tr(fieldLabels[key])) ||
+          (key.startsWith("count_")
+            ? tr("Aantal ") +
+              tr(
+                questions
+                  .find((q) => q.id === "items")
+                  .options.find((o) => o[0] === key.slice(6))?.[1] || "",
+              ).toLowerCase()
+            : tr("Extra informatie"))
+        );
+      }
+      function fieldValue(key, value) {
+        const label = fieldOptions[key]?.find((o) => o[0] === value)?.[1];
+        return label ? tr(label) : value;
+      }
+      function practicalSummary() {
+        return (
+          Object.entries(f)
+            .filter(([, v]) => v !== "")
+            .map(
+              ([key, v]) =>
+                `<p><strong>${esc(fieldLabel(key))}:</strong> ${esc(fieldValue(key, v))}</p>`,
+            )
+            .join("") ||
+          "<p>Er zijn nog geen extra gegevens ingevuld. Die vragen we bij het gesprek.</p>"
+        );
+      }
+      function showSummary() {
+        screen = "summary";
+        quiz.innerHTML = `<h2 id="summary-title" tabindex="-1">Uw antwoorden</h2><p class="hint">Pas een antwoord aan. Daarna keert u terug naar uw advies.</p>${visibleQuestions()
+          .map(
+            (q) =>
+              `<div class="summary-row"><div><h3>${q.title}</h3><p>${esc(answers[q.id].map((v) => tr(q.options.find((o) => o[0] === v)?.[1] || "")).join(", ") || tr("Nog niet ingevuld"))}</p></div><button class="secondary" data-edit="${q.id}" type="button" aria-label="Wijzig: ${q.title}">Wijzig</button></div>`,
+          )
+          .join(
+            "",
+          )}<button class="primary" id="return" type="button" style="margin-top:24px">Terug naar mijn advies</button>`;
+        quiz.querySelectorAll("[data-edit]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              step = questions.findIndex((q) => q.id === b.dataset.edit);
+              editing = true;
+              renderStep(true);
+            }),
+        );
+        document.getElementById("return").onclick = showResult;
+        document.getElementById("summary-title").focus();
+      }
+      document.getElementById("close-contact").onclick = () =>
+        document.getElementById("contact").close();
+      document.addEventListener("rs:languagechange", () => {
+        const active = document.activeElement;
+        if (screen === "result") showResult();
+        else if (screen === "summary") showSummary();
+        else renderStep();
+        if (active && active !== document.body && document.contains(active)) active.focus({ preventScroll: true });
+      });
+      prune();
+      renderStep();
+    </script>
+  <a class="rs-whatsapp" href="https://wa.me/32485950740" target="_blank" rel="noopener noreferrer" aria-label="Message us on WhatsApp"><span aria-hidden="true">◉</span> WhatsApp</a>
+<script src="/assets/locale-runtime.js" defer></script>
+</body>
+</html>

@@ -2,44 +2,102 @@
   "origin": "https://www.ramenspecialist.com",
   "defaultLanguage": "nl",
   "languages": {
-    "nl": { "htmlLang": "nl-BE", "hreflang": "nl-BE", "ogLocale": "nl_BE" },
-    "fr": { "htmlLang": "fr-BE", "hreflang": "fr-BE", "ogLocale": "fr_BE" },
-    "en": { "htmlLang": "en", "hreflang": "en", "ogLocale": "en_BE" }
+    "nl": {
+      "htmlLang": "nl-BE",
+      "hreflang": "nl-BE",
+      "ogLocale": "nl_BE"
+    },
+    "fr": {
+      "htmlLang": "fr-BE",
+      "hreflang": "fr-BE",
+      "ogLocale": "fr_BE"
+    },
+    "en": {
+      "htmlLang": "en",
+      "hreflang": "en",
+      "ogLocale": "en_BE"
+    }
   },
   "pages": {
     "home": {
       "source": "localization/src/index.html",
-      "routes": { "nl": "/nl/", "fr": "/fr/", "en": "/en/" },
+      "routes": {
+        "nl": "/nl/",
+        "fr": "/fr/",
+        "en": "/en/"
+      },
+      "indexable": true
+    },
+    "quiz": {
+      "source": "localization/src/raamadvies.html",
+      "routes": {
+        "nl": "/nl/raamadvies/",
+        "fr": "/fr/conseil-fenetres/",
+        "en": "/en/window-advice/"
+      },
+      "indexable": true
+    },
+    "garage": {
+      "source": "localization/src/garagepoorten.html",
+      "routes": {
+        "nl": "/nl/garagepoorten/",
+        "fr": "/fr/portes-de-garage/",
+        "en": "/en/garage-doors/"
+      },
       "indexable": true
     },
     "quickPrice": {
       "source": "localization/src/snelleprijs.html",
-      "routes": { "nl": "/nl/snelleprijs/", "fr": "/fr/prix-rapide/", "en": "/en/quick-price/" },
+      "routes": {
+        "nl": "/nl/snelleprijs/",
+        "fr": "/fr/prix-rapide/",
+        "en": "/en/quick-price/"
+      },
       "indexable": true
     },
     "quoteCheck": {
       "source": "localization/src/offerte-vergelijker.html",
-      "routes": { "nl": "/nl/offertecheck/", "fr": "/fr/verification-devis/", "en": "/en/quote-check/" },
+      "routes": {
+        "nl": "/nl/offertecheck/",
+        "fr": "/fr/verification-devis/",
+        "en": "/en/quote-check/"
+      },
       "indexable": true
     },
     "configurator": {
       "source": "localization/src/configurator.html",
-      "routes": { "nl": "/nl/configurator/", "fr": "/fr/configurateur/", "en": "/en/configurator/" },
+      "routes": {
+        "nl": "/nl/configurator/",
+        "fr": "/fr/configurateur/",
+        "en": "/en/configurator/"
+      },
       "indexable": false
     },
     "privacy": {
       "source": "localization/src/privacy.html",
-      "routes": { "nl": "/nl/privacy/", "fr": "/fr/confidentialite/", "en": "/en/privacy/" },
+      "routes": {
+        "nl": "/nl/privacy/",
+        "fr": "/fr/confidentialite/",
+        "en": "/en/privacy/"
+      },
       "indexable": false
     },
     "cookies": {
       "source": "localization/src/cookies.html",
-      "routes": { "nl": "/nl/cookies/", "fr": "/fr/cookies/", "en": "/en/cookies/" },
+      "routes": {
+        "nl": "/nl/cookies/",
+        "fr": "/fr/cookies/",
+        "en": "/en/cookies/"
+      },
       "indexable": false
     },
     "terms": {
       "source": "localization/src/algemene-voorwaarden.html",
-      "routes": { "nl": "/nl/algemene-voorwaarden/", "fr": "/fr/conditions-generales/", "en": "/en/terms/" },
+      "routes": {
+        "nl": "/nl/algemene-voorwaarden/",
+        "fr": "/fr/conditions-generales/",
+        "en": "/en/terms/"
+      },
       "indexable": false
     }
   }

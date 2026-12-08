@@ -5,6 +5,7 @@
   let routes;
   let dictionaries;
   let currentGroup;
+  const normalise = value => String(value).replace(/\s+/g, ' ').trim();
 
   const languageFromPath = (pathname = location.pathname) => {
     const first = pathname.split('/').filter(Boolean)[0];
@@ -22,15 +23,15 @@
   };
 
   const groupForPage = page => ({
-    home: 'index', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
+    home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
     configurator: 'configurator', privacy: 'legal', cookies: 'legal', terms: 'legal'
   })[page] || 'index';
 
   const mapFor = (lang, group = currentGroup) => dictionaries?.[lang]?.[group] || {};
-  const reverseMap = lang => Object.fromEntries(Object.entries(mapFor(lang)).map(([source, translated]) => [translated, source]));
+  const reverseMap = lang => Object.fromEntries(Object.entries(mapFor(lang)).map(([source, translated]) => [normalise(translated), source]));
 
   function sourceText(value, lang) {
-    return reverseMap(lang)[value] || value;
+    return reverseMap(lang)[normalise(value)] || value;
   }
 
   function matchTemplate(value, template) {
@@ -50,11 +51,14 @@
   function sourceForValue(value, lang) {
     const sourceMap = mapFor('nl');
     if (Object.prototype.hasOwnProperty.call(sourceMap, value)) return { key: value, params: {} };
-    const exact = reverseMap(lang)[value];
+    const normalized = normalise(value);
+    const sourceKey = Object.keys(sourceMap).find(key => normalise(key) === normalized);
+    if (sourceKey) return { key: sourceKey, params: {} };
+    const exact = reverseMap(lang)[normalized];
     if (exact) return { key: exact, params: {} };
     for (const [source, target] of Object.entries(sourceMap)) {
       const localized = mapFor(lang)[source] || source;
-      const params = matchTemplate(value, source) || matchTemplate(value, localized);
+      const params = matchTemplate(normalized, normalise(source)) || matchTemplate(normalized, normalise(localized));
       if (params) return { key: source, params };
       if (localized === value) return { key: source, params: {} };
       if (target === value) return { key: source, params: {} };
@@ -63,7 +67,9 @@
   }
 
   function translateValue(source, params, language) {
-    const translated = mapFor(language)[source] || source;
+    const map = mapFor(language);
+    const key = map[source] ? source : Object.keys(map).find(item => normalise(item) === normalise(source));
+    const translated = map[key] || source;
     return translated.replace(/\{([a-zA-Z0-9_]+)\}/g, (token, name) => params[name] ?? token);
   }
 
@@ -119,6 +125,14 @@
     });
   }
 
+  function translateMailSubjects(to) {
+    document.querySelectorAll('a[data-rs-source-subject][href^="mailto:"]').forEach(link => {
+      const source = decodeKey(link.getAttribute('data-rs-source-subject'));
+      const address = link.getAttribute('href').replace(/^mailto:/i, '').split('?')[0];
+      link.setAttribute('href', `mailto:${address}?subject=${encodeURIComponent(translateValue(source, {}, to))}`);
+    });
+  }
+
   function updateMetadata(from, to, pageKey) {
     const page = routes.pages[pageKey];
     const oldTitle = document.title;
@@ -128,6 +142,12 @@
     if (description) {
       const source = sourceText(description.content, from);
       description.content = mapFor(to)[source] || source;
+    }
+    for (const selector of ['meta[property="og:title"]', 'meta[property="og:description"]', 'meta[name="twitter:title"]', 'meta[name="twitter:description"]']) {
+      const meta = document.querySelector(selector);
+      if (!meta) continue;
+      const source = sourceText(meta.content, from);
+      meta.content = mapFor(to)[source] || source;
     }
     const canonical = document.querySelector('link[rel="canonical"]');
     if (canonical) canonical.href = `${routes.origin}${page.routes[to]}`;
@@ -143,34 +163,21 @@
     if (ogUrl) ogUrl.content = `${routes.origin}${page.routes[to]}`;
   }
 
-  function addSwitcher() {
-    const host = document.querySelector('#nav, header .nav, header .wrap, header .topbar, header .hdr-right, .page') || document.body;
-    const existing = document.querySelector('.rs-language-switch');
-    if (existing) {
-      // Generated statically (works without JS); move it into the preferred header slot if there is one.
-      if (host && !host.matches('.page') && host !== document.body && existing.parentElement !== host) host.append(existing);
-      updateSwitcher(languageFromPath());
-      return;
-    }
-    if (!host) return;
-    const nav = document.createElement('nav');
-    nav.className = 'rs-language-switch';
-    nav.setAttribute('aria-label', 'Language');
-    const accessibleNames = { nl: 'Nederlands', fr: 'Français', en: 'English' };
-    nav.innerHTML = languageCodes.map(code => `<a href="${routes.pages[pageForPath()].routes[code]}" hreflang="${routes.languages[code].hreflang}" lang="${routes.languages[code].htmlLang}" aria-label="${accessibleNames[code]}" data-rs-language="${code}">${code.toUpperCase()}</a>`).join('');
-    if (host.matches('.page')) host.prepend(nav);
-    else host.append(nav);
-    if (document.getElementById('rs-language-switch-style')) { updateSwitcher(languageFromPath()); return; }
-    const style = document.createElement('style');
-    style.id = 'rs-language-switch-style';
-    style.textContent = '.rs-language-switch{display:inline-flex;align-items:center;gap:3px;margin-inline-start:8px;flex:none}.rs-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:42px;padding:0 7px;border-radius:8px;color:inherit;text-decoration:none;font:700 .82rem/1 system-ui,sans-serif}.rs-language-switch a[aria-current=page]{background:#e7efe9;color:#315f4b}.rs-language-switch a:focus-visible{outline:3px solid #234838;outline-offset:2px}@media(max-width:620px){.rs-language-switch{gap:0;margin-inline-start:4px}.rs-language-switch a{min-width:34px;min-height:40px;padding-inline:4px}}';
-    document.head.append(style);
-    updateSwitcher(languageFromPath());
+  function localizeRouteLinks(root, language) {
+    const links = root.matches?.('a[data-rs-route]') ? [root] : [];
+    root.querySelectorAll?.('a[data-rs-route]').forEach(link => links.push(link));
+    links.forEach(link => {
+      const page = routes.pages[link.dataset.rsRoute];
+      if (page) link.href = `${page.routes[language]}${link.dataset.rsSuffix || ''}`;
+    });
   }
 
   function updateSwitcher(language) {
-    const labels = { nl: 'Taal', fr: 'Langue', en: 'Language' };
-    document.querySelector('.rs-language-switch')?.setAttribute('aria-label', labels[language]);
+    const labels = {
+      top: { nl: 'Taalkeuze', fr: 'Choix de la langue', en: 'Choose language' },
+      bottom: { nl: 'Taalkeuze onderaan de pagina', fr: 'Choix de la langue en bas de page', en: 'Choose language (bottom of page)' }
+    };
+    document.querySelectorAll('.rs-language-switch').forEach(nav => nav.setAttribute('aria-label', (labels[nav.dataset.rsPosition] || labels.top)[language]));
     document.querySelectorAll('a[data-rs-route]').forEach(link => {
       const page = routes.pages[link.dataset.rsRoute];
       if (page) link.href = `${page.routes[language]}${link.dataset.rsSuffix || ''}`;
@@ -198,6 +205,7 @@
       translateTextNode(node, from, next);
     }
     document.querySelectorAll('[aria-label],[alt],[placeholder],[title]').forEach(element => translateAttributes(element, from, next));
+    translateMailSubjects(next);
     updateMetadata(from, next, pageKey);
     const page = routes.pages[pageKey];
     const nextUrl = new URL(page.routes[next], location.origin);
@@ -219,10 +227,7 @@
       routes = await fetch('/assets/locale-routes.json').then(response => { if (!response.ok) throw new Error('Route list unavailable'); return response.json(); });
       const pageKey = pageForPath();
       currentGroup = groupForPage(pageKey);
-      // One small dictionary per page group instead of every page in every language.
-      const groupDictionary = await fetch(`/assets/i18n/${currentGroup}.json`).then(response => { if (!response.ok) throw new Error('Translations unavailable'); return response.json(); });
-      dictionaries = Object.fromEntries(languageCodes.map(code => [code, { [currentGroup]: groupDictionary[code] || {} }]));
-      addSwitcher();
+      dictionaries = await fetch(`/assets/i18n/${currentGroup}.json`).then(response => { if (!response.ok) throw new Error('Translations unavailable'); return response.json(); });
       const currentLanguage = languageFromPath();
       window.rsTranslate = (source, params = {}) => translateValue(source, params, languageFromPath());
       document.addEventListener('click', event => {
@@ -254,11 +259,14 @@
               if (!node.parentElement?.closest('script,style,noscript,textarea,code,pre,[data-no-translate],.rs-language-switch')) translateTextNode(node, language, language);
             }
             if (added.matches?.('[aria-label],[alt],[placeholder],[title]')) translateAttributes(added, language, language);
+            // Links rendered later by a tool (e.g. quiz result CTAs) must point to the current language.
+            localizeRouteLinks(added, language);
             added.querySelectorAll?.('[aria-label],[alt],[placeholder],[title]').forEach(element => translateAttributes(element, language, language));
           }
         });
       }));
       observer.observe(document.body, { childList: true, subtree: true });
+      document.dispatchEvent(new CustomEvent('rs:languagechange', { detail: { language: currentLanguage } }));
     } catch (error) {
       console.error('[RamenSpecialist locale]', error);
     }

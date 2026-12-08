@@ -1,16 +1,15 @@
 (() => {
-  // Single source of truth: localization/{nl,fr,en}.json → generated assets/i18n/snelleprijs.js (window.RS_SP_I18N).
-  const data = window.RS_SP_I18N || { nl: { dyn: {}, product: {}, text: {} } };
-  const languages = ['nl', 'fr', 'en'];
-  const routeLanguage = location.pathname.split('/').filter(Boolean)[0];
-  let language = languages.includes(routeLanguage) ? routeLanguage : 'nl';
-  const pick = (section, key) => data[language]?.[section]?.[key] ?? data.nl?.[section]?.[key];
-  window.rsT = (key, fallback = '') => pick('dyn', key) ?? fallback;
-  window.rsProductName = id => pick('product', id) ?? id;
-  window.rsText = source => data[language]?.text?.[source] ?? source;
-  window.rsLanguage = () => language;
-  window.rsSetLanguage = lang => {
-    // locale-runtime.js dispatches rs:languagechange right after this call.
-    language = languages.includes(lang) ? lang : 'nl';
+  // Source of truth: localization/{nl,fr,en}.json (group "snelleprijs").
+  // scripts/generate-locales.mjs writes assets/i18n/snelleprijs-dyn.js (window.RS_SP_DYN),
+  // so dynamic strings are correct on first render, before locale-runtime.js has loaded.
+  const activeLanguage = () => document.documentElement.lang.startsWith('fr') ? 'fr' : document.documentElement.lang.startsWith('en') ? 'en' : 'nl';
+  const local = (source, lang = activeLanguage()) => window.RS_SP_DYN?.[lang]?.[source] ?? window.RS_SP_DYN?.nl?.[source];
+  const lookup = source => {
+    const value = window.rsTranslate?.(source);
+    return value && value !== source ? value : local(source);
   };
+  window.rsT = (key, fallback = '') => lookup(`@dyn.${key}`) || fallback || key;
+  window.rsProductName = id => lookup(`@product.${id}`) || id;
+  window.rsText = source => lookup(source) || source;
+  window.rsLanguage = activeLanguage;
 })();

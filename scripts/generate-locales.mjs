@@ -10,12 +10,15 @@ const dictionaries = Object.fromEntries(await Promise.all(languages.map(async la
   JSON.parse(await readFile(path.join(root, `localization/${lang}.json`), 'utf8'))
 ])));
 const groupForPage = {
-  home: 'index', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
+  home: 'index', quiz: 'raamadvies', garage: 'garagepoorten', quickPrice: 'snelleprijs', quoteCheck: 'offertecheck',
   configurator: 'configurator', privacy: 'legal', cookies: 'legal', terms: 'legal'
 };
 const sourceRoutes = {
-  'index.html': 'home', 'snelleprijs.html': 'quickPrice',
+  'index.html': 'home', 'raamadvies.html': 'quiz', 'prototypes/raamadvies/index.html': 'quiz',
+  'garagepoorten.html': 'garage', 'snelleprijs.html': 'quickPrice',
   'offerte-vergelijker.html': 'quoteCheck', 'configurator.html': 'configurator',
+  'snelleprijs': 'quickPrice', 'prix-rapide': 'quickPrice', 'quick-price': 'quickPrice',
+  'offerte-vergelijker': 'quoteCheck', 'offertecheck': 'quoteCheck', 'verification-devis': 'quoteCheck', 'quote-check': 'quoteCheck',
   'privacy.html': 'privacy', 'cookies.html': 'cookies', 'algemene-voorwaarden.html': 'terms'
 };
 
@@ -42,7 +45,7 @@ function rewriteTextNodes(html, textMap) {
   html = html.replace(/>([^<>]+)</g, (whole, encoded) => {
     const source = decodeHtml(encoded);
     const key = source.trim();
-    const translated = textMap[key];
+    const translated = textMap[key] || textMap[key.replace(/\s+/g, ' ')];
     if (!translated) return whole;
     const left = source.match(/^\s*/)?.[0] || '';
     const right = source.match(/\s*$/)?.[0] || '';
@@ -69,11 +72,14 @@ function switcherHtml(routesByLang, current) {
   const links = languages.map(code => `<a href="${routesByLang[code]}" hreflang="${manifest.languages[code].hreflang}" lang="${manifest.languages[code].htmlLang}" aria-label="${switchNames[code]}" data-rs-language="${code}"${code === current ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('');
   return `<nav class="rs-language-switch" aria-label="${switchLabels[current]}">${links}</nav>`;
 }
-function insertSwitcher(html, nav) {
-  if (/<\/header>/i.test(html)) return html.replace(/<\/header>/i, `${nav}</header>`);
-  const page = html.match(/<(\w+)\b[^>]*class="[^"]*\bpage\b[^"]*"[^>]*>/i);
-  if (page) return html.replace(page[0], `${page[0]}${nav}`);
-  return html.replace(/<body\b[^>]*>/i, match => `${match}${nav}`);
+function localizeMailSubjects(html, textMap) {
+  return html.replace(/href="mailto:([^"?]*)\?subject=([^"&]*)"/gi, (whole, address, encoded) => {
+    const source = decodeURIComponent(encoded);
+    const translated = textMap[source];
+    if (!translated) return whole;
+    const stableKey = Buffer.from(source, 'utf8').toString('base64url');
+    return `href="mailto:${address}?subject=${encodeURIComponent(translated)}" data-rs-source-subject="${stableKey}"`;
+  });
 }
 
 function localizedRoute(routeKey, lang) {
@@ -153,11 +159,19 @@ function seoHead(html, pageKey, lang, page, map) {
   html = html.replace(/<html\b[^>]*>/i, `<html lang="${langMeta.htmlLang}">`);
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
   if (description) html = setMeta(html, 'description', description);
-  html = html.replace(/<meta\s+(property|name)="((?:og|twitter):(?:title|description))"\s+content=(['"])([\s\S]*?)\3\s*\/?>/gi, (whole, attr, name, q, content) => {
-    const value = decodeHtml(content);
-    const localized = map[value] || value;
-    return `<meta ${attr}="${name}" content="${escapeHtml(localized)}">`;
-  });
+  // Social previews always follow the localized title/description (also on pages that had no OG tags).
+  html = html.replace(/<meta\s+(?:property|name)="(?:og:title|og:description|og:type|twitter:title|twitter:description|twitter:card)"[^>]*>\s*/gi, '');
+  const hasImage = /<meta\s+property="og:image"/i.test(html);
+  const social = [
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:title" content="${escapeHtml(title)}">`,
+    description ? `<meta property="og:description" content="${escapeHtml(description)}">` : '',
+    hasImage ? '' : `<meta property="og:image" content="${manifest.origin}/assets/hero-house.jpg">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${escapeHtml(title)}">`,
+    description ? `<meta name="twitter:description" content="${escapeHtml(description)}">` : ''
+  ].filter(Boolean).join('\n  ');
+  html = html.replace(/<\/head>/i, `  ${social}\n</head>`);
   html = html.replace(/<link\s+rel="(?:canonical|alternate)"[^>]*>\s*/gi, '');
   html = html.replace(/<meta\s+property="og:(?:locale|url)"[^>]*>\s*/gi, '');
   const canonical = `${manifest.origin}${page.routes[lang]}`;
@@ -170,20 +184,44 @@ function seoHead(html, pageKey, lang, page, map) {
   return html;
 }
 
+const languageNavLabels = {
+  top: { nl: 'Taalkeuze', fr: 'Choix de la langue', en: 'Choose language' },
+  bottom: { nl: 'Taalkeuze onderaan de pagina', fr: 'Choix de la langue en bas de page', en: 'Choose language (bottom of page)' }
+};
+function languageNav(page, lang, position = 'top') {
+  const label = languageNavLabels[position][lang];
+  return `<nav class="rs-language-switch" data-rs-position="${position}" aria-label="${label}">${languages.map(code => `<a href="${page.routes[code]}" lang="${manifest.languages[code].htmlLang}" hreflang="${manifest.languages[code].hreflang}" data-rs-language="${code}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}</nav>`;
+}
+function whatsappButton(lang) {
+  const labels = { nl: 'Stel uw vraag via WhatsApp', fr: 'Contactez-nous sur WhatsApp', en: 'Message us on WhatsApp' };
+  return `<a class="rs-whatsapp" href="https://wa.me/32485950740" target="_blank" rel="noopener noreferrer" aria-label="${labels[lang]}"><span aria-hidden="true">◉</span> WhatsApp</a>`;
+}
+
 for (const [pageKey, page] of Object.entries(manifest.pages)) {
   const source = await readFile(path.join(root, page.source), 'utf8');
   for (const lang of languages) {
     const map = mapsFor(lang, pageKey);
     let html = rewriteTextNodes(source, map);
     html = rewriteAttributes(html, map);
+    html = localizeMailSubjects(html, map);
     html = localizeLinks(html, lang);
     html = seoHead(html, pageKey, lang, page, map);
+    html = html.replace(/<div\b[^>]*class="language-switch"[^>]*>[\s\S]*?<\/div>/i, '');
+    const switcher = languageNav(page, lang, 'top');
+    const bottomSwitcher = languageNav(page, lang, 'bottom');
+    if (/<div class="container nav"[^>]*>[\s\S]*?<\/div><\/header>/i.test(html)) {
+      html = html.replace(/(<div class="container nav"[^>]*>[\s\S]*?)(<\/div><\/header>)/i, `$1${switcher}$2`);
+    } else if (/<\/header>/i.test(html)) html = html.replace(/<\/header>/i, `${switcher}</header>`);
+    else if (/<main\b[^>]*>/i.test(html)) html = html.replace(/<main\b[^>]*>/i, match => `${match}${switcher}`);
+    else html = html.replace(/<body\b[^>]*>/i, match => `${match}${switcher}`);
+    // Every page gets a language switch at the bottom too; pages without a footer get a small one.
+    if (/<\/footer>/i.test(html)) html = html.replace(/<\/footer>/i, `${bottomSwitcher}</footer>`);
+    else html = html.replace(/<\/body>/i, `<footer class="rs-lang-footer">${bottomSwitcher}</footer>\n</body>`);
+    html = html.replace(/<\/head>/i, '<style>.rs-language-switch{display:flex;align-items:center;gap:4px;flex-shrink:0}.rs-language-switch a{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:38px;padding:0 7px;border-radius:7px;color:inherit;text-decoration:none;font:700 .8rem/1 system-ui,sans-serif}.rs-language-switch a[aria-current=page]{background:#f2e7df;color:#a33c12}.rs-language-switch a:focus-visible{outline:3px solid #234838;outline-offset:2px}.rs-lang-footer{display:flex;justify-content:center;padding:20px 16px 96px}.rs-whatsapp{position:fixed;z-index:25;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 17px;border-radius:99px;background:#168b52;color:#fff;text-decoration:none;font:700 .9rem/1 system-ui,sans-serif;box-shadow:0 8px 25px #0003}.rs-whatsapp:focus-visible{outline:3px solid #153f2d;outline-offset:3px}@media(max-width:620px){header>.rs-language-switch{padding:10px 16px}header .rs-language-switch{gap:0}header .rs-language-switch a{min-width:32px;min-height:36px}.rs-whatsapp{bottom:88px;right:12px}}</style></head>');
     html = html.replace(/<select\b[^>]*\bid="language"[^>]*>[\s\S]*?<\/select>/i, '');
     html = html.replace(/<div\b[^>]*class="langs"[^>]*>[\s\S]*?<\/div>/i, '');
-    html = html.replace(/<\/head>/i, `${switchStyle}\n</head>`);
     if (!/<link[^>]+rel="icon"/i.test(html)) html = html.replace(/<\/head>/i, '<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">\n</head>');
-    html = insertSwitcher(html, switcherHtml(page.routes, lang));
-    html = html.replace(/<\/body>/i, '<script src="/assets/locale-runtime.js" defer></script>\n</body>');
+    html = html.replace(/<\/body>/i, `${whatsappButton(lang)}\n<script src="/assets/locale-runtime.js" defer></script>\n</body>`);
     const output = path.join(root, 'public', page.routes[lang].replace(/^\//, ''), 'index.html');
     await mkdir(path.dirname(output), { recursive: true });
     await writeFile(output, html);
@@ -193,21 +231,23 @@ for (const [pageKey, page] of Object.entries(manifest.pages)) {
 await mkdir(path.join(root, 'public/assets'), { recursive: true });
 await writeFile(path.join(root, 'public/assets/locale-routes.json'), JSON.stringify(manifest));
 await rm(path.join(root, 'public/assets/locale-dictionaries.json'), { force: true });
-await mkdir(path.join(root, 'public/assets/i18n'), { recursive: true });
 const groups = [...new Set(Object.values(groupForPage)), 'common'];
 for (const group of groups) {
-  const perGroup = Object.fromEntries(languages.map(lang => [lang, dictionaries[lang][group] || {}]));
-  await writeFile(path.join(root, `public/assets/i18n/${group}.json`), JSON.stringify(perGroup));
+  const grouped = Object.fromEntries(languages.map(lang => [lang, { [group]: dictionaries[lang][group] || {} }]));
+  await mkdir(path.join(root, 'public/assets/i18n'), { recursive: true });
+  await writeFile(path.join(root, `public/assets/i18n/${group}.json`), JSON.stringify(grouped));
 }
-// Snelle Prijs runs synchronously before the runtime; give it its own script with the same source of truth.
-const sp = Object.fromEntries(languages.map(lang => {
-  const g = dictionaries[lang].snelleprijs || {};
-  const pickPrefix = prefix => Object.fromEntries(Object.entries(g).filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k.slice(prefix.length), v]));
-  const text = Object.fromEntries(Object.entries(g).filter(([k]) => !/^(dyn|product)\./.test(k)));
-  return [lang, { dyn: pickPrefix('dyn.'), product: pickPrefix('product.'), text }];
+// Snelle Prijs renders dynamic texts before locale-runtime.js has loaded: give it a small synchronous dictionary.
+const spStatic = ['Nog geen elementen', 'Richtprijs na uw keuze', 'Verder →', 'Gratis opmeting aanvragen', 'Budget', 'Optimaal', 'Dubbel glas', 'Driedubbel glas'];
+const spDyn = Object.fromEntries(languages.map(lang => {
+  const group = dictionaries[lang].snelleprijs || {};
+  return [lang, Object.fromEntries(Object.entries(group).filter(([key]) => key.startsWith('@') || spStatic.includes(key)))];
 }));
-await writeFile(path.join(root, 'public/assets/i18n/snelleprijs.js'), `window.RS_SP_I18N=${JSON.stringify(sp)};\n`);
-
+await writeFile(path.join(root, 'public/assets/i18n/snelleprijs-dyn.js'), `window.RS_SP_DYN=${JSON.stringify(spDyn)};\n`);
+const indexable = Object.values(manifest.pages).filter(page => page.indexable);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${indexable.flatMap(page => languages.map(lang => `  <url><loc>${manifest.origin}${page.routes[lang]}</loc>${Object.entries(page.routes).map(([alternate, route]) => `<xhtml:link rel="alternate" hreflang="${manifest.languages[alternate].hreflang}" href="${manifest.origin}${route}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${manifest.origin}${page.routes.nl}"/></url>`)).join('\n')}\n</urlset>\n`;
+await writeFile(path.join(root, 'public/sitemap.xml'), sitemap);
+await writeFile(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${manifest.origin}/sitemap.xml\n`);
 // 404 pages (Cloudflare Pages serves the nearest 404.html with status 404).
 const notFound = lang => {
   const t = key => dictionaries[lang].common?.[key] || key;
@@ -242,14 +282,4 @@ ${switcherHtml(homes, lang).replace('data-rs-language', 'data-rs-static')}
 await writeFile(path.join(root, 'public/404.html'), notFound(manifest.defaultLanguage));
 for (const lang of languages) await writeFile(path.join(root, `public/${lang}/404.html`), notFound(lang));
 
-// robots.txt + sitemap.xml (only indexable pages, with alternates).
-await writeFile(path.join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${manifest.origin}/sitemap.xml\n`);
-const urls = [];
-for (const page of Object.values(manifest.pages)) {
-  if (!page.indexable) continue;
-  const alternates = languages.map(code => `    <xhtml:link rel="alternate" hreflang="${manifest.languages[code].hreflang}" href="${manifest.origin}${page.routes[code]}"/>`)
-    .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${manifest.origin}${page.routes[manifest.defaultLanguage]}"/>`).join('\n');
-  for (const lang of languages) urls.push(`  <url>\n    <loc>${manifest.origin}${page.routes[lang]}</loc>\n${alternates}\n  </url>`);
-}
-await writeFile(path.join(root, 'public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
-console.log(`Generated ${Object.keys(manifest.pages).length * languages.length} localized static pages.`);
+console.log(`Generated ${Object.keys(manifest.pages).length * languages.length} localized static pages and ${groups.length} page dictionaries.`);
