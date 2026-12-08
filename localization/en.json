@@ -1123,7 +1123,22 @@
     "Maatwerk: bijzondere afmetingen of wensen": "Custom: special sizes or requests",
     "We houden er rekening mee en bespreken uw wensen bij het adviesgesprek. U kunt uw antwoorden altijd wijzigen.": "We take this into account and discuss your wishes during the advice call. You can change your answers at any time.",
     "Dit antwoord is al ingevuld. U kunt het bij de vragen altijd wijzigen.": "This answer has already been filled in. You can change it in the questions at any time.",
-    "Maatwerk: bijzondere afmetingen of wensen bespreken we bij het adviesgesprek": "Custom: we discuss special sizes or requests during the advice call"
+    "Maatwerk: bijzondere afmetingen of wensen bespreken we bij het adviesgesprek": "Custom: we discuss special sizes or requests during the advice call",
+    "Wilt u iets toevoegen?": "Anything to add?",
+    "Extra informatie (optioneel)": "Additional information (optional)",
+    "Wat moeten we nog weten?": "What else should we know?",
+    "Aantal: {item} (optioneel)": "Number of {item} (optional)",
+    "Huidige ramen": "Current windows",
+    "Bijvoorbeeld de woonkamer in de namiddag": "For example, the living room in the afternoon",
+    "Om welke ramen gaat het? (optioneel)": "Which windows are they? (optional)",
+    "Welke kamers worden warm, en wanneer? (optioneel)": "Which rooms get too warm, and when? (optional)",
+    "Meerdere antwoorden mogelijk. U kunt aantallen en de toegang tot uw woning hieronder invullen.": "Select all that apply. You can add quantities and details about access to your home below.",
+    "Kies maximaal 3 doelen.": "Choose up to 3 priorities.",
+    "Kies een antwoord om verder te gaan.": "Choose an answer to continue.",
+    "Vul een heel getal van 0 of meer in.": "Enter a whole number of 0 or more.",
+    "Voortgang": "Progress",
+    "Uw advies in vijf punten": "Your advice in five points",
+    "Wijzig: {title}": "Edit: {title}"
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Sectional garage doors",

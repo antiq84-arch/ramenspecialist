@@ -78,4 +78,5 @@
 - Додано з ZIP `codex-site-quiz-i18n-56ce2e6-fixed-v4`: квіз Raamadvies (`/nl/raamadvies/`, `/fr/conseil-fenetres/`, `/en/window-advice/`) і гаражні ворота (`/nl/garagepoorten/`, `/fr/portes-de-garage/`, `/en/garage-doors/`). Їхні вихідні сторінки лежать у `localization/src/`.
 - Взято з v4: генератор (нижній перемикач, WhatsApp, `og:*`, тема `mailto`), runtime, словники, `_redirects`, `functions/_middleware.js`.
 - Лишилося з цієї гілки: 404 для кожної мови (група `common`), `_headers` з noindex і fallback для favicon.
-- Snelle Prijs тепер бере тексти з `assets/i18n/snelleprijs-dyn.js` (`RS_SP_DYN`). Старий `assets/i18n/snelleprijs.js` більше не підключається жодною сторінкою, але файл залишено.
+- Snelle Prijs тепер бере тексти з `assets/i18n/snelleprijs-dyn.js` (`RS_SP_DYN`). Старий `assets/i18n/snelleprijs.js` ніде не підключався, тому його видалено.
+- Квіз: усі динамічні підписи полів, підказки, повідомлення про помилки та aria-мітки (прогрес, підсумок, «Wijzig: …») тепер проходять через `tr()`; бракуючі ключі додано у `raamadvies` для NL/FR/EN.

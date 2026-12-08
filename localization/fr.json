@@ -1124,7 +1124,22 @@
     "Maatwerk: bijzondere afmetingen of wensen": "Sur mesure : dimensions ou souhaits particuliers",
     "We houden er rekening mee en bespreken uw wensen bij het adviesgesprek. U kunt uw antwoorden altijd wijzigen.": "Nous en tenons compte et discutons de vos souhaits lors de l'entretien-conseil. Vous pouvez toujours modifier vos réponses.",
     "Dit antwoord is al ingevuld. U kunt het bij de vragen altijd wijzigen.": "Cette réponse est déjà remplie. Vous pouvez toujours la modifier dans les questions.",
-    "Maatwerk: bijzondere afmetingen of wensen bespreken we bij het adviesgesprek": "Sur mesure : nous discutons des dimensions ou souhaits particuliers lors de l'entretien-conseil"
+    "Maatwerk: bijzondere afmetingen of wensen bespreken we bij het adviesgesprek": "Sur mesure : nous discutons des dimensions ou souhaits particuliers lors de l'entretien-conseil",
+    "Wilt u iets toevoegen?": "Vous souhaitez ajouter quelque chose ?",
+    "Extra informatie (optioneel)": "Informations complémentaires (facultatif)",
+    "Wat moeten we nog weten?": "Que devons-nous encore savoir ?",
+    "Aantal: {item} (optioneel)": "Nombre : {item} (facultatif)",
+    "Huidige ramen": "Châssis actuels",
+    "Bijvoorbeeld de woonkamer in de namiddag": "Par exemple le séjour l’après-midi",
+    "Om welke ramen gaat het? (optioneel)": "De quels châssis s’agit-il ? (facultatif)",
+    "Welke kamers worden warm, en wanneer? (optioneel)": "Quelles pièces deviennent trop chaudes, et quand ? (facultatif)",
+    "Meerdere antwoorden mogelijk. U kunt aantallen en de toegang tot uw woning hieronder invullen.": "Plusieurs réponses possibles. Vous pouvez indiquer ci-dessous les quantités et l’accès à votre logement.",
+    "Kies maximaal 3 doelen.": "Choisissez jusqu’à 3 objectifs.",
+    "Kies een antwoord om verder te gaan.": "Choisissez une réponse pour continuer.",
+    "Vul een heel getal van 0 of meer in.": "Indiquez un nombre entier égal ou supérieur à 0.",
+    "Voortgang": "Progression",
+    "Uw advies in vijf punten": "Votre conseil en cinq points",
+    "Wijzig: {title}": "Modifier : {title}"
   },
   "garagepoorten": {
     "Sectionale garagepoorten": "Portes sectionnelles",

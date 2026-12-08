@@ -995,13 +995,13 @@
         }
       }
       function input(key, label, type = "text", placeholder = "") {
-        return `<label class="field">${label}<input data-field="${key}" type="${type}" ${type === "number" ? 'min="0" step="1" inputmode="numeric"' : ""} value="${esc(f[key])}" placeholder="${esc(placeholder)}"></label>`;
+        return `<label class="field">${tr(label)}<input data-field="${key}" type="${type}" ${type === "number" ? 'min="0" step="1" inputmode="numeric"' : ""} value="${esc(f[key])}" placeholder="${esc(placeholder && tr(placeholder))}"></label>`;
       }
       function select(key, label, options) {
-        return `<label class="field">${label}<select data-field="${key}"><option value="">Kies een optie</option>${options.map(([v, t]) => `<option value="${v}" ${f[key] === v ? "selected" : ""}>${t}</option>`).join("")}</select></label>`;
+        return `<label class="field">${tr(label)}<select data-field="${key}"><option value="">${tr("Kies een optie")}</option>${options.map(([v, t]) => `<option value="${v}" ${f[key] === v ? "selected" : ""}>${tr(t)}</option>`).join("")}</select></label>`;
       }
       function radioField(key, label, options) {
-        return `<fieldset role="radiogroup" aria-labelledby="label-${key}"><legend id="label-${key}">${label}</legend><div class="options">${options.map(([v, t]) => `<label class="option"><input type="radio" name="field-${key}" data-field="${key}" value="${v}" ${f[key] === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
+        return `<fieldset role="radiogroup" aria-labelledby="label-${key}"><legend id="label-${key}">${tr(label)}</legend><div class="options">${options.map(([v, t]) => `<label class="option"><input type="radio" name="field-${key}" data-field="${key}" value="${v}" ${f[key] === v ? "checked" : ""}><span>${tr(t)}</span></label>`).join("")}</div></fieldset>`;
       }
       function follow(q) {
         if (!answers[q.id].length) return "";
@@ -1075,9 +1075,9 @@
           for (const v of answers.items.filter((v) => v !== "unknown"))
             s += input(
               "count_" + v,
-              "Aantal: " +
-                q.options.find((o) => o[0] === v)[1].toLowerCase() +
-                " (optioneel)",
+              tr("Aantal: {item} (optioneel)", {
+                item: tr(q.options.find((o) => o[0] === v)[1]).toLowerCase(),
+              }),
               "number",
             );
           s +=
@@ -1117,7 +1117,7 @@
         }
         if (q.id === "lowglass" && has("lowglass", "yes"))
           s += input("lowglass", "Om welke ramen gaat het? (optioneel)");
-        return `${s ? '<div class="follow">' + s + "</div>" : ""}<details><summary>Wilt u iets toevoegen?</summary><label class="field">Extra informatie (optioneel)<textarea data-field="extra_${q.id}" placeholder="Wat moeten we nog weten?">${esc(f["extra_" + q.id])}</textarea></label></details>`;
+        return `${s ? '<div class="follow">' + s + "</div>" : ""}<details><summary>${tr("Wilt u iets toevoegen?")}</summary><label class="field">${tr("Extra informatie (optioneel)")}<textarea data-field="extra_${q.id}" placeholder="${tr("Wat moeten we nog weten?")}">${esc(f["extra_" + q.id])}</textarea></label></details>`;
       }
       function bindFields() {
         quiz.querySelectorAll("[data-field]").forEach((e) => {
@@ -1133,7 +1133,7 @@
         });
       }
       function error(text) {
-        document.getElementById("error").textContent = text;
+        document.getElementById("error").textContent = tr(text);
       }
       function choose(q, value, checked) {
         let selected = q.multi
@@ -1183,7 +1183,7 @@
         const visible = visibleQuestions(),
           n = visible.indexOf(q) + 1,
           pct = Math.round((n / visible.length) * 100);
-        quiz.innerHTML = `<div class="step"><span>${tr("Vraag {n} van {total}", { n, total: visible.length })}</span><span>${pct}%</span></div><div class="progress" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><h2 id="step-title" tabindex="-1" aria-live="polite">${q.title}</h2><p class="hint" id="step-hint">${q.hint}</p><fieldset class="options" ${q.multi ? "" : 'role="radiogroup"'} aria-labelledby="step-title" aria-describedby="step-hint"><legend class="sr-only">${q.title}</legend>${q.options.map(([v, t]) => `<label class="option"><input type="${q.multi ? "checkbox" : "radio"}" ${q.multi ? "" : 'role="radio"'} name="answer-${q.id}" data-answer="${v}" value="${v}" ${has(q.id, v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</fieldset><div id="follow">${follow(q)}</div><p class="error" id="error" role="alert" aria-live="assertive"></p><div class="actions"><button class="secondary" id="back" type="button" ${n === 1 && !editing ? "disabled" : ""}>${editing ? "Terug naar overzicht" : "← Vorige"}</button><button class="primary" id="next" type="button">${editing ? "Terug naar mijn advies" : n === visible.length ? "Bekijk mijn advies" : "Volgende →"}</button></div>`;
+        quiz.innerHTML = `<div class="step"><span>${tr("Vraag {n} van {total}", { n, total: visible.length })}</span><span>${pct}%</span></div><div class="progress" role="progressbar" aria-label="${tr("Voortgang")}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><h2 id="step-title" tabindex="-1" aria-live="polite">${q.title}</h2><p class="hint" id="step-hint">${q.hint}</p><fieldset class="options" ${q.multi ? "" : 'role="radiogroup"'} aria-labelledby="step-title" aria-describedby="step-hint"><legend class="sr-only">${q.title}</legend>${q.options.map(([v, t]) => `<label class="option"><input type="${q.multi ? "checkbox" : "radio"}" ${q.multi ? "" : 'role="radio"'} name="answer-${q.id}" data-answer="${v}" value="${v}" ${has(q.id, v) ? "checked" : ""}><span>${t}</span></label>`).join("")}</fieldset><div id="follow">${follow(q)}</div><p class="error" id="error" role="alert" aria-live="assertive"></p><div class="actions"><button class="secondary" id="back" type="button" ${n === 1 && !editing ? "disabled" : ""}>${editing ? "Terug naar overzicht" : "← Vorige"}</button><button class="primary" id="next" type="button">${editing ? "Terug naar mijn advies" : n === visible.length ? "Bekijk mijn advies" : "Volgende →"}</button></div>`;
         quiz
           .querySelectorAll("[data-answer]")
           .forEach((e) =>
@@ -1515,7 +1515,7 @@
         save();
         screen = "result";
         const r = recommendation();
-        quiz.innerHTML = `<span class="tag">Uw voorlopige raamadvies</span><h2 class="result-title" id="result-title" tabindex="-1">Een vertrekpunt voor uw woning</h2><dl class="recommendation" aria-label="Uw advies in vijf punten">${[
+        quiz.innerHTML = `<span class="tag">Uw voorlopige raamadvies</span><h2 class="result-title" id="result-title" tabindex="-1">Een vertrekpunt voor uw woning</h2><dl class="recommendation" aria-label="${tr("Uw advies in vijf punten")}">${[
           ["Ons voorstel", r.proposal],
           ["Waarom", r.why],
           ["Hier loont extra geld", r.spend],
@@ -1594,7 +1594,7 @@
         quiz.innerHTML = `<h2 id="summary-title" tabindex="-1">Uw antwoorden</h2><p class="hint">Pas een antwoord aan. Daarna keert u terug naar uw advies.</p>${visibleQuestions()
           .map(
             (q) =>
-              `<div class="summary-row"><div><h3>${q.title}</h3><p>${esc(answers[q.id].map((v) => tr(q.options.find((o) => o[0] === v)?.[1] || "")).join(", ") || tr("Nog niet ingevuld"))}</p></div><button class="secondary" data-edit="${q.id}" type="button" aria-label="Wijzig: ${q.title}">Wijzig</button></div>`,
+              `<div class="summary-row"><div><h3>${q.title}</h3><p>${esc(answers[q.id].map((v) => tr(q.options.find((o) => o[0] === v)?.[1] || "")).join(", ") || tr("Nog niet ingevuld"))}</p></div><button class="secondary" data-edit="${q.id}" type="button" aria-label="${esc(tr("Wijzig: {title}", { title: tr(q.title) }))}">${tr("Wijzig")}</button></div>`,
           )
           .join(
             "",
