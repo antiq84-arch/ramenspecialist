@@ -1,0 +1,176 @@
+<!doctype html><html lang="nl-BE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"><title>OfferteCheck · MijnRenoPlan</title><style>
+:root{--terracotta:#b84f2a;--terracotta-dark:#9e3f1f;--terracotta-line:#d28a68;--terracotta-soft:#fff7f2}
+:root{--paper:#faf8f4;--cream:#f3efe8;--ink:#292d2f;--muted:#676c69;--forest:#315f4b;--dark:#234838;--sage:#e7efe9;--line:#d9d5cd;--red:#9b302d;--shadow:0 18px 54px #292d2f14}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 DM Sans,sans-serif}button,input{font:inherit}button{cursor:pointer}a{color:inherit}.container{width:min(1180px,calc(100% - 32px));margin:auto}header{border-bottom:1px solid var(--line);background:#faf8f4e8;backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}.logo{display:flex;align-items:center;text-decoration:none}.logo img{width:38px;height:38px;margin-right:9px}.logo strong,.logo small{display:block}.logo small{color:var(--forest);font-size:.64rem;font-weight:800;letter-spacing:.16em}.nav-right,.langs{display:flex;align-items:center;gap:10px}.langs button{border:0;background:transparent;min-width:38px;min-height:44px;border-radius:8px;font-weight:800;color:var(--muted)}.langs .active{background:var(--sage);color:var(--forest)}.home{font-weight:800;color:var(--forest);text-decoration:none}.hero{padding:76px 0 42px;text-align:center}.eyebrow,.kicker{color:var(--forest);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}.hero h1{max-width:850px;margin:13px auto 18px;font:400 clamp(2.65rem,6vw,5.15rem)/.96 DM Serif,serif;letter-spacing:-.025em}.hero p{max-width:760px;margin:auto;color:var(--muted);font-size:1.08rem}.steps{display:grid;grid-template-columns:repeat(3,1fr);max-width:790px;margin:34px auto 0;border-top:1px solid var(--line)}.step{position:relative;padding:22px 8px 0;color:var(--muted);font-size:.86rem}.step:before{content:attr(data-n);position:absolute;top:-16px;left:50%;translate:-50%;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-weight:800;color:var(--forest)}.step strong{display:block;color:var(--ink)}
+.flow-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:24px;align-items:stretch;padding:22px 0 88px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:var(--shadow)}.progress{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:30px}.progress span{height:5px;border-radius:99px;background:#dedfdc}.progress .active{background:var(--forest)}.panel{display:none}.panel.active{display:block}.panel h2{font:400 clamp(1.9rem,4vw,2.65rem)/1.04 DM Serif,serif;margin:0 0 10px}.intro{margin:0 0 25px;color:var(--muted)}.upload{display:grid;place-items:center;min-height:270px;border:2px dashed #98aea1;border-radius:15px;background:var(--sage);padding:30px;text-align:center}.upload.drag{border-color:var(--forest);background:#dce9e0}.upload svg{width:52px;fill:none;stroke:var(--forest);stroke-width:1.5}.upload strong{display:block;margin:13px 0 4px}.upload small{color:var(--muted)}.upload button{margin-top:18px}.file-input{position:absolute;opacity:0;pointer-events:none}.files{display:grid;gap:9px;margin-top:14px}.file{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px 13px}.file-type{display:grid;place-items:center;width:42px;height:42px;border-radius:9px;background:var(--cream);color:var(--forest);font-size:.72rem;font-weight:800}.file-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}.file-meta{display:block;color:var(--muted);font-size:.78rem;font-weight:400}.remove{border:0;background:none;min-width:44px;min-height:44px;font-size:1.3rem;color:var(--red)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 23px;border:1px solid transparent;border-radius:10px;font-weight:800}.primary{background:var(--forest);color:#fff}.primary:hover{background:var(--dark)}.secondary{background:#fff;border-color:var(--line)}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}.actions .primary{margin-left:auto}.btn:disabled{opacity:.48;cursor:not-allowed}.btn:focus-visible,input:focus-visible,.upload:focus-within,.langs button:focus-visible,.home:focus-visible{outline:3px solid var(--dark);outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field label{display:block;margin-bottom:6px;font-weight:700}.field input{width:100%;min-height:50px;border:1px solid #bdbbb4;border-radius:9px;padding:0 14px}.field input[aria-invalid=true]{border-color:var(--red)}.full{grid-column:1/-1}.consent{display:flex;gap:11px;align-items:flex-start;margin-top:16px;padding:12px;border-radius:10px}.consent:hover{background:var(--cream)}.consent input{width:24px;height:24px;flex:none}.privacy{font-size:.86rem;color:var(--muted)}.error{min-height:24px;margin:10px 0 0;color:var(--red);font-weight:700}.benefits{background:var(--ink);color:#fff;border-radius:18px;padding:32px;display:flex;flex-direction:column;justify-content:space-between}.benefits h3{font:400 1.8rem/1.05 DM Serif;margin:0 0 22px}.benefit{display:grid;grid-template-columns:38px 1fr;gap:13px;padding:18px 0;border-top:1px solid #ffffff24}.benefit i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sage);color:var(--forest);font-style:normal;font-weight:900}.benefit strong,.benefit span{display:block}.benefit span{color:#bbc5c0;font-size:.85rem}.benefits p{color:#aeb8b3;font-size:.8rem}.loading{text-align:center;padding:52px 10px}.spinner{width:48px;height:48px;border:4px solid #dce7e0;border-top-color:var(--forest);border-radius:50%;margin:0 auto 18px;animation:spin .85s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.results{display:none;padding:0 0 92px}.results.show{display:block}.result-head{display:flex;justify-content:space-between;gap:20px;align-items:end}.result-head h2{margin:5px 0 0;font:400 clamp(2.25rem,5vw,3.7rem)/1 DM Serif}.tag{padding:6px 11px;border-radius:99px;background:var(--sage);color:var(--forest);font-size:.75rem;font-weight:800}.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:17px 0 20px;padding:0;list-style:none;font-size:.82rem}.dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;margin-right:6px;font-style:normal;font-weight:900}.excellent{background:#dcefe2;color:#175f34}.relevant{background:#dceaf7;color:#174f7c}.attention{background:#fff0d8;color:#81500c}.poor{background:#f8dedd;color:#8a2520}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:14px}.compare{width:100%;min-width:850px;border-collapse:collapse;font-size:.88rem}.compare th,.compare td{padding:13px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;min-width:145px}.compare th{background:var(--cream);font-size:.78rem}.compare th:first-child,.compare td:first-child{position:sticky;left:0;background:#fff;font-weight:700;z-index:2;min-width:215px}.compare th:first-child{background:var(--cream)}.compare .ours{background:var(--sage)}.value{font-weight:700}.source{display:block;color:var(--muted);font-size:.72rem}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:18px}.summary article{border:1px solid var(--line);border-radius:13px;padding:16px}.summary .ours{background:var(--sage)}.summary h3{margin:0 0 7px}.summary p{margin:0;color:var(--muted);font-size:.88rem}
+.advice-banner{scroll-margin-top:96px;margin:24px 0 0;background:var(--dark);padding:clamp(28px,6vw,72px) 0;color:#fff}
+.advice-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,72px);align-items:center}
+.advice-banner h2{color:#fff;font:400 clamp(2.2rem,4.7vw,3.8rem)/1.04 "DM Serif",Georgia,serif;margin:12px 0 16px}
+.advice-banner .eyebrow{color:#e4cbbd}.advice-banner .advice-copy p{color:#eaf1ec;max-width:45ch}
+.advice-form{background:#fff;color:var(--ink);border-radius:16px;padding:clamp(18px,4vw,32px)}
+.advice-form h3{margin:0 0 15px;font-size:1.28rem}
+.advice-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.advice-form label{display:grid;gap:4px;font-weight:650;font-size:.94rem;min-width:0}
+.advice-form label span{font-weight:400;color:var(--muted)}
+.advice-form input,.advice-form textarea{width:100%;border:1px solid #aeb9b1;border-radius:8px;padding:9px 10px;background:#fff;color:var(--ink);font:inherit}
+.advice-form textarea{min-height:84px;resize:vertical;font-weight:400}
+.advice-form input:focus-visible,.advice-form textarea:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.advice-form .advice-full{grid-column:1/-1}
+.advice-form .btn{width:100%;margin-top:15px}
+.advice-form .advice-note{display:block;color:var(--muted);font-size:.87rem;margin-top:8px}
+.advice-form .status{color:var(--dark);margin:8px 0 0}
+.advice-result-link{display:inline-flex;margin:10px 0 4px}
+@media(max-width:720px){.advice-layout{grid-template-columns:1fr}}
+@media(max-width:460px){.advice-fields{grid-template-columns:1fr}.advice-banner{scroll-margin-top:76px}}
+
+[hidden]{display:none!important}body{font:16px/1.48 system-ui,sans-serif;color:#193d33;background:#f7f7f2}h1,h2,h3,.hero h1,.panel h2,.advice-banner h2,.result-head h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.025em}
+header{position:static;background:white}.nav{min-height:70px}.brand{font-size:21px;letter-spacing:-1px;font-weight:750}.brand span{color:#b84f2a}.brand:before{content:"⌂";font-size:30px;vertical-align:middle;margin-right:6px}.nav a{font-size:14px}.hero{padding:46px 0 15px}.hero h1{font-size:clamp(38px,5.3vw,68px);line-height:1.04}.hero p{max-width:620px}.steps{margin-top:36px}.container{max-width:1080px}
+#pilot{font-size:12px;padding:6px;background:#e3eee6;text-align:center}.benefits{background:#173e34;justify-content:center}.benefits h3{font-family:Georgia,serif;font-size:30px}.benefit span{color:#daebe2}.benefits .btn{color:#183c34;margin-top:14px}
+.btn{text-decoration:none}.advice-banner{scroll-margin-top:0;background:#123f34}.advice-form h3{font:700 20px system-ui}.advice-form .primary,.advice-result-link{background:#b34420;color:white}.advice-form textarea{min-height:100px}.advice-form input{font-weight:400}.advice-copy h2{max-width:440px}.field,.card,.panel,.advice-form,.benefits,.upload,.flow-grid>*{min-width:0}.field.full{margin-top:12px}
+.results{padding:34px 0 0}.result-head h2{line-height:1.08}.compare{min-width:100%;background:white;table-layout:fixed;width:auto}.compare th,.compare td{min-width:210px;overflow-wrap:anywhere;padding:13px 16px}.compare th:first-child{min-width:165px;width:18%}.compare thead th{background:#214e40!important;color:white;font-size:15px}.compare tbody th{font-size:14px}.compare small{display:block;font-weight:400}.compare tr:first-child td{font-size:19px;font-weight:700;background:#e5efe8}.compare details{font-size:12px;font-weight:400;line-height:1.5;color:#456559;margin-top:5px}.compare summary{cursor:pointer}.warn{color:#97411c}.muted{color:#656e68}
+#summary{margin:22px 0;padding:16px 22px;background:#e6efe8;border-radius:12px}#summary p{margin:4px 0}.table-wrap{max-height:58vh}.compare thead th{position:sticky;top:0;z-index:3}.compare thead th:first-child{z-index:4}.bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 22px}.bottom a{margin:0}.notice{max-width:740px;margin:50px auto}.notice h2{font-size:32px}.status{min-height:0}.error{min-height:0}.upload{min-height:220px}.file{grid-template-columns:auto minmax(0,1fr) auto}
+@media(max-width:800px){.flow-grid,.advice-layout,.grid{grid-template-columns:1fr}.result-head{align-items:start;flex-direction:column}.results{padding-top:18px}.hero{padding-top:28px}.hero p{font-size:16px}.benefits{padding:22px}.card{padding:19px}.step{font-size:12px}.advice-fields{grid-template-columns:1fr}.bottom>*{width:100%}.compare th:first-child{min-width:100px;width:100px}.compare th,.compare td{min-width:156px;padding:10px;font-size:13px}.compare tr:first-child td{font-size:15px}.advice-banner h2{font-size:36px}.advice-banner{padding:26px 0}.actions{flex-wrap:wrap}.actions button{width:100%}.advice-form input,.advice-form textarea{font-size:16px;min-width:0}.nav{min-height:56px}.brand{font-size:18px}.nav a{font-size:12px}.step{padding-inline:2px}.flow-grid{padding-bottom:30px}.upload{padding:15px}.tag{white-space:normal}.result-head h2{font-size:34px}.compare tbody th{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div id="pilot"></div><header><div class="container nav"><b class="brand">Mijn<span>Reno</span>Plan</b><a href="https://mijnrenoplan.be/ramen/offertes/" target="_blank" rel="noopener noreferrer">Checklist offertes ↗</a></div></header><main>
+<section class="hero"><div class="container"><span class="eyebrow">OfferteCheck · Ramen en deuren</span><h1>Wat zit er in uw offerte?</h1><p>Vergelijk het glas, de plaatsing en de prijs inclusief btw. Ontdek welke werken u nog apart moet betalen.</p><div class="steps"><div class="step" data-n="1"><strong>Offertes kiezen</strong></div><div class="step" data-n="2"><strong>Uw wensen</strong></div><div class="step" data-n="3"><strong>Advies per mail</strong></div></div></div></section><div class="container flow-grid" id="flowArea"><section class="card"><div class="progress" aria-label="Voortgang"><span class="active"></span><span></span><span></span></div><div class="panel active" data-step="1"><h2>Upload uw offertes</h2><p class="intro">PDF, JPG of PNG. Maximaal 5 offertes van 10 MB per bestand.</p><div class="upload" id="dropzone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg><strong>Sleep uw offertes hierheen</strong><small>of kies bestanden op uw toestel</small><button class="btn secondary" id="choose" type="button">Bestanden kiezen</button><input class="file-input" tabindex="-1" aria-label="Bestanden" id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png"></div><div class="files" id="fileList" aria-live="polite"></div><p class="error" id="fileError" role="alert"></p><div class="actions"><span></span><button class="btn primary" id="toContact" disabled>Volgende stap →</button></div></div><div class="panel" data-step="2"><h2>Waar sturen we uw vergelijking naartoe?</h2><p class="intro">Een adviseur kijkt uw vergelijking na vóór u ze ontvangt.</p><div class="grid"><div class="field"><label for="firstName">Voornaam *</label><input id="firstName" autocomplete="given-name" placeholder="Uw voornaam"></div><div class="field"><label for="postcode">Postcode *</label><input id="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="2000"></div><div class="field full"><label for="email">E-mailadres *</label><input id="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.be"></div></div><div class="field full"><label for="wish">Wat vindt u belangrijk? (optioneel)</label><input id="wish" maxlength="500" placeholder="Bijvoorbeeld minder straatlawaai"></div>
+<label class="consent"><input id="consent" type="checkbox"><span>Ik mag deze documenten delen en vraag een vergelijking per e-mail.</span></label>
+<p class="privacy">Maak namen, adressen en handtekeningen op de offertes onleesbaar. We sturen uw documenten niet naar partners.</p><p class="error" id="contactError" role="alert"></p><div class="actions"><button class="btn secondary" data-back="1">← Bestanden</button><button class="btn primary" id="analyse">Vraag mijn vergelijking aan →</button></div></div><div class="panel" data-step="3"><div class="loading"><div class="spinner"></div><h2>We lezen uw offertes</h2><p class="intro" id="loadingText">Profiel, glas, montage, garantie en prijs worden gecontroleerd.</p></div></div></section>
+<aside class="benefits"><h3>Wat kijken we na?</h3>
+<div class="benefit"><i>1</i><div><strong>Ramen en glas</strong><span>Profielen, beslag, ventilatie en isolatie.</span></div></div>
+<div class="benefit"><i>2</i><div><strong>Wat is inbegrepen?</strong><span>Van de afbraak tot de afwerking van de dagkanten.</span></div></div>
+<div class="benefit"><i>3</i><div><strong>Welke kosten komen erbij?</strong><span>We vergelijken de btw, betalingsvoorwaarden en uitsluitingen.</span></div></div>
+<button class="btn secondary" id="sample">Bekijk een voorbeeldrapport →</button></aside></div>
+<section class="container card notice" id="receipt" hidden><span class="eyebrow" id="case"></span><h2>Ontvangen — een adviseur controleert en mailt u</h2><p>We bezorgen u het rapport na controle. In de lokale test blijft de mail in de testmap.</p><div class="bottom"><button class="btn primary" id="reload">Rapport bekijken</button><button class="btn secondary review">Vraag handmatige controle</button><span role="status"></span></div><p id="loadError" role="alert"></p></section>
+<section class="container results" id="results" hidden><div class="result-head"><div><span class="eyebrow">Uw OfferteCheck</span><h2>Offertes naast elkaar</h2></div><span class="tag" id="tag"></span></div>
+<div id="summary"></div><p>Open een bron om de tekst uit de offerte te lezen. Op een klein scherm kunt u de tabel opzij schuiven.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Vergelijking"><table class="compare" id="compareTable"></table></div>
+<div class="bottom"><a class="btn advice-result-link" href="#advies">Vraag een voorstel aan</a><button class="btn secondary review">Vraag handmatige controle</button><span role="status"></span><button class="btn secondary" id="restart">Opnieuw beginnen</button></div></section><section class="advice-banner" id="advies" hidden aria-labelledby="advice-title">
+  <div class="container advice-layout">
+    <div class="advice-copy">
+      <span class="eyebrow">Een voorstel op maat</span>
+      <h2 id="advice-title">Wat past het best bij uw project?</h2>
+      <p>We bekijken de offertes die u al hebt en houden rekening met wat u belangrijk vindt. Zo kunnen we een passend voorstel doen voor uw ramen en deuren.</p>
+    </div>
+    <form class="advice-form" id="advice-form" aria-labelledby="advice-form-title">
+      <h3 id="advice-form-title">Vraag een voorstel aan</h3>
+      <div class="advice-fields">
+        <label for="advice-name">Voornaam <input id="advice-name" autocomplete="given-name" maxlength="80" required></label>
+        <label for="advice-postcode">Postcode <input id="advice-postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[1-9][0-9]{3}" required></label>
+        <label for="advice-email">E-mailadres <input id="advice-email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label for="advice-phone">Telefoon <span>Optioneel</span><input id="advice-phone" type="tel" autocomplete="tel" maxlength="35"></label>
+        <label for="advice-wishes" class="advice-full">Wat vindt u belangrijk? <span>Optioneel</span><textarea id="advice-wishes" maxlength="1500" placeholder="Bijvoorbeeld: minder straatlawaai, driedubbel glas of een andere afwerking."></textarea></label>
+      </div>
+      <button class="btn primary" type="submit">Vraag een voorstel aan</button>
+      <small class="advice-note">Dit is een demo. Uw aanvraag blijft op dit toestel.</small>
+      <p class="status" id="advice-status" role="status"></p>
+    </form>
+  </div>
+</section>
+</main><script>const DEMO=true;
+const example={"quotes": [{"name": "Voorbeeld-1.pdf", "cells": {"Profiel": ["IGLO ENERGY CLASSIC", "p. 1 — Profiel: IGLO ENERGY CLASSIC"], "Glas": ["driedubbel glas", "p. 1 — Glas: driedubbel glas"], "Isolatie": ["Ug 0,50 / Uw 0,77 W/(m²·K)", "p. 1 — Isolatie: Ug 0,50 / Uw 0,77 W/(m²·K)"], "Beslag": ["Maco Multi Matic", "p. 1 — Beslag: Maco Multi Matic"], "Ventilatie": ["rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"], "Demontage": ["inbegrepen", "p. 1 — Demontage: inbegrepen"], "Plaatsing": ["inbegrepen", "p. 1 — Plaatsing: inbegrepen"], "Afvoer": ["inbegrepen", "p. 1 — Afvoer: inbegrepen"], "Afdichting": ["inbegrepen, schuim en kit", "p. 1 — Afdichting: inbegrepen, schuim en kit"], "Afwerking": ["MDF inbegrepen", "p. 1 — Afwerking: MDF inbegrepen"], "Garantie": ["5 jaar op plaatsing", "p. 1 — Garantie: 5 jaar op plaatsing"], "Termijnen": ["Levertermijn: 6 weken", "p. 1 — Levertermijn: 6 weken"], "Betaling": ["40% voorschot", "p. 1 — Betaling: 40% voorschot"], "Btw": ["6%", "p. 1 — Btw: 6%"], "Totaalprijs": ["€ 12.720,00 incl. btw", "p. 1 — Totaalprijs: € 12.720,00 incl. btw"], "Uitsluitingen": ["Ventilatie: rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"]}}, {"name": "Voorbeeld-2.pdf", "cells": {"Profiel": ["pvc 76 mm", "p. 1 — Profiel: pvc 76 mm"], "Glas": ["dubbel glas", "p. 1 — Glas: dubbel glas"], "Isolatie": ["Ug 1,10 W/(m²·K)", "p. 1 — Isolatie: Ug 1,10 W/(m²·K)"], "Beslag": ["Te controleren", "p. 1 — Beslag: te bepalen"], "Ventilatie": ["rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"], "Demontage": ["inbegrepen", "p. 1 — Demontage: inbegrepen"], "Plaatsing": ["inbegrepen", "p. 1 — Plaatsing: inbegrepen"], "Afvoer": ["niet inbegrepen", "p. 1 — Afvoer: niet inbegrepen"], "Afdichting": ["inbegrepen, schuim en kit", "p. 1 — Afdichting: inbegrepen, schuim en kit"], "Afwerking": ["MDF niet inbegrepen", "p. 1 — Afwerking: MDF niet inbegrepen"], "Garantie": ["5 jaar op plaatsing", "p. 1 — Garantie: 5 jaar op plaatsing"], "Termijnen": ["Levertermijn: 6 weken", "p. 1 — Levertermijn: 6 weken"], "Betaling": ["40% voorschot", "p. 1 — Betaling: 40% voorschot"], "Btw": ["6%", "p. 1 — Btw: 6%"], "Totaalprijs": ["€ 11.660,00 incl. btw", "p. 1 — Totaalprijs: € 11.660,00 incl. btw"], "Uitsluitingen": ["Te controleren", "p. 1 — Ventilatie: rooster optioneel · p. 1 — Afvoer: niet inbegrepen · p. 1 — Afwerking: MDF niet inbegrepen"]}}], "notes": ["Offerte 2 ligt € 1.060 lager incl. btw. Afvoer en MDF-afwerking zijn er niet bij. Vraag wat beide samen kosten.", "Voor minder straatlawaai telt ook de geluidsisolatie van het volledige raam. Vraag bij beide offertes naar Rw en Ctr."]};
+const state={files:[]},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let auth=null, sample=false;
+const nonce=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+state.nonce=nonce();
+function add(list){
+ const rejected=[];
+ for(const f of list){
+  if(state.files.length>=5){rejected.push('Maximaal vijf bestanden.');break}
+  if(!/\.(pdf|jpe?g|png)$/i.test(f.name)||!['application/pdf','image/jpeg','image/png'].includes(f.type)||!f.size){rejected.push('Kies een geldig pdf-, jpg- of png-bestand.');continue}
+  if(f.size>10485760){rejected.push(f.name+' is groter dan 10 MB.');continue}
+  state.files.push(f)
+ }
+ $('#files').value='';$('#fileError').textContent=[...new Set(rejected)].join(' ');renderFiles()
+}
+function esc(v){return String(v).replace(/[&<>'\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[c]))}function step(n){$$('.panel').forEach(p=>p.classList.toggle('active',+p.dataset.step===n));$$('.progress span').forEach((p,i)=>p.classList.toggle('active',i<n));const h=$('.panel.active h2');h?.setAttribute('tabindex','-1');h?.focus()}function renderFiles(){$('#fileList').innerHTML=state.files.map((f,i)=>`<div class="file"><span class="file-type">${f.type==='application/pdf'?'PDF':'IMG'}</span><span class="file-name">Offerte ${i+1} · ${esc(f.name)}<small class="file-meta">${(f.size/1048576).toFixed(1)} MB</small></span><button class="remove" data-remove="${i}" aria-label="Verwijder ${esc(f.name)}">×</button></div>`).join('');$('#toContact').disabled=!state.files.length}$('#choose').onclick=()=>$('#files').click();$('#files').onchange=e=>add(e.target.files);$('#fileList').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){state.files.splice(+b.dataset.remove,1);renderFiles()}};const dz=$('#dropzone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>add(e.dataTransfer.files));$('#toContact').onclick=()=>step(2);$('[data-back]').onclick=()=>step(1);
+function valid(){const a=$('#firstName'),p=$('#postcode'),m=$('#email'),e=$('#contactError');[a,p,m].forEach(x=>x.removeAttribute('aria-invalid'));e.textContent='';if(!a.value.trim()){a.setAttribute('aria-invalid','true');e.textContent='Vul uw voornaam in.';a.focus();return false}if(!/^[1-9]\d{3}$/.test(p.value)){p.setAttribute('aria-invalid','true');e.textContent='Vul een geldige Belgische postcode in.';p.focus();return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value)){m.setAttribute('aria-invalid','true');e.textContent='Vul een geldig e-mailadres in.';m.focus();return false}if(!$('#consent').checked){e.textContent='Bevestig dat u deze offertes voor de vergelijking mag uploaden.';$('#consent').focus();return false}return true}
+async function post(path,data){
+ if(DEMO||sample)throw Error();
+ const reply=await fetch('/'+path,{method:'POST',headers:{'X-OC':'1'},body:data instanceof FormData?data:JSON.stringify(data),cache:'no-store'});
+ if(!reply.ok)throw Error();
+ return reply.json()
+}
+function view(id){
+ for(const el of $$('.hero,#flowArea,#receipt,#results,#advies'))el.hidden=el.id!==id;
+ if(id==='results')$('#advies').hidden=false;
+ const h=$('#'+id+' h2');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
+}
+function contact(){
+ return {name:$('#firstName').value.trim(),postcode:$('#postcode').value,email:$('#email').value.trim(),wish:$('#wish').value.trim()}
+}
+$('#analyse').onclick=async()=>{
+ if(!valid()||!state.files.length)return;
+ if(DEMO){$('#contactError').textContent='De bestanden blijven op uw toestel. Open het voorbeeld om de vergelijking te bekijken.';return}
+ const body=new FormData();
+ body.append('meta',JSON.stringify({...contact(),nonce:state.nonce,consent:true}));
+ state.files.forEach(f=>body.append('files',f));
+ step(3);
+ try{
+  const r=await post('upload',body);
+  if(!r.accepted||!r.id||!r.token)throw Error();
+  auth={id:r.id,token:r.token};location.hash='rapport='+r.id+'.'+r.token;
+  receipt()
+ }catch(e){
+  step(2);$('#contactError').textContent='Geen ontvangstbevestiging. Controleer de bestanden en probeer opnieuw.'
+ }
+};
+function receipt(){
+ $('#case').textContent='Referentie '+auth.id;view('receipt')
+}
+async function loadReport(){
+ const error=$('#loadError');error.textContent='';
+ try{
+  const v=await post('report',auth);
+  if(v.id!==auth.id)throw Error();
+  if(v.report)show(v.report,v.contact);
+  else{receipt();error.textContent='Het rapport is nog in controle.'}
+ }catch{error.textContent='We kunnen het rapport niet openen. Controleer uw link of probeer opnieuw.';if($('#receipt').hidden)$('#fileError').textContent=error.textContent}
+}
+$('#reload').onclick=loadReport;
+function show(data,d){
+ const q=data.quotes;
+ $('#tag').textContent=sample?'Voorbeeld · fictieve prijzen':'Nagekeken · '+auth.id;
+ $('#summary').innerHTML=data.notes.map(n=>'<p>'+esc(n)+'</p>').join('');
+ let keys=Object.keys(q[0].cells);
+ keys=['Totaalprijs','Btw',...keys.filter(k=>!['Totaalprijs','Btw'].includes(k))];
+ $('#compareTable').innerHTML='<thead><tr><th scope="col">Onderdeel</th>'+q.map((o,i)=>'<th scope="col">Offerte '+(i+1)+'<small>'+esc(o.name)+'</small></th>').join('')+'</tr></thead><tbody>'+keys.map(k=>'<tr><th scope="row">'+esc(k)+'</th>'+q.map(o=>{
+ const [v,s]=o.cells[k];return '<td><span class="'+(v==='Te controleren'?'warn':v==='Niet vermeld'?'muted':'')+'">'+esc(v)+'</span>'+(s?'<details><summary>Bron · '+esc(s.split(' — ')[0])+'</summary>'+esc(s)+'</details>':'')+'</td>'
+ }).join('')+'</tr>').join('')+'</tbody>';
+ for(const [f,k] of [['name','name'],['postcode','postcode'],['email','email'],['wishes','wish']])$('#advice-'+f).value=d[k]||'';
+ $('.advice-note').textContent=sample?'Voorbeeld. Er wordt niets verstuurd.':'Deze aanvraag wordt aan uw vergelijking gekoppeld. Alleen ons team ontvangt ze.';
+ $('#results').classList.add('show');view('results')
+}
+function exampleView(){
+ sample=true;
+ const d=contact();
+ show(example,{name:d.name||'Lotte',postcode:d.postcode||'2000',email:d.email||'lotte@example.com',wish:d.wish||'Minder straatlawaai en afgewerkte dagkanten.'});
+}
+$('.advice-result-link').onclick=e=>{e.preventDefault();$('#advies').scrollIntoView({behavior:'instant'});$('#advice-name').focus({preventScroll:true})};
+$('#sample').onclick=exampleView;
+$('#restart').onclick=()=>{if(window!==parent){parent.postMessage('oc-home','*');return}location.hash='';location.reload()};
+async function send(kind,btn,status,data={}){
+ if(btn.disabled)return;
+ btn.disabled=true;status.textContent='Even geduld…';
+ if(sample||DEMO){status.textContent='Voorbeeld ingevuld. Er werd niets verstuurd.';btn.disabled=false;return}
+ try{
+  const r=await post(kind,{...auth,...data});
+  if(!r.accepted||r.id!==auth.id)throw Error();
+  status.textContent=(r.created?(kind==='review'?'Uw vraag staat bij de adviseur.':'Uw aanvraag is geregistreerd.'):'We hadden uw aanvraag al ontvangen.')+' Referentie '+auth.id;
+ }catch{status.textContent='Geen bevestiging. Probeer opnieuw.';btn.disabled=false}
+}
+for(const btn of $$('.review'))btn.onclick=()=>send('review',btn,btn.nextElementSibling);
+$('#advice-form').onsubmit=e=>{
+ e.preventDefault();const f=$('#advice-form'),v=k=>$('#advice-'+k).value.trim();
+ if(!v('name')||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){$('#advice-status').textContent='Controleer uw voornaam en e-mailadres.';return}
+ send('proposal',f.querySelector('button'),$('#advice-status'),{name:v('name'),email:v('email'),postcode:v('postcode'),phone:v('phone'),wish:v('wishes')})
+};
+$('#pilot').textContent=DEMO?'Lokale demo · uw gegevens blijven op dit toestel':'Lokale test · geen externe e-mail of doorgifte';
+if(DEMO)$('#analyse').textContent='Controleer mijn invoer';
+const hash=location.hash;
+if(!DEMO&&hash.startsWith('#rapport=')){
+ const [id,token]=hash.slice(9).split('.');auth={id,token};history.replaceState(null,'','/');loadReport()
+}else if(DEMO&&['#resultaat','#formulier'].includes(hash)){
+ exampleView();
+ if(hash==='#formulier')requestAnimationFrame(()=>$('#advies').scrollIntoView({behavior:'instant'}))
+}
+
+</script></body></html>
