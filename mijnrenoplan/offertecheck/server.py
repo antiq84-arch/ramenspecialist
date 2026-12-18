@@ -80,6 +80,10 @@ def action(path,x):
         if path=='proposal':
             check(r['final'])
             payload=contact(x)
+            if 'companies' in x:
+                limit = x['companies']
+                check(type(limit) is int and 1 <= limit <= 4)
+                payload['companies'] = limit
         else:payload={}
         cur=c.execute('insert or ignore into queue values(?,?,?)',(r['id'],path,json.dumps(payload)))
         return {'id':r['id'],'accepted':True,'created':bool(cur.rowcount)}
