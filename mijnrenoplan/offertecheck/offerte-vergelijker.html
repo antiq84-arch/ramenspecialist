@@ -31,10 +31,10 @@ header{position:static;background:white}.nav{min-height:70px}.brand{font-size:21
 #summary{margin:22px 0;padding:16px 22px;background:#e6efe8;border-radius:12px}#summary p{margin:4px 0}.table-wrap{max-height:58vh}.compare thead th{position:sticky;top:0;z-index:3}.compare thead th:first-child{z-index:4}.bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 22px}.bottom a{margin:0}.notice{max-width:740px;margin:50px auto}.notice h2{font-size:32px}.status{min-height:0}.error{min-height:0}.upload{min-height:220px}.file{grid-template-columns:auto minmax(0,1fr) auto}
 @media(max-width:800px){.flow-grid,.advice-layout,.grid{grid-template-columns:1fr}.result-head{align-items:start;flex-direction:column}.results{padding-top:18px}.hero{padding-top:28px}.hero p{font-size:16px}.benefits{padding:22px}.card{padding:19px}.step{font-size:12px}.advice-fields{grid-template-columns:1fr}.bottom>*{width:100%}.compare th:first-child{min-width:100px;width:100px}.compare th,.compare td{min-width:156px;padding:10px;font-size:13px}.compare tr:first-child td{font-size:15px}.advice-banner h2{font-size:36px}.advice-banner{padding:26px 0}.actions{flex-wrap:wrap}.actions button{width:100%}.advice-form input,.advice-form textarea{font-size:16px;min-width:0}.nav{min-height:56px}.brand{font-size:18px}.nav a{font-size:12px}.step{padding-inline:2px}.flow-grid{padding-bottom:30px}.upload{padding:15px}.tag{white-space:normal}.result-head h2{font-size:34px}.compare tbody th{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><div id="pilot"></div><header><div class="container nav"><b class="brand">Mijn<span>Reno</span>Plan</b><a href="https://mijnrenoplan.be/ramen/offertes/" target="_blank" rel="noopener noreferrer">Checklist offertes ↗</a></div></header><main>
-<section class="hero"><div class="container"><span class="eyebrow">OfferteCheck · Ramen en deuren</span><h1>Wat zit er in uw offerte?</h1><p>Vergelijk het glas, de plaatsing en de prijs inclusief btw. Ontdek welke werken u nog apart moet betalen.</p><div class="steps"><div class="step" data-n="1"><strong>Offertes kiezen</strong></div><div class="step" data-n="2"><strong>Uw wensen</strong></div><div class="step" data-n="3"><strong>Advies per mail</strong></div></div></div></section><div class="container flow-grid" id="flowArea"><section class="card"><div class="progress" aria-label="Voortgang"><span class="active"></span><span></span><span></span></div><div class="panel active" data-step="1"><h2>Upload uw offertes</h2><p class="intro">PDF, JPG of PNG. Maximaal 5 offertes van 10 MB per bestand.</p><div class="upload" id="dropzone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg><strong>Sleep uw offertes hierheen</strong><small>of kies bestanden op uw toestel</small><button class="btn secondary" id="choose" type="button">Bestanden kiezen</button><input class="file-input" tabindex="-1" aria-label="Bestanden" id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png"></div><div class="files" id="fileList" aria-live="polite"></div><p class="error" id="fileError" role="alert"></p><div class="actions"><span></span><button class="btn primary" id="toContact" disabled>Volgende stap →</button></div></div><div class="panel" data-step="2"><h2>Waar sturen we uw vergelijking naartoe?</h2><p class="intro">Een adviseur kijkt uw vergelijking na vóór u ze ontvangt.</p><div class="grid"><div class="field"><label for="firstName">Voornaam *</label><input id="firstName" autocomplete="given-name" placeholder="Uw voornaam"></div><div class="field"><label for="postcode">Postcode *</label><input id="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="2000"></div><div class="field full"><label for="email">E-mailadres *</label><input id="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.be"></div></div><div class="field full"><label for="wish">Wat vindt u belangrijk? (optioneel)</label><input id="wish" maxlength="500" placeholder="Bijvoorbeeld minder straatlawaai"></div>
-<label class="consent"><input id="consent" type="checkbox"><span>Ik mag deze documenten delen en vraag een vergelijking per e-mail.</span></label>
-<p class="privacy">Maak namen, adressen en handtekeningen op de offertes onleesbaar. We sturen uw documenten niet naar partners.</p><p class="error" id="contactError" role="alert"></p><div class="actions"><button class="btn secondary" data-back="1">← Bestanden</button><button class="btn primary" id="analyse">Vraag mijn vergelijking aan →</button></div></div><div class="panel" data-step="3"><div class="loading"><div class="spinner"></div><h2>We lezen uw offertes</h2><p class="intro" id="loadingText">Profiel, glas, montage, garantie en prijs worden gecontroleerd.</p></div></div></section>
+#quick{color:#993d20;border-color:#c17150;margin:6px 0 12px}.upload{border-color:#d28a68;background:#fff7f2}.upload svg{stroke:#b84f2a}#choose{background:#ae4421;color:white;border:0}#choose:hover{background:#90311b}.hero h1{max-width:740px;text-wrap:balance}.hero p{text-wrap:pretty}.btn:focus-visible,summary:focus-visible{outline:3px solid #d88a55;outline-offset:3px}.btn{line-height:1.25;text-align:center}.benefits h3{font-family:Georgia,serif}.file-name{overflow-wrap:anywhere}#advice-status{display:block;font-weight:600} @media(max-width:620px){.hero h1{font-size:clamp(32px,9vw,42px)}.step{font-size:12px;padding-inline:0}.nav{gap:6px}.nav a{font-size:12px}.card{padding:18px}.progress{margin-bottom:20px}.flow-grid{padding-top:10px}#quick{width:100%}.hero{padding-top:22px}.advice-banner{scroll-margin:0}.bottom .btn{width:100%}}.request-banner{margin:24px 0 12px;padding:20px 24px;border-radius:14px;background:#123f34;color:white;display:flex;align-items:center;justify-content:space-between;gap:16px}.request-banner p{margin:0;font-weight:600}.request-banner .primary{background:#a83e1c;color:white;border:0;flex-shrink:0}.company-options{display:flex;gap:8px;flex-wrap:wrap}.company-options label{display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 12px}.company-options input{width:auto}.advice-form fieldset{margin:0 0 16px;border:1px solid var(--line);border-radius:8px}.advice-form legend{font-weight:700}@media(max-width:600px){.request-banner{flex-direction:column;align-items:stretch;padding:16px}.request-banner p{max-width:36ch}}</style></head><body><div id="pilot"></div><header><div class="container nav"><b class="brand">Mijn<span>Reno</span>Plan</b><a href="https://mijnrenoplan.be/ramen/offertes/" target="_blank" rel="noopener noreferrer">Checklist offertes ↗</a></div></header><main>
+<section class="hero"><div class="container"><span class="eyebrow">OfferteCheck · Ramen en deuren</span><h1>Vergelijk wat u écht krijgt voor uw geld.</h1><p>Vergelijk het glas, de plaatsing en de prijs inclusief btw. Ontdek welke werken u nog apart moet betalen.</p><div class="steps"><div class="step" data-n="1"><strong>Offertes kiezen</strong></div><div class="step" data-n="2"><strong>Uw wensen</strong></div><div class="step" data-n="3"><strong>Uw vergelijking</strong></div></div></div></section><div class="container flow-grid" id="flowArea"><section class="card"><div class="progress" aria-label="Voortgang"><span class="active"></span><span></span><span></span></div><div class="panel active" data-step="1"><h2>Upload uw offertes</h2><button class="btn secondary" id="quick">Toon voorbeeldresultaat →</button><p class="intro">PDF, JPG of PNG. Maximaal 5 offertes van 10 MB per bestand.</p><div class="upload" id="dropzone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/></svg><strong>Sleep uw offertes hierheen</strong><small>of kies bestanden op uw toestel</small><button class="btn secondary" id="choose" type="button">Bestanden kiezen</button><input class="file-input" tabindex="-1" aria-label="Bestanden" id="files" type="file" multiple accept="application/pdf,image/jpeg,image/png"></div><div class="files" id="fileList" aria-live="polite"></div><p class="error" id="fileError" role="alert"></p><div class="actions"><span></span><button class="btn primary" id="toContact" disabled>Volgende stap →</button></div></div><div class="panel" data-step="2"><h2>Wat vindt u belangrijk?</h2><p class="intro">Vul testgegevens in. U ziet straks een voorbeeld met twee fictieve offertes.</p><div class="grid"><div class="field"><label for="firstName">Voornaam *</label><input id="firstName" autocomplete="given-name" placeholder="Uw voornaam"></div><div class="field"><label for="postcode">Postcode *</label><input id="postcode" inputmode="numeric" maxlength="4" autocomplete="postal-code" placeholder="2000"></div><div class="field full"><label for="email">E-mailadres *</label><input id="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.be"></div></div><div class="field full"><label for="wish">Wat vindt u belangrijk? (optioneel)</label><input id="wish" maxlength="500" placeholder="Bijvoorbeeld minder straatlawaai"></div>
+<label class="consent"><input id="consent" type="checkbox"><span>Ik gebruik testgegevens voor deze demo.</span></label>
+<p class="privacy">Uw bestanden blijven op uw toestel. De demo leest de inhoud niet uit.</p><p class="error" id="contactError" role="alert"></p><div class="actions"><button class="btn secondary" data-back="1">← Bestanden</button><button class="btn primary" id="analyse">Vraag mijn vergelijking aan →</button></div></div><div class="panel" data-step="3"><div class="loading"><div class="spinner"></div><h2>We lezen uw offertes</h2><p class="intro" id="loadingText">Profiel, glas, montage, garantie en prijs worden gecontroleerd.</p></div></div></section>
 <aside class="benefits"><h3>Wat kijken we na?</h3>
 <div class="benefit"><i>1</i><div><strong>Ramen en glas</strong><span>Profielen, beslag, ventilatie en isolatie.</span></div></div>
 <div class="benefit"><i>2</i><div><strong>Wat is inbegrepen?</strong><span>Van de afbraak tot de afwerking van de dagkanten.</span></div></div>
@@ -43,28 +43,24 @@ header{position:static;background:white}.nav{min-height:70px}.brand{font-size:21
 <section class="container card notice" id="receipt" hidden><span class="eyebrow" id="case"></span><h2>Ontvangen — een adviseur controleert en mailt u</h2><p>We bezorgen u het rapport na controle. In de lokale test blijft de mail in de testmap.</p><div class="bottom"><button class="btn primary" id="reload">Rapport bekijken</button><button class="btn secondary review">Vraag handmatige controle</button><span role="status"></span></div><p id="loadError" role="alert"></p></section>
 <section class="container results" id="results" hidden><div class="result-head"><div><span class="eyebrow">Uw OfferteCheck</span><h2>Offertes naast elkaar</h2></div><span class="tag" id="tag"></span></div>
 <div id="summary"></div><p>Open een bron om de tekst uit de offerte te lezen. Op een klein scherm kunt u de tabel opzij schuiven.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Vergelijking"><table class="compare" id="compareTable"></table></div>
-<div class="bottom"><a class="btn advice-result-link" href="#advies">Vraag een voorstel aan</a><button class="btn secondary review">Vraag handmatige controle</button><span role="status"></span><button class="btn secondary" id="restart">Opnieuw beginnen</button></div></section><section class="advice-banner" id="advies" hidden aria-labelledby="advice-title">
-  <div class="container advice-layout">
-    <div class="advice-copy">
-      <span class="eyebrow">Een voorstel op maat</span>
-      <h2 id="advice-title">Wat past het best bij uw project?</h2>
-      <p>We bekijken de offertes die u al hebt en houden rekening met wat u belangrijk vindt. Zo kunnen we een passend voorstel doen voor uw ramen en deuren.</p>
-    </div>
-    <form class="advice-form" id="advice-form" aria-labelledby="advice-form-title">
-      <h3 id="advice-form-title">Vraag een voorstel aan</h3>
-      <div class="advice-fields">
+<div class="request-banner" id="advies">
+  <p id="request-copy">U kiest hoeveel bedrijven uw aanvraag mogen krijgen (1 tot 4).</p>
+  <button type="button" class="btn primary" id="open-request" aria-expanded="false" aria-controls="advice-form">Vraag offertes aan</button>
+</div>
+<form class="advice-form" id="advice-form" aria-labelledby="open-request" hidden>
+  <fieldset><legend id="limit-label">Hoeveel bedrijven mogen uw aanvraag maximaal krijgen?</legend>
+  <div class="company-options"><label><input type="radio" name="companies" value="1" required> 1</label><label><input type="radio" name="companies" value="2" required> 2</label><label><input type="radio" name="companies" value="3" required> 3</label><label><input type="radio" name="companies" value="4" required> 4</label></div></fieldset>
+  <div class="advice-fields">
         <label for="advice-name">Voornaam <input id="advice-name" autocomplete="given-name" maxlength="80" required></label>
         <label for="advice-postcode">Postcode <input id="advice-postcode" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[1-9][0-9]{3}" required></label>
         <label for="advice-email">E-mailadres <input id="advice-email" type="email" autocomplete="email" maxlength="254" required></label>
         <label for="advice-phone">Telefoon <span>Optioneel</span><input id="advice-phone" type="tel" autocomplete="tel" maxlength="35"></label>
         <label for="advice-wishes" class="advice-full">Wat vindt u belangrijk? <span>Optioneel</span><textarea id="advice-wishes" maxlength="1500" placeholder="Bijvoorbeeld: minder straatlawaai, driedubbel glas of een andere afwerking."></textarea></label>
       </div>
-      <button class="btn primary" type="submit">Vraag een voorstel aan</button>
+      <button class="btn primary" type="submit">Aanvraag bevestigen</button>
       <small class="advice-note">Dit is een demo. Uw aanvraag blijft op dit toestel.</small>
       <p class="status" id="advice-status" role="status"></p>
-    </form>
-  </div>
-</section>
+    </form><div class="bottom"><button class="btn secondary review">Vraag handmatige controle</button><span role="status"></span><button class="btn secondary" id="restart">Opnieuw beginnen</button></div></section>
 </main><script>const DEMO=true;
 const example={"quotes": [{"name": "Voorbeeld-1.pdf", "cells": {"Profiel": ["IGLO ENERGY CLASSIC", "p. 1 — Profiel: IGLO ENERGY CLASSIC"], "Glas": ["driedubbel glas", "p. 1 — Glas: driedubbel glas"], "Isolatie": ["Ug 0,50 / Uw 0,77 W/(m²·K)", "p. 1 — Isolatie: Ug 0,50 / Uw 0,77 W/(m²·K)"], "Beslag": ["Maco Multi Matic", "p. 1 — Beslag: Maco Multi Matic"], "Ventilatie": ["rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"], "Demontage": ["inbegrepen", "p. 1 — Demontage: inbegrepen"], "Plaatsing": ["inbegrepen", "p. 1 — Plaatsing: inbegrepen"], "Afvoer": ["inbegrepen", "p. 1 — Afvoer: inbegrepen"], "Afdichting": ["inbegrepen, schuim en kit", "p. 1 — Afdichting: inbegrepen, schuim en kit"], "Afwerking": ["MDF inbegrepen", "p. 1 — Afwerking: MDF inbegrepen"], "Garantie": ["5 jaar op plaatsing", "p. 1 — Garantie: 5 jaar op plaatsing"], "Termijnen": ["Levertermijn: 6 weken", "p. 1 — Levertermijn: 6 weken"], "Betaling": ["40% voorschot", "p. 1 — Betaling: 40% voorschot"], "Btw": ["6%", "p. 1 — Btw: 6%"], "Totaalprijs": ["€ 12.720,00 incl. btw", "p. 1 — Totaalprijs: € 12.720,00 incl. btw"], "Uitsluitingen": ["Ventilatie: rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"]}}, {"name": "Voorbeeld-2.pdf", "cells": {"Profiel": ["pvc 76 mm", "p. 1 — Profiel: pvc 76 mm"], "Glas": ["dubbel glas", "p. 1 — Glas: dubbel glas"], "Isolatie": ["Ug 1,10 W/(m²·K)", "p. 1 — Isolatie: Ug 1,10 W/(m²·K)"], "Beslag": ["Te controleren", "p. 1 — Beslag: te bepalen"], "Ventilatie": ["rooster optioneel", "p. 1 — Ventilatie: rooster optioneel"], "Demontage": ["inbegrepen", "p. 1 — Demontage: inbegrepen"], "Plaatsing": ["inbegrepen", "p. 1 — Plaatsing: inbegrepen"], "Afvoer": ["niet inbegrepen", "p. 1 — Afvoer: niet inbegrepen"], "Afdichting": ["inbegrepen, schuim en kit", "p. 1 — Afdichting: inbegrepen, schuim en kit"], "Afwerking": ["MDF niet inbegrepen", "p. 1 — Afwerking: MDF niet inbegrepen"], "Garantie": ["5 jaar op plaatsing", "p. 1 — Garantie: 5 jaar op plaatsing"], "Termijnen": ["Levertermijn: 6 weken", "p. 1 — Levertermijn: 6 weken"], "Betaling": ["40% voorschot", "p. 1 — Betaling: 40% voorschot"], "Btw": ["6%", "p. 1 — Btw: 6%"], "Totaalprijs": ["€ 11.660,00 incl. btw", "p. 1 — Totaalprijs: € 11.660,00 incl. btw"], "Uitsluitingen": ["Te controleren", "p. 1 — Ventilatie: rooster optioneel · p. 1 — Afvoer: niet inbegrepen · p. 1 — Afwerking: MDF niet inbegrepen"]}}], "notes": ["Offerte 2 ligt € 1.060 lager incl. btw. Afvoer en MDF-afwerking zijn er niet bij. Vraag wat beide samen kosten.", "Voor minder straatlawaai telt ook de geluidsisolatie van het volledige raam. Vraag bij beide offertes naar Rw en Ctr."]};
 const state={files:[]},$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -82,7 +78,7 @@ function add(list){
  $('#files').value='';$('#fileError').textContent=[...new Set(rejected)].join(' ');renderFiles()
 }
 function esc(v){return String(v).replace(/[&<>'\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','\"':'&quot;'}[c]))}function step(n){$$('.panel').forEach(p=>p.classList.toggle('active',+p.dataset.step===n));$$('.progress span').forEach((p,i)=>p.classList.toggle('active',i<n));const h=$('.panel.active h2');h?.setAttribute('tabindex','-1');h?.focus()}function renderFiles(){$('#fileList').innerHTML=state.files.map((f,i)=>`<div class="file"><span class="file-type">${f.type==='application/pdf'?'PDF':'IMG'}</span><span class="file-name">Offerte ${i+1} · ${esc(f.name)}<small class="file-meta">${(f.size/1048576).toFixed(1)} MB</small></span><button class="remove" data-remove="${i}" aria-label="Verwijder ${esc(f.name)}">×</button></div>`).join('');$('#toContact').disabled=!state.files.length}$('#choose').onclick=()=>$('#files').click();$('#files').onchange=e=>add(e.target.files);$('#fileList').onclick=e=>{const b=e.target.closest('[data-remove]');if(b){state.files.splice(+b.dataset.remove,1);renderFiles()}};const dz=$('#dropzone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>add(e.dataTransfer.files));$('#toContact').onclick=()=>step(2);$('[data-back]').onclick=()=>step(1);
-function valid(){const a=$('#firstName'),p=$('#postcode'),m=$('#email'),e=$('#contactError');[a,p,m].forEach(x=>x.removeAttribute('aria-invalid'));e.textContent='';if(!a.value.trim()){a.setAttribute('aria-invalid','true');e.textContent='Vul uw voornaam in.';a.focus();return false}if(!/^[1-9]\d{3}$/.test(p.value)){p.setAttribute('aria-invalid','true');e.textContent='Vul een geldige Belgische postcode in.';p.focus();return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value)){m.setAttribute('aria-invalid','true');e.textContent='Vul een geldig e-mailadres in.';m.focus();return false}if(!$('#consent').checked){e.textContent='Bevestig dat u deze offertes voor de vergelijking mag uploaden.';$('#consent').focus();return false}return true}
+function valid(){const a=$('#firstName'),p=$('#postcode'),m=$('#email'),e=$('#contactError');[a,p,m].forEach(x=>x.removeAttribute('aria-invalid'));e.textContent='';if(!a.value.trim()){a.setAttribute('aria-invalid','true');e.textContent='Vul uw voornaam in.';a.focus();return false}if(!/^[1-9]\d{3}$/.test(p.value)){p.setAttribute('aria-invalid','true');e.textContent='Vul een geldige Belgische postcode in.';p.focus();return false}if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m.value)){m.setAttribute('aria-invalid','true');e.textContent='Vul een geldig e-mailadres in.';m.focus();return false}if(!$('#consent').checked){e.textContent='Bevestig dat u testgegevens gebruikt.';$('#consent').focus();return false}return true}
 async function post(path,data){
  if(DEMO||sample)throw Error();
  const reply=await fetch('/'+path,{method:'POST',headers:{'X-OC':'1'},body:data instanceof FormData?data:JSON.stringify(data),cache:'no-store'});
@@ -90,8 +86,8 @@ async function post(path,data){
  return reply.json()
 }
 function view(id){
- for(const el of $$('.hero,#flowArea,#receipt,#results,#advies'))el.hidden=el.id!==id;
- if(id==='results')$('#advies').hidden=false;
+ for(const el of $$('.hero,#flowArea,#receipt,#results'))el.hidden=el.id!==id;
+
  const h=$('#'+id+' h2');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0)
 }
 function contact(){
@@ -99,7 +95,7 @@ function contact(){
 }
 $('#analyse').onclick=async()=>{
  if(!valid()||!state.files.length)return;
- if(DEMO){$('#contactError').textContent='De bestanden blijven op uw toestel. Open het voorbeeld om de vergelijking te bekijken.';return}
+ if(DEMO){exampleView();return}
  const body=new FormData();
  body.append('meta',JSON.stringify({...contact(),nonce:state.nonce,consent:true}));
  state.files.forEach(f=>body.append('files',f));
@@ -128,7 +124,7 @@ async function loadReport(){
 $('#reload').onclick=loadReport;
 function show(data,d){
  const q=data.quotes;
- $('#tag').textContent=sample?'Voorbeeld · fictieve prijzen':'Nagekeken · '+auth.id;
+ $('#tag').textContent=sample?'Voorbeeld · fictieve offertes':'Nagekeken · '+auth.id;
  $('#summary').innerHTML=data.notes.map(n=>'<p>'+esc(n)+'</p>').join('');
  let keys=Object.keys(q[0].cells);
  keys=['Totaalprijs','Btw',...keys.filter(k=>!['Totaalprijs','Btw'].includes(k))];
@@ -144,13 +140,24 @@ function exampleView(){
  const d=contact();
  show(example,{name:d.name||'Lotte',postcode:d.postcode||'2000',email:d.email||'lotte@example.com',wish:d.wish||'Minder straatlawaai en afgewerkte dagkanten.'});
 }
-$('.advice-result-link').onclick=e=>{e.preventDefault();$('#advies').scrollIntoView({behavior:'instant'});$('#advice-name').focus({preventScroll:true})};
-$('#sample').onclick=exampleView;
+function toggleRequest(open) {
+ const form = $('#advice-form');
+ form.hidden = !open;
+ $('#open-request').setAttribute('aria-expanded', String(open));
+ if (open) form.querySelector('input[name="companies"]').focus();
+}
+$('#open-request').onclick = () => toggleRequest($('#advice-form').hidden);
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+ $('#advies').lang = 'en';
+ $('#request-copy').textContent = 'Choose how many companies can receive your request (1 to 4).';
+ $('#open-request').textContent = 'Request quotes';
+}
+$('#quick').onclick=$('#sample').onclick=exampleView;
 $('#restart').onclick=()=>{if(window!==parent){parent.postMessage('oc-home','*');return}location.hash='';location.reload()};
 async function send(kind,btn,status,data={}){
  if(btn.disabled)return;
  btn.disabled=true;status.textContent='Even geduld…';
- if(sample||DEMO){status.textContent='Voorbeeld ingevuld. Er werd niets verstuurd.';btn.disabled=false;return}
+ if(sample||DEMO){status.textContent=kind==='review'?'Demo · Geen aanvraag naar een adviseur verzonden.':'Demo · Uw formulier is correct ingevuld. Er werd niets verstuurd.';btn.disabled=false;return}
  try{
   const r=await post(kind,{...auth,...data});
   if(!r.accepted||r.id!==auth.id)throw Error();
@@ -161,16 +168,16 @@ for(const btn of $$('.review'))btn.onclick=()=>send('review',btn,btn.nextElement
 $('#advice-form').onsubmit=e=>{
  e.preventDefault();const f=$('#advice-form'),v=k=>$('#advice-'+k).value.trim();
  if(!v('name')||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))){$('#advice-status').textContent='Controleer uw voornaam en e-mailadres.';return}
- send('proposal',f.querySelector('button'),$('#advice-status'),{name:v('name'),email:v('email'),postcode:v('postcode'),phone:v('phone'),wish:v('wishes')})
+ send('proposal',f.querySelector('button'),$('#advice-status'),{companies:Number(f.elements.companies.value),name:v('name'),email:v('email'),postcode:v('postcode'),phone:v('phone'),wish:v('wishes')})
 };
-$('#pilot').textContent=DEMO?'Lokale demo · uw gegevens blijven op dit toestel':'Lokale test · geen externe e-mail of doorgifte';
-if(DEMO)$('#analyse').textContent='Controleer mijn invoer';
+$('#pilot').textContent=DEMO?'Demo · Uw bestanden blijven op dit toestel.':'Lokale test · geen externe e-mail of doorgifte';
+if(DEMO)$('#analyse').textContent='Bekijk het voorbeeld →';
 const hash=location.hash;
 if(!DEMO&&hash.startsWith('#rapport=')){
  const [id,token]=hash.slice(9).split('.');auth={id,token};history.replaceState(null,'','/');loadReport()
 }else if(DEMO&&['#resultaat','#formulier'].includes(hash)){
  exampleView();
- if(hash==='#formulier')requestAnimationFrame(()=>$('#advies').scrollIntoView({behavior:'instant'}))
+ if(hash==='#formulier')requestAnimationFrame(()=>toggleRequest(true))
 }
 
 </script></body></html>
