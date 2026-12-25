@@ -1,5 +1,381 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ramenspecialist.com/</loc></url>
-  <url><loc>https://ramenspecialist.com/snelleprijs</loc></url>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ramenspecialist.com/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/advies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/advies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/advies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/advies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/advies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/advies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/advies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/advies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/advies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/advies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/advies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/advies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/advies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/advies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/advies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/contact/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/contact/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/contact/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/contact/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/contact/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/contact/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/contact/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/contact/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/deuren/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/deuren/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/deuren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/deuren/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/deuren/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/deuren/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/deuren/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/deuren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/deuren/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/deuren/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/deuren/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/deuren/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/deuren/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/deuren/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/deuren/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/faq/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/faq/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/faq/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/faq/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/faq/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/faq/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/faq/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/faq/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/faq/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/faq/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/faq/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/garage/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/garage/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/garage/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/garage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/garage/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/garage/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/garage/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/garage/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/garage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/garage/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/garage/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/garage/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/garage/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/garage/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/garage/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/hout/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/hout/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/hout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/hout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/hout/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/hout/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/hout/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/hout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/hout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/hout/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/hout/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/hout/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/hout/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/hout/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/hout/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/inspiratie/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/inspiratie/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/inspiratie/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/inspiratie/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/inspiratie/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/inspiratie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/inspiratie/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/over-ons/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/over-ons/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/over-ons/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/over-ons/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/over-ons/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/over-ons/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/over-ons/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/premies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/premies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/premies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/premies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/premies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/premies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/premies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/premies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/premies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/premies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/premies/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/premies/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/premies/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/premies/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/premies/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/prijs/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/prijs/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/prijs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/prijs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/prijs/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/prijs/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/prijs/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/prijs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/prijs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/prijs/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/prijs/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/prijs/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/prijs/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/prijs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/prijs/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/ramen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/ramen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/ramen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/ramen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/ramen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/ramen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/ramen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/ramen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/ramen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/ramen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/ramen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/ramen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/ramen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/ramen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/ramen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/schuiframen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/schuiframen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/schuiframen/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/schuiframen/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/schuiframen/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/schuiframen/aluminium/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/aluminium/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/aluminium/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/schuiframen/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/schuiframen/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/schuiframen/pvc/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/schuiframen/pvc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/schuiframen/pvc/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/nl/werkwijze/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/werkwijze/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/fr/werkwijze/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/werkwijze/" />
+  </url>
+  <url>
+    <loc>https://ramenspecialist.com/en/werkwijze/</loc>
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://ramenspecialist.com/nl/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://ramenspecialist.com/fr/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ramenspecialist.com/en/werkwijze/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ramenspecialist.com/nl/werkwijze/" />
+  </url>
 </urlset>

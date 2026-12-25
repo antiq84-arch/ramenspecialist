@@ -1,0 +1,41 @@
+/* OfferteCheck: an honest email-first, advisor-led route. */
+.oc-sheet {max-width:1070px;margin:auto;}
+.oc-sheet h1 {max-width:850px;}
+.oc-intro {max-width:810px;}
+.oc-mail {margin-top:24px;padding:clamp(20px,3vw,34px);}
+.oc-mail h2 {margin-top:0;font-size:clamp(27px,3vw,34px);}
+.oc-address {margin-bottom:6px;overflow-wrap:anywhere;}
+.oc-address a {color:var(--g);font-weight:650;}
+.oc-reference {font-size:14px;overflow-wrap:anywhere;margin:8px 0;}
+.oc-note {font-size:14px;}
+.oc-steps-section,.oc-criteria {margin-top:42px;}
+.oc-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;padding:0;counter-reset:ocsteps;margin-top:18px;}
+.oc-steps li {background:#fff;border:1px solid var(--b);border-radius:14px;padding:20px;counter-increment:ocsteps;}
+.oc-steps li:before {content:counter(ocsteps);display:grid;place-items:center;width:34px;height:34px;background:#e6c591;color:#123d32;border-radius:50%;font-weight:750;margin-bottom:12px;}
+.oc-steps h3 {margin-top:0;line-height:1.25;font-size:20px;}
+.oc-steps p {margin-bottom:0;font-size:15px;}
+.oc-check-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:20px;}
+.oc-category {background:#fff;border:1px solid var(--b);border-radius:14px;overflow:hidden;padding:0;}
+.oc-category h3 {background:var(--g);color:#fff;font-size:19px;padding:18px;margin:0;}
+.oc-checks {margin:0;padding:0 20px 10px 49px;list-style:decimal-leading-zero;}
+.oc-checks li {padding:15px 0 15px 3px;border-bottom:1px solid var(--b);}
+.oc-checks li:last-child {border-bottom:0;}
+.oc-checks li::marker {color:#806036;font-weight:750;font-size:14px;}
+.oc-checks li strong,.oc-checks li span {display:block;}
+.oc-checks li strong {font-size:16px;}
+.oc-checks li span {color:var(--p);font-size:14px;line-height:1.5;margin-top:3px;}
+.oc-more {margin:24px 0 36px;}
+.oc-banner {scroll-margin-top:100px;}
+.oc-banner .fields label {color:#fff;}
+.oc-banner p a,.oc-banner-link {color:#fff;text-decoration:underline;text-underline-offset:3px;}
+.oc-banner .oc-privacy {font-size:14px;}
+#oc-form-status {margin-top:18px;padding:16px;border:1px solid #fff;background:#f5f4ed;color:var(--g);border-radius:9px;overflow-wrap:anywhere;font-weight:650;}
+#oc-form-status[data-state=error] {color:#84290f;}
+#oc-form-status:focus {outline:3px solid #e6c591;outline-offset:3px;}
+@media (max-width:760px) {
+  .oc-steps,.oc-check-grid {grid-template-columns:1fr;gap:12px;}
+  .oc-steps li {padding:18px;}
+  .oc-category h3 {padding:15px 18px;}
+  .oc-checks {padding-left:45px;padding-right:16px;}
+  .oc-steps-section,.oc-criteria {margin-top:32px;}
+}

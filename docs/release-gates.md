@@ -1,0 +1,28 @@
+# RamenSpecialist v7 — release gate (2026-12-26)
+
+Target: existing Cloudflare Pages project `ramenspecialist`, `production` branch → `public/`.
+Last live successful deploy: commit `83b95d78ab667bb0fe6faba4e83bde661c261d01` (Pages deployment `57d89de1-d09e-4d74-84c1-cfba397f1b1c`). Keep this immutable rollback point. Do not edit DNS, mail routing, MijnRenoPlan, pricing coefficient/anchors, or unrelated project.
+
+## Checked / prepared
+- Catalog structure and approved artwork/logo. NL/FR/EN, new number +32 483 69 97 77.
+- Pricing UI has no contact fields or lead request until a real price response; price proxy accepts public fields only. An anonymous hypothetical fixed-window calculation against the existing n8n pricing endpoint returned HTTP 200 on 26 Dec with matching session, EUR, VAT, installation and trusted calculation ID. No contacts or lead sends. The existing price formula remains unchanged.
+- Configurator local-only, no price, no automatic sending; demo fixtures not exposed through production UI. Technical compatibility remains to be confirmed at survey. Noindex.
+- OfferteCheck: 16 review points, honest document intake via email (R2 not enabled; direct uploads not approved/tested). Separate proposal request with request reference. Do not claim received documents from the form. Noindex.
+- Canonical apex, hreflang, sitemap; redirects old paths; real 404. Keep previews noindex.
+- Web legal pages describe actual flow, individual signed terms remain attached to quote; verify processor arrangements/retention with owner before release.
+
+## Production integration (BLOCKED until authenticated n8n access)
+Owner selected **Monday CRM + Telegram separately**. Verified Monday board 5107699907 / CRM & Leads – Ramen en Deuren / group `topics` (Leads), statuses New and Contact opnemen; no partner or marketing permission. Website contact requests use notes source Contact, as existing Bron dropdown has no Contact label. Do not create labels without agreement.
+
+Existing legacy `lead-handler` is incompatible: it requires name/email and performs progressive leads. Never send fake contact or fall back to it. Implement a NEW authenticated n8n intake endpoint and anonymous metrics endpoint; existing pricing workflow only unchanged. Bind server-only `RS_INTAKE_URL`, `RS_METRIC_URL`, `RS_INTAKE_TOKEN` to Pages Functions (preview separate from production). No secrets committed. `server/contract.mjs` validates input; `n8n/intake-mapping.mjs` contains verified CRM mapping. These modules are not themselves a deployed n8n workflow. Do not enable live forms until the following are true:
+
+1. New webhook requires server-only bearer header; validates allowed source, language, route, field names, limits. For callback, read trusted Calculations by calculation_id, enforce matching session_id and expiry. Never trust a client-supplied price.
+2. Durable unique request_id receipt plus CRM outbox. Use transactional uniqueness (e.g. database unique key), not naive lookup/create; concurrent retries must serialize. Subsequent duplicate submits return stored success for same ID, never create a new item. On ambiguous Monday transport failures, re-query exact Request ID before any retry. CRM item created with checked false partner/marketing; don't alter manager or human-updated Status on retry.
+3. Return `{ok:true,received:true,request_id}` only after a durable intake record and confirmed CRM item (or a monitored durable outbox with documented staff visibility). If storage/CRM unavailable, return non-2xx; page shows retry, keeps fields and ID. Never send a confirmation on mock/local success on live site.
+4. Metrics: allow only tool,event,channel,language,step; count by day/category; no IDs, address, answers, contacts or documents. Staff acceptance is separate, from verified CRM transition New → Contact opnemen (one-way, idempotent, used only for callback; no browser-spoofable acceptance). Use CRM item ID solely for dedup in private operational store, never metric payload.
+5. Abuse controls: rate limit POST endpoints; cap request body; configure bot protection before country/public exposure. No upload endpoint. Restrict advisor email access; attachments reviewed safely by advisor. Telegram deferred, no files or contacts copied to Telegram.
+6. In isolated test workflow, use synthetic contacts and one anonymized demo offer. Verify callback, contact and separate proposal create exactly one test CRM item each (duplicate/retry), no partners, no automatic mail unless approved. Verify OfferteCheck manual email matching by reference and advisor report delivery. Check staff-acceptance counter, no personal data in analytics. Delete/archive test records only after owner agreement.
+7. Test complete NL/FR/EN journeys on mobile and desktop on isolated preview, including pricing failure, retries, keyboard, back, phone-only callback, error state and actual receipt; validate server routing, legacy UTM preservation, apex canonical, nonindex Pages preview, noindex tools, old URL redirects and proper HTTP 404. Confirm legal policy actual retention/deletion and service-provider safeguards (GDPR Art. 13).
+8. Only after these pass, back up current production ref, merge approved release to production, observe Cloudflare successful deployment and test public routes without real customer submissions. If failure, rollback to last verified deployment/ref. No production merge/deploy performed by this preparation.
+
+Privacy reviewer reference: GDPR Article 13, https://eur-lex.europa.eu/eli/reg/2016/679/oj/eng (verify disclosures on recipients, transfers, safeguards and retention in the actual deployment).

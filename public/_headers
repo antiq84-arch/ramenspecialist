@@ -1,6 +1,78 @@
+# BEGIN RS V7 HEADERS
 https://ramenspecialist.pages.dev/*
   X-Robots-Tag: noindex, nofollow
+https://:version.ramenspecialist.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+/nl/check
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/check/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/configurator
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/configurator/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/cookies
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/cookies/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/privacy
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/privacy/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/voorwaarden
+  X-Robots-Tag: noindex, nofollow, noarchive
+/nl/voorwaarden/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/check
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/check/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/configurator
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/configurator/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/cookies
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/cookies/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/privacy
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/privacy/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/voorwaarden
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/voorwaarden/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/check
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/check/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/configurator
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/configurator/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/cookies
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/cookies/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/privacy
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/privacy/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/voorwaarden
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/voorwaarden/*
+  X-Robots-Tag: noindex, nofollow, noarchive
 /offerte-vergelijker
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive
 /offerte-vergelijker.html
-  X-Robots-Tag: noindex
+  X-Robots-Tag: noindex, nofollow, noarchive
+/fr/verification-devis/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/en/quote-check/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/api/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+/404.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+# END RS V7 HEADERS
