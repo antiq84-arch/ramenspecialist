@@ -32,6 +32,34 @@ test('price payload is parameter-only; option limits and trusted result parsing'
   assert.throws(()=>M.readPrice({ok:true,calculation_id:'test',price_low_incl_vat:1800,price_high_incl_vat:1750},'renovation_6'));
 });
 
+test('comparison range is the real envelope, even when estimates overlap, coincide or reverse',()=>{
+  const price=(id,low,high)=>({ok:true,calculation_id:id,currency:'EUR',vat_rate:.06,placement_included:true,
+    price_low_incl_vat:low,price_high_incl_vat:high});
+  const compare=(a,b)=>M.comparisonResults([price('b',...a),price('o',...b)],'renovation_6');
+  for(const [a,b,low,high,relation] of [
+    [[4200,4400],[4700,5100],4200,5100,'separate'],
+    [[4200,4800],[4500,5100],4200,5100,'overlap'],
+    [[4200,4800],[4200,4800],4200,4800,'same'],
+    [[4700,5100],[4200,4400],4200,5100,'reverse'],
+    [[4200,4200],[4200,4200],4200,4200,'same'],
+    [[4200.25,4201.25],[4200.5,4201.99],4200.25,4201.99,'overlap']
+  ]){
+    const r=compare(a,b);assert.deepEqual([r.low,r.high,r.relation],[low,high,relation]);
+    assert.deepEqual([r.budget.low,r.budget.high,r.optimal.low,r.optimal.high],[...a,...b]);
+  }
+  assert.throws(()=>compare([4200,4400],[4600,4500]));
+  assert.throws(()=>M.comparisonResults([price('b',4200,4400)],'renovation_6'));
+  assert.throws(()=>M.comparisonResults([price('b',4200,4400),price('b',4600,5100)],'renovation_6'));
+  assert.throws(()=>M.comparisonResults([price('b',4200,4400),{...price('o',4600,5100),vat_rate:.21}],'renovation_6'));
+});
+test('both estimates use identical inputs except profile and request ID',()=>{
+  const draft=M.normalise({...M.fresh(),postcode:'2070',products:{tilt_turn:3},glazing:'triple',colour:'both',shutter:'surface',shutterQty:2,screen:true,screenQty:3,ventilation:'glass',ventilationQty:1});
+  const [a,b]=M.comparisonPayloads(draft,'nl','session',['a','b']);
+  assert.equal(a.options.profile,'budget');assert.equal(b.options.profile,'optimal');
+  assert.equal(a.request_id,'a');assert.equal(b.request_id,'b');
+  assert.deepEqual({...a,request_id:'x',options:{...a.options,profile:'x'}},{...b,request_id:'x',options:{...b.options,profile:'x'}});
+});
+
 test('production transport only sends same-origin allowlisted data and strips metric extras',async()=>{
   const requests=[];
   const window={};
@@ -128,6 +156,10 @@ test('localized calculator, mobile & desktop, error/retry, keyboard, callback du
     assert(!hits.some(x=>x.path==='/api/callback'));
     assert.equal(hits.filter(x=>x.path==='/api/price').length,4);
     assert.equal(await page.locator('.price-variant').count(),2);
+    assert.match(await page.locator('.range-caption').textContent(),/laagste tot de hoogste/);
+    assert.match(await page.locator('.comparison-note').textContent(),/overlappen/);
+    assert.match(await page.locator('.profile-note').textContent(),/82 mm/);
+    assert.match(await page.locator('.range').textContent(),/1.?950/);
     assert.equal(hits.filter(x=>x.path==='/api/price')[0].body.project.postcode,'2070');
     assert.equal(hits.filter(x=>x.path==='/api/price')[0].body.options.glazing,'triple');
     await page.locator('[data-action=open]').click();
@@ -159,8 +191,12 @@ test('localized calculator, mobile & desktop, error/retry, keyboard, callback du
     assert.match(page.url(),/\/fr\/prijs\//);
     assert.equal(await page.locator('.rsnav a').first().getAttribute('href'),'/fr/');
     assert.equal(await page.locator('.range').count(),1);
+    assert.match(await page.locator('.comparison-note').textContent(),/recoupent/);
+    assert.match(await page.locator('.profile-note').textContent(),/82 mm/);
     await page.locator('[data-lang=en]').click();
     assert.equal(await page.locator('html').getAttribute('lang'),'en');
+    assert.match(await page.locator('.comparison-note').textContent(),/overlap/);
+    assert.match(await page.locator('.profile-note').textContent(),/82 mm/);
     assert.equal(await page.locator('.rsnav a').nth(1).getAttribute('href'),'/en/advies/');
     await page.waitForTimeout(100);
     // Width at mobile and desktop. No demo controls or fake price fixtures.

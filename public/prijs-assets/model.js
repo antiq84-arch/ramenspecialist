@@ -66,7 +66,13 @@
     if(!Array.isArray(data)||data.length!==2)throw Error('invalid_price');
     const [budget,optimal]=data.map(x=>readPrice(x,vat));
     if(budget.id===optimal.id)throw Error('invalid_price');
-    return {budget,optimal,id:budget.id,low:Math.min(budget.low,optimal.low),high:Math.max(budget.high,optimal.high),review:budget.review||optimal.review};
+    // The range covers both comparable estimates, not an assumed percentage spread.
+    // Identical or reversed estimates are valid: profile class is not a price guarantee.
+    const relation=budget.low===optimal.low&&budget.high===optimal.high?'same':
+      optimal.low<=budget.low&&optimal.high<=budget.high?'reverse':
+      budget.high>=optimal.low&&optimal.high>=budget.low?'overlap':'separate';
+    return {budget,optimal,id:budget.id,low:Math.min(budget.low,optimal.low),high:Math.max(budget.high,optimal.high),
+      relation,review:budget.review||optimal.review};
   }
   function readPrice(data,vat) {
     function amount(v) {

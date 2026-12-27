@@ -138,12 +138,16 @@
     const format=value=>new Intl.NumberFormat(locales[lang],{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2}).format(value);
     const fmt=r=>format(r.low)+(r.low===r.high?'':' – '+format(r.high));
     const range=fmt(result);
+    const relationNote=['same','reverse','overlap'].includes(result.relation)?
+      '<p class="comparison-note">'+t('range_'+result.relation)+'</p>':'';
     const variantCards=['budget','optimal'].map(k=>`<article class="price-variant"><div><h2>${t(k)}</h2><p>${t(k+'Description')}</p></div><strong>${fmt(result[k])}</strong></article>`).join('');
     return `<div class="results"><section>
       <div class="price"><h1 tabindex="-1">${t('result')}</h1>
         <div class="range">${range}</div><p>${t(s.vat==='renovation_6'?'inc6':'inc21')}</p>
-</div>
-      <div class="explain"><h2>${t('compareTitle')}</h2><p>${t('compareHelp')}</p><div class="price-variants">${variantCards}</div><h2>${t('included')}</h2>
+        <p class="range-caption">${t('rangeCaption')}</p>
+      </div>
+      <div class="explain"><h2>${t('compareTitle')}</h2><p>${t('compareHelp')}</p><div class="price-variants">${variantCards}</div>
+      ${relationNote}<p class="profile-note">${t('profileNote')}</p><h2>${t('included')}</h2>
       <p>${t('incA')} ${t('incB')}</p><h2>${t('changeWhy')}</h2><p>${t('changeText')}</p>
       ${result.review||s.difficult_access||s.extra_work?`<p class="manual">${t('manual')}</p>`:''}
       <div id="call">${callArea()}</div><div class="actions"><button type="button" class="secondary" data-action="save">${t('savePrice')}</button>${action('edit','change','link')}</div></div></section>${summary()}</div>`;

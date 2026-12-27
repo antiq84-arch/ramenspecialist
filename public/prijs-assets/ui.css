@@ -238,3 +238,5 @@ dialog::backdrop{background:#092c24aa}
 .price-variant h2{font-size:1.04rem;margin:0}.price-variant p{font-size:.92rem;margin:5px 0 0}.price-variant>strong{font-size:clamp(1rem,1.8vw,1.25rem);color:#123d32;overflow-wrap:anywhere}
 @media(max-width:540px){.price-variants{grid-template-columns:1fr}}
 @media print{#call,#controls,.rsnav,#languages,.actions,.review button{display:none!important}.results{display:block}.price-variants{break-inside:avoid}.review{margin-top:16px}body{padding:0!important}}
+
+.range-caption{max-width:52ch;margin:12px auto 0;font-size:.95rem;line-height:1.55}.comparison-note,.profile-note{font-size:.92rem;line-height:1.55;color:#40584b}.comparison-note{border-left:3px solid #799384;padding-left:12px;margin:0 0 12px}.profile-note{margin:0 0 24px}
