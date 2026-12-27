@@ -3,6 +3,7 @@
 const one=(a,id)=>a[id]?.[0],has=(a,id,v)=>!!a[id]?.includes(v);
 const glazed=a=>has(a,'items','windows')||has(a,'items','sliding');
 const wants=(a,v)=>has(a,'goals',v);
+const highlyInsulated=a=>['full','newbuild'].includes(one(a,'works'))||one(a,'insulation')==='good';
 const conditions={
  insulation:a=>has(a,'items','windows')&&!['full','newbuild'].includes(one(a,'works')),
  noiseSource:a=>glazed(a)&&wants(a,'noise'),
@@ -10,7 +11,9 @@ const conditions={
  sun:a=>glazed(a)&&wants(a,'heat'),
  shade:a=>glazed(a)&&wants(a,'heat'),
  moisture:a=>glazed(a)&&wants(a,'condensation'),
- ventilation:a=>glazed(a)&&wants(a,'condensation')&&['inside','unknown'].includes(one(a,'moisture')),
+ ventilation:a=>glazed(a)&&(highlyInsulated(a)||wants(a,'cold')||wants(a,'energy')||(wants(a,'condensation')&&['inside','unknown'].includes(one(a,'moisture')))),
+ doorPriority:a=>has(a,'items','doors'),
+ slidingPriority:a=>has(a,'items','sliding'),
  extras:a=>glazed(a),
 };
 const active=(questions,a)=>questions.filter(q=>!conditions[q.id]||conditions[q.id](a));
@@ -36,9 +39,10 @@ function normalize(questions,raw){
 function recommend(a){
  const get=k=>one(a,k),is=(k,v)=>has(a,k,v);
  const windows=is('items','windows'),doors=is('items','doors'),sliding=is('items','sliding');
- const material=get('material')||'unknown',high=['full','newbuild'].includes(get('works'))||get('insulation')==='good';
+ const material=get('material')||'unknown',high=highlyInsulated(a);
  const profile=!windows||['aluminium','wood'].includes(material)?null:high?82:get('budget')==='cheap'?70:76;
- const reasons=[],options=[],checks=[];
+ const glazing=profile?(profile===70&&!wants(a,'cold')&&!wants(a,'energy')?'double':'triple'):null;
+ const reasons=[],options=[],checks=[],doorAdvice=[],slidingAdvice=[];
  const add=(arr,...keys)=>keys.forEach(k=>{if(k&&!arr.includes(k))arr.push(k)});
  add(reasons,profile===82?(get('works')==='newbuild'?'newbuild':get('works')==='full'?'full':'wellInsulated'):profile===70?'budget':profile===76?'balance':null);
  if(wants(a,'cold'))add(reasons,'coldReason');
@@ -49,8 +53,8 @@ function recommend(a){
  if(['halfopen','open'].includes(get('house'))&&(wants(a,'noise')||wants(a,'heat')))add(checks,'exposedFacades');
  if(windows&&(doors||sliding))add(checks,'otherSystems');
  if(get('budget')==='custom'&&material==='unknown')add(checks,'designMaterials');
- if(profile===70)add(options,'doubleGlass');
- if(profile===76||profile===82)add(options,'tripleGlass');
+ if(glazing)add(options,glazing==='double'?'doubleGlass':'tripleGlass');
+ if(profile)add(options,profile===70?'seals70':'sealsCompare');
  if(!profile&&glazed(a))add(checks,'glassToConfirm');
  if(wants(a,'cold'))add(checks,'airtight');
  if(wants(a,'energy'))add(checks,'wholeWindow');
@@ -74,9 +78,12 @@ function recommend(a){
   else if(get('moisture')==='outside')add(checks,'moistureOutside');
   else{
    add(checks,'moistureInside');
-   add(checks,{'grilles':'ventGrilles','mechanical':'ventMechanical','none':'ventNone','unknown':'ventUnknown'}[get('ventilation')]);
+
   }
  }
+ if(conditions.ventilation(a))add(checks,{'grilles':'ventGrilles','mechanical':'ventMechanical','none':'ventNone','unknown':'ventUnknown'}[get('ventilation')]);
+ if(doors){add(doorAdvice,'doorBase',({secure:'doorSecure',light:'doorLight',design:'doorDesign',unknown:'doorSurvey'})[get('doorPriority')]);}
+ if(sliding){add(slidingAdvice,'slideBase',({ease:'slideEase',view:'slideView',threshold:'slideThreshold',unknown:'slideSurvey'})[get('slidingPriority')]);}
  if(wants(a,'security')||is('safety','accessible'))add(options,'security');
  if(is('safety','low'))add(checks,'safetyGlass');
  if(is('safety','height'))add(checks,'fallProtection');
@@ -92,7 +99,7 @@ function recommend(a){
  if(is('finishing','keep'))add(checks,'keepFinish');
  if(is('finishing','unknown'))add(checks,'finishReview');
  const alternative=profile===70?76:profile===76&&get('budget')!=='comfort'&&get('budget')!=='custom'?70:profile===82&&['cheap','balance','unknown'].includes(get('budget'))?76:null;
- return {profile,material:material==='unknown'?'pvc':material,provisional:material==='unknown',windows,doors,sliding,reasons,options,checks,alternative};
+ return {profile,glazing,material:material==='unknown'?'pvc':material,provisional:material==='unknown',windows,doors,sliding,reasons,options,checks,alternative,doorAdvice,slidingAdvice};
 }
 return {active,choose,normalize,recommend};
 });

@@ -78,7 +78,7 @@
     const value=q.options.filter(([id])=>a[q.id].includes(id)).map(x=>tr(x[1],lang)).join(' · ');
     result.push([tr(q.title,lang),value]);
    }
-   for(const [keys,heading] of [[r.options,labels.proposed],[r.checks,labels.more]]){
+   for(const [keys,heading] of [[r.options,labels.proposed],[r.doorAdvice,'Buitendeur|Porte extérieure|Exterior door'],[r.slidingAdvice,'Schuifraam|Baie coulissante|Sliding door'],[r.checks,labels.more]]){
     if(keys.length)result.push([tr(heading,lang),keys.map(k=>tr(adviceDetails()?.[k],lang)).filter(Boolean).join(' ')]);
    }
   }

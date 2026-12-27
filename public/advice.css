@@ -40,3 +40,9 @@
 }
 
 #quiz .advice-glass{font-size:17px;font-weight:700;color:var(--g);margin:0 0 12px}
+
+#quiz .advice-product{display:grid;grid-template-columns:112px minmax(0,1fr);align-items:start;gap:16px;border:1px solid var(--b);border-radius:14px;padding:18px;margin:18px 0;background:#f8faf7}
+#quiz .advice-product img{width:112px;height:112px;border-radius:8px;object-fit:cover}
+#quiz .advice-product .advice-detail{margin:0;padding:0;border:0}
+#quiz .advice-cta{padding:22px;border-radius:14px;background:#edf2eb;margin-top:24px}
+@media(max-width:540px){#quiz .advice-product{grid-template-columns:72px minmax(0,1fr);padding:14px;gap:12px}#quiz .advice-product img{width:72px;height:80px}#quiz .advice-cta{padding:18px}#quiz .advice-cta .actions .btn{width:100%;text-align:center;justify-content:center}}

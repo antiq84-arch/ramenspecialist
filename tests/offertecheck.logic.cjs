@@ -1,6 +1,7 @@
 /* Test the deployed script with a small DOM/transport harness, without external services. */
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
+const path=require('node:path');
 const vm=require('node:vm');
 const crypto=require('node:crypto').webcrypto;
 const script=fs.readFileSync(require('node:path').join(__dirname,'../public/offertecheck.js'),'utf8');
@@ -33,6 +34,12 @@ function harness(lang,saved) {
 }
 (async()=>{
  for(const lang of ['nl','fr','en']){
+  const html=fs.readFileSync(path.join(__dirname,'../public',lang,'check/index.html'),'utf8');
+  assert.equal((html.match(/class="oc-topic"/g)||[]).length,6);
+  assert.equal((html.match(/class="oc-report-row"/g)||[]).length,6);
+  assert(html.includes('noindex,nofollow,noarchive'));
+  assert(html.includes('id="oc-proposal"')&&html.includes('href="#voorstel"'));
+  assert(!html.includes('type="file"'));
   const h=harness(lang); const id=h.ref.textContent;
   assert.match(id,/^[a-f0-9-]{36}$/);
   assert(!h.form.hidden);

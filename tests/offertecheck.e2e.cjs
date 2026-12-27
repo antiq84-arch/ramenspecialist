@@ -38,8 +38,9 @@ const server=http.createServer(async(req,res)=>{
       page.on('pageerror', e=>pageErrors.push(e.message));
       await page.goto(origin+'/'+lang+'/check/');
       await page.locator('#oc-proposal').waitFor();
-      assert.equal(await page.locator('.oc-checks li').count(),16);
-      assert.deepEqual(await page.locator('.oc-checks').evaluateAll(xs=>xs.map(x=>x.start)),[1,5,9,13]);
+      assert.equal(await page.locator('.oc-topic').count(),6);
+      assert.equal(await page.locator('.oc-report-row').count(),6);
+      assert.equal(await page.locator('.oc-report-values').count(),6);
       assert.equal(await page.locator('meta[name=robots]').getAttribute('content'),'noindex,nofollow,noarchive');
       assert.equal(await page.locator('input[type=file]').count(),0);
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -93,7 +94,7 @@ const server=http.createServer(async(req,res)=>{
       assert.equal(await page.locator('#oc-form-status').isVisible(),false,'reload cannot falsely claim receipt');
       assert(!pageErrors.length,pageErrors.join('\n'));
       await ctx.close();
-      console.log(lang,w+'px','PASS: 16 points, noindex, no uploads, mail draft/ref, validation, failed/malformed/confirmed replies, keyboard/retries, PII storage check');
+      console.log(lang,w+'px','PASS: 6 report categories, noindex, no uploads, mail draft/ref, validation, failed/malformed/confirmed replies, keyboard/retries, PII storage check');
     }
   }finally{await browser.close()}
 })().then(()=>server.close(),e=>{console.error(e);server.close();process.exitCode=1;});

@@ -5,7 +5,7 @@
   const status=document.querySelector('#oc-form-status');
   const button=form.querySelector('button[type=submit]');
   const originalLabel=button.textContent;
-  let project;if(window.RSProject){const holder=document.createElement('div');button.before(holder);project=window.RSProject.mount(holder,{checked:false})}
+  let project;if(window.RSProject){const holder=document.createElement('div');button.before(holder);project=window.RSProject.mount(holder,{checked:new URLSearchParams(window.location?.search||'').get('from')==='advice'})}
   const key='rs-offertecheck-request-v1';
   const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   // Only an opaque request identifier is stored. No contact data or documents.
@@ -21,8 +21,9 @@
   const mailto=(link)=>{
     const data=collect(), labels=(k)=>form.elements[k].closest('label').querySelector('span').textContent.replace(/\s*\*\s*$/,'');
     const details=fields.filter(k=>data[k]).map(k=>labels(k)+': '+data[k]).join('\n');
+    const context=project?.value(),contextText=context?window.RSProject.describe(context,document.documentElement.lang.slice(0,2)).map(([k,v])=>k+': '+v).join('\n'):'';
     return 'mailto:info@ramenspecialist.com?subject='+encodeURIComponent(form.dataset.mailSubject+' '+requestId)
-      +'&body='+encodeURIComponent(form.dataset.mailBody+' '+requestId+(link?.dataset?.proposal==='true'?'\n\n'+form.dataset.mailProposal:'')+(details?'\n\n'+form.dataset.mailDetails+'\n'+details:'')+form.dataset.mailSignoff).replace(/%0A/g,'%0D%0A');
+      +'&body='+encodeURIComponent(form.dataset.mailBody+' '+requestId+(link?.dataset?.proposal==='true'?'\n\n'+form.dataset.mailProposal:'')+(details?'\n\n'+form.dataset.mailDetails+'\n'+details:'')+(contextText?'\n\n'+contextText:'')+form.dataset.mailSignoff).replace(/%0A/g,'%0D%0A');
   };
   // Prepare an ordinary mailto link with the request reference, not a document upload.
   // The user's unsent form details are included only after they click a mail link themselves.
@@ -31,6 +32,7 @@
     link.addEventListener('click',()=>{link.href=mailto(link)});
   });
   document.querySelector('#oc-reference').textContent=requestId;
+  const shortRef=document.querySelector('#oc-reference-short');if(shortRef)shortRef.textContent=requestId.slice(0,8).toUpperCase();
   document.querySelector('.oc-reference').hidden=false;
   form.hidden=false;
   let busy=false, completed=false;
