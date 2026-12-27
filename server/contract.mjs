@@ -1,3 +1,11 @@
+import '../public/quiz-words.js';
+import '../public/quiz-rules.js';
+import '../public/prijs-assets/model.js';
+import '../public/prijs-assets/words.js';
+import '../public/project-context.js';
+const projectContext=globalThis.RSProject;
+const contextFrom=x=>x.project_context===undefined?{}:{project_context:projectContext.validate(x.project_context)};
+export const describeProjectContext=(context,lang='nl')=>projectContext.describe(context,lang);
 const langs=['nl','fr','en'];
 const channels=['paid_search','paid_social','social','organic_search','email','referral','direct','other'];
 const types=['fixed','tilt_turn','two_sash','three_sash','panoramic_fixed','sliding','door','garage'];
@@ -30,12 +38,15 @@ export function trustedPrice(x,req){
  return {ok:true,calculation_id:x.calculation_id,session_id:req.session_id,currency:'EUR',vat_rate:vat,price_low_incl_vat:lo,price_high_incl_vat:hi,placement_included:true,manual_review:x.manual_review===true};
 }
 export function validateCallback(x){
- assert(exact(x,['schema_version','event','request_id','calculation_id','session_id','language','channel','contact','requested_at'])&&x.schema_version==='sp-callback-1'&&x.event==='callback_requested'&&id(x.request_id)&&id(x.calculation_id)&&id(x.session_id)&&one(x.language,langs)&&one(x.channel,channels)&&exact(x.contact,['phone'])&&phone(x.contact.phone)&&typeof x.requested_at==='string'&&Number.isFinite(Date.parse(x.requested_at)));
- return {...x, contact:{phone:x.contact.phone.trim().replace(/[\s().\/-]/g,'').replace(/^00/,'+')}};
+ assert(keys(x,['schema_version','event','request_id','calculation_id','session_id','language','channel','contact','requested_at','project_context','comparison_calculation_id'])&&x.schema_version==='sp-callback-1'&&x.event==='callback_requested'&&id(x.request_id)&&id(x.calculation_id)&&id(x.session_id)&&one(x.language,langs)&&one(x.channel,channels)&&exact(x.contact,['phone'])&&phone(x.contact.phone)&&typeof x.requested_at==='string'&&Number.isFinite(Date.parse(x.requested_at)));
+ assert(x.comparison_calculation_id===undefined||(id(x.comparison_calculation_id)&&x.comparison_calculation_id!==x.calculation_id));
+ const context=contextFrom(x),refs=context.project_context?.estimate?.references;
+ if(refs)assert(refs.budget.id===x.calculation_id&&refs.optimal.id===x.comparison_calculation_id&&refs.budget.session===x.session_id);
+ return {...x, ...context, contact:{phone:x.contact.phone.trim().replace(/[\s().\/-]/g,'').replace(/^00/,'+')}};
 }
 export function validateContact(x){
- assert(keys(x,['request_id','kind','language','name','postcode','email','phone','wish'])&&id(x.request_id)&&one(x.kind,['proposal','contact'])&&one(x.language,langs)&&text(x.name,60)&&postal(x.postcode)&&email(x.email)&&(!x.phone||phone(x.phone))&&(x.wish===undefined||optionalText(x.wish,2000)));
- return {request_id:x.request_id,kind:x.kind,language:x.language,name:x.name.trim(),postcode:x.postcode,email:x.email.trim(),phone:x.phone?x.phone.trim():'',wish:x.wish?.trim()||''};
+ assert(keys(x,['request_id','kind','language','name','postcode','email','phone','wish','project_context'])&&id(x.request_id)&&one(x.kind,['proposal','contact'])&&one(x.language,langs)&&text(x.name,60)&&postal(x.postcode)&&email(x.email)&&(!x.phone||phone(x.phone))&&(x.wish===undefined||optionalText(x.wish,2000)));
+ return {request_id:x.request_id,kind:x.kind,language:x.language,name:x.name.trim(),postcode:x.postcode,email:x.email.trim(),phone:x.phone?x.phone.trim():'',wish:x.wish?.trim()||'',...contextFrom(x)};
 }
 export function validateMetric(x){
  assert(keys(x,['tool','event','channel','language','step'])&&x.tool==='snelleprijs'&&one(x.event,['start','step','result_view','callback_click','callback_success'])&&one(x.language,langs)&&one(x.channel,channels)&&(x.event==='step'?int(x.step,1,4):x.step===undefined));

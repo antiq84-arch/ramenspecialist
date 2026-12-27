@@ -5,13 +5,15 @@
   const uid=()=>globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint32Array(4)),x=>x.toString(16).padStart(8,'0')).join('');
   const languages={nl:'nl-BE',fr:'fr-BE',en:'en'}, locales={nl:'nl-BE',fr:'fr-BE',en:'en-BE'};
   const previous=history.state?.sp===2 ? history.state : null;
+  const savedProject=window.RSProject?.read();
   const routeLanguage=location.pathname.split('/')[1];
   let lang=['nl','fr','en'].includes(routeLanguage)?routeLanguage:'nl';
   const t=k=>window.SPWords[lang][k];
   const src=M.channel(location.search,document.referrer), seen=new Set();
-  let s={...M.fresh(),...M.draft(previous?.draft)}, session=uid(), step=1;
-  if(!previous){const params=new URLSearchParams(location.search),preset=params.get('profile'),glass=params.get('glazing');if(['budget','optimal'].includes(preset))s.profile=preset;if(['double','triple'].includes(glass))s.glazing=glass}
+  let s={...M.fresh(),...M.draft(previous?.draft||savedProject?.estimate?.draft)}, session=uid(), step=1;
+  if(!previous){const params=new URLSearchParams(location.search),glass=params.get('glazing');/* profile is always compared, never chosen before the result */if(['double','triple'].includes(glass))s.glazing=glass}
   if(M.count(s)&&[2,3,4].includes(previous?.step)) step=Math.min(3,previous.step);
+  let projectWidget=null,projectChecked=true;
   let result=null, mode='', active=null, formOpen=false, busy=false, sent=false, retry=null, problem='', started=false;
   const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
   const photo=id=>'/prijs-assets/'+id+'.webp';
@@ -27,6 +29,7 @@
     if(!started){started=true;metric('start');metric('step',1,'step1')}
   }
   function remember(push=false){
+    window.RSProject?.setEstimate(s,result?{budget:{id:result.budget.id,session},optimal:{id:result.optimal.id,session}}:null);
     try{history[push?'pushState':'replaceState']({sp:2,draft:M.draft(s),step,language:lang},'')}catch{}
   }
   const action=(id,key,cls='primary')=>`<button type="button" class="${cls}" data-action="${id}">${t(key)}</button>`;
@@ -90,7 +93,7 @@
       }).join('')}</div>${optional?qty(k):''}`}</fieldset>`;
   }
   function options(){
-    return `<div class="form">${['profile','glazing','colour','shutter'].map(k=>group(k)).join('')}${group('screen',['screen'])}${group('ventilation')}</div>`;
+    return `<div class="form">${['glazing','colour','shutter'].map(k=>group(k)).join('')}${group('screen',['screen'])}${group('ventilation')}</div>`;
   }
   function select(k,vals){
     return `<label class="field">${t(k)}<select id="${k}">${vals.map(([id,text])=>`<option ${s[k]===id?'selected':''} value="${id}">${text}</option>`).join('')}</select></label>`;
@@ -102,7 +105,7 @@
   }
   function summary(){
     const lines=[
-      [t('profile'),[t(s.profile),t(s.glazing),t(s.colour)].join(' · ')],
+      [t('glazing'),t(s.glazing)],[t('colour'),t(s.colour)],
       ...M.quantityKeys.filter(k=>M.enabled(s,k)).map(k=>[t(k),s[k+'Qty']+' × '+t(k==='screen'?k:optionKey(k,s[k]))]),
       [t('s3'),[t(s.building),s.postcode,s.building==='apartment'?(t('floor')+' '+[t('ground'),'1','2',t('higher')][s.floor]+', '+t('lift').toLowerCase()+' '+t(s.lift?'yes':'no').toLowerCase()):''].filter(Boolean).join(' · ')],
       [t('today'),t(s.vat)],...['difficult_access','extra_work'].filter(k=>s[k]).map(k=>[t(k),t('yes')])
@@ -120,10 +123,12 @@
       <label for="phone">${t('phone')}</label>
       <input id="phone" type="tel" inputmode="tel" placeholder="+32 …" autocomplete="tel" required maxlength="32" aria-describedby="callError" ${problem==='phoneInvalid'?'aria-invalid="true"':''} ${busy?'readonly':''}>
       <p class="error" id="callError" role="alert">${problem?t(problem):''}</p>
+      <div id="price-project-context"></div>
       <a href="${esc(io.privacy(lang))}" target="_blank" rel="noopener noreferrer">${t('privacy')}</a>
       <div class="actions"><button type="submit" class="primary" ${busy?'disabled':''}>${t(busy?'sending':'confirm')}</button> <button type="button" data-action="cancel" class="link" ${busy?'disabled':''}>${t('cancel')}</button></div>
     </form>`;
   }
+  function mountProject(){projectWidget=window.RSProject?.mount($('#price-project-context'),{checked:projectChecked,lang,onChange:v=>{projectChecked=v}})}
   function outcome(){
     if(mode==='pending')return `<div class="intro"><h1 tabindex="-1" role="status">${t('counting')}</h1></div>`;
     if(!result){
@@ -131,15 +136,17 @@
         <div class="actions">${action('retry','retry')}${action('edit','change','secondary')}</div></section>${summary()}</div>`;
     }
     const format=value=>new Intl.NumberFormat(locales[lang],{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2}).format(value);
-    const range=format(result.low)+(result.low===result.high?'':' – '+format(result.high));
+    const fmt=r=>format(r.low)+(r.low===r.high?'':' – '+format(r.high));
+    const range=fmt(result);
+    const variantCards=['budget','optimal'].map(k=>`<article class="price-variant"><div><h2>${t(k)}</h2><p>${t(k+'Description')}</p></div><strong>${fmt(result[k])}</strong></article>`).join('');
     return `<div class="results"><section>
       <div class="price"><h1 tabindex="-1">${t('result')}</h1>
         <div class="range">${range}</div><p>${t(s.vat==='renovation_6'?'inc6':'inc21')}</p>
 </div>
-      <div class="explain"><h2>${t('included')}</h2>
+      <div class="explain"><h2>${t('compareTitle')}</h2><p>${t('compareHelp')}</p><div class="price-variants">${variantCards}</div><h2>${t('included')}</h2>
       <p>${t('incA')} ${t('incB')}</p><h2>${t('changeWhy')}</h2><p>${t('changeText')}</p>
       ${result.review||s.difficult_access||s.extra_work?`<p class="manual">${t('manual')}</p>`:''}
-      <div id="call">${callArea()}</div></div></section>${summary()}</div>`;
+      <div id="call">${callArea()}</div><div class="actions"><button type="button" class="secondary" data-action="save">${t('savePrice')}</button>${action('edit','change','link')}</div></div></section>${summary()}</div>`;
   }
   function controls(){
     const box=$('#controls');box.hidden=step===4;
@@ -158,7 +165,7 @@
       `<div class="grid">${M.products.map(x=>item(...x)).join('')}</div>`:step===2?options():property());
     if($('#phone')&&number)$('#phone').value=number;
     $('#announce').textContent=$('.range')?.textContent||'';
-    controls();
+    controls();mountProject();
     if(jump){window.scrollTo(0,0);focus('h1',true)}
   }
   function clear(){
@@ -191,19 +198,19 @@
       step=3;problem='postalError';render();focus('#postcode');return;
     }
     clear();mode='pending';step=4;remember(push);
-    const ctrl=active=new AbortController(), rid=uid();
+    const ctrl=active=new AbortController(), rid=uid(), otherRid=uid();
     const timer=setTimeout(()=>ctrl.abort(),12000);
     render(true);
     try{
-      const data=await io.price(M.payload(s,lang,session,rid),ctrl.signal);
+      const data=await Promise.all(M.comparisonPayloads(s,lang,session,[rid,otherRid]).map(body=>io.price(body,ctrl.signal)));
       if(active!==ctrl)return;
-      result=M.readPrice(data,s.vat);
-      mode='ready';render(true);
+      result=M.comparisonResults(data,s.vat);
+      mode='ready';remember();render(true);
       metric('step',4,'step4');metric('result_view',null,'price:'+rid);
 
     }catch(err){
       if(active!==ctrl)return;
-      result=null;mode='error';render(true);
+      ctrl.abort();result=null;mode='error';render(true);
     }finally{
       clearTimeout(timer);if(active===ctrl)active=null;
     }
@@ -216,22 +223,23 @@
       problem='phoneInvalid';$('#callError').textContent=t(problem);
       field.setAttribute('aria-invalid','true');field.focus();return;
     }
-    if(!retry||retry.phone!==phone)retry={phone,request_id:uid(),requested_at:new Date().toISOString(),language:lang};
+    if(!retry||retry.phone!==phone)retry={phone,request_id:uid(),requested_at:new Date().toISOString(),language:lang,context:projectWidget?.value()};
     const body={schema_version:'sp-callback-1',event:'callback_requested',request_id:retry.request_id,
-      calculation_id:result.id,session_id:session,language:retry.language,contact:{phone},
+      calculation_id:result.id,comparison_calculation_id:result.optimal.id,session_id:session,language:retry.language,contact:{phone},
       channel:src,requested_at:retry.requested_at};
-    busy=true;problem='';header();$('#call').innerHTML=callArea();$('#phone').value=phone;
+    if(retry.context)body.project_context=retry.context;
+    busy=true;problem='';header();$('#call').innerHTML=callArea();mountProject();$('#phone').value=phone;
     const ctrl=active=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
     try{
       const response=await io.callback(body,ctrl.signal);
       if(active!==ctrl)return;
       if(response?.ok!==true||response?.callback_received!==true||response?.request_id!==body.request_id)throw Error('not confirmed');
       sent=true;formOpen=false;retry=null;busy=false;
-      header();$('#phone').value='';$('#call').innerHTML=callArea();focus('.received');
+      header();$('#phone').value='';$('#call').innerHTML=callArea();mountProject();focus('.received');
       metric('callback_success',null,'received:'+body.request_id);
     }catch{
       if(active!==ctrl)return;
-      busy=false;problem='sendError';header();$('#call').innerHTML=callArea();$('#phone').value=phone;
+      busy=false;problem='sendError';header();$('#call').innerHTML=callArea();mountProject();$('#phone').value=phone;
       focus('button[type=submit]');
     }finally{
       clearTimeout(timer);if(active===ctrl)active=null;
@@ -270,10 +278,11 @@
     }else if(a==='back')go(step-1,false);
     else if(a==='retry')price(false);
     else if(a==='edit')go(1,false);
+    else if(a==='save'&&result)window.print();
     else if(a==='open'&&result&&!sent&&!formOpen){
-      formOpen=true;metric('callback_click');$('#call').innerHTML=callArea();focus('#phone');
+      formOpen=true;metric('callback_click');$('#call').innerHTML=callArea();mountProject();focus('#phone');
     }else if(a==='cancel'){
-      formOpen=false;problem='';$('#phone').value='';$('#call').innerHTML=callArea();focus('[data-action=open]');
+      formOpen=false;problem='';$('#phone').value='';$('#call').innerHTML=callArea();mountProject();focus('[data-action=open]');
     }
   });
   document.addEventListener('input',e=>{
@@ -290,6 +299,7 @@
       s[el.id]=el.id==='floor'?Number(el.value):el.value==='true';remember();return;
     }
     if(el.type!=='radio'&&el.type!=='checkbox')return;
+    if(!Object.hasOwn(M.choices,el.name)&&!['work','screen'].includes(el.name))return;
     if(el.type==='checkbox')s[el.value]=el.checked;else s[el.name]=el.value;
     M.normalise(s);remember();
     if(['shutter','ventilation','screen','building'].includes(el.name)){

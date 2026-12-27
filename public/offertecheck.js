@@ -5,6 +5,7 @@
   const status=document.querySelector('#oc-form-status');
   const button=form.querySelector('button[type=submit]');
   const originalLabel=button.textContent;
+  let project;if(window.RSProject){const holder=document.createElement('div');button.before(holder);project=window.RSProject.mount(holder,{checked:false})}
   const key='rs-offertecheck-request-v1';
   const uuidPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   // Only an opaque request identifier is stored. No contact data or documents.
@@ -45,6 +46,7 @@
     const body={request_id:requestId,kind:'proposal',language:document.documentElement.lang.slice(0,2),
       name:input.name,postcode:input.postcode,email:input.email};
     for(const k of ['phone','wish']) if(input[k]) body[k]=input[k];
+    const context=project?.value();if(context)body.project_context=context;
     busy=true;form.setAttribute('aria-busy','true');button.disabled=true;button.textContent=form.dataset.loading;
     show('loading',form.dataset.loading);
     const ctrl=new AbortController();
@@ -55,7 +57,7 @@
       if(!response.ok) throw Error('unconfirmed');
       const result=await response.json();
       if(result?.ok!==true||result?.received!==true||result?.request_id!==requestId) throw Error('unconfirmed');
-      completed=true;fields.forEach(k=>{form.elements[k].readOnly=true});
+      completed=true;project?.lock();fields.forEach(k=>{form.elements[k].readOnly=true});
       show('success',form.dataset.success);
     } catch {show('error',form.dataset.error)}
     finally {

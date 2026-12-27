@@ -41,6 +41,9 @@ function recommend(a){
  const reasons=[],options=[],checks=[];
  const add=(arr,...keys)=>keys.forEach(k=>{if(k&&!arr.includes(k))arr.push(k)});
  add(reasons,profile===82?(get('works')==='newbuild'?'newbuild':get('works')==='full'?'full':'wellInsulated'):profile===70?'budget':profile===76?'balance':null);
+ if(wants(a,'cold'))add(reasons,'coldReason');
+ if(wants(a,'energy'))add(reasons,'energyReason');
+ if(wants(a,'noise'))add(reasons,'noiseReason');
  if(get('house')==='apartment')add(checks,'apartment');
  if(get('house')==='rijwoning'&&wants(a,'noise'))add(checks,'streetAndRear');
  if(['halfopen','open'].includes(get('house'))&&(wants(a,'noise')||wants(a,'heat')))add(checks,'exposedFacades');

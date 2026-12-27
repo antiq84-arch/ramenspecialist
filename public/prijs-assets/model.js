@@ -59,6 +59,15 @@
         ventilation_type:s.ventilation,ventilation_quantity:s.ventilationQty},
       manual_review:s.difficult_access||s.extra_work};
   }
+  function comparisonPayloads(s,lang,session,ids){
+    return ['budget','optimal'].map((profile,i)=>payload({...s,profile},lang,session,ids[i]));
+  }
+  function comparisonResults(data,vat){
+    if(!Array.isArray(data)||data.length!==2)throw Error('invalid_price');
+    const [budget,optimal]=data.map(x=>readPrice(x,vat));
+    if(budget.id===optimal.id)throw Error('invalid_price');
+    return {budget,optimal,id:budget.id,low:Math.min(budget.low,optimal.low),high:Math.max(budget.high,optimal.high),review:budget.review||optimal.review};
+  }
   function readPrice(data,vat) {
     function amount(v) {
       return (typeof v==='number'||(typeof v==='string'&&/^\d+(?:\.\d+)?$/.test(v.trim())))&&
@@ -107,7 +116,7 @@
     }
     return Object.freeze(detail);
   }
-  const api={products,choices,quantityKeys,fresh,count,limits,enabled,normalise,draft,postcodeOK,payload,readPrice,validPhone,channel,metric,channels};
+  const api={products,choices,quantityKeys,fresh,count,limits,enabled,normalise,draft,postcodeOK,payload,readPrice,comparisonPayloads,comparisonResults,validPhone,channel,metric,channels};
   if(typeof module==='object'&&module.exports) module.exports=api;
   else root.SPModel=Object.freeze(api);
 })(globalThis);

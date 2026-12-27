@@ -83,9 +83,9 @@ SNIPPETS = {
         "Already have window and door quotes? Discuss technical choices, fitting and your requirements for a RamenSpecialist proposal.",
     ),
     "configurator": (
-        "Stel uw PVC-ramen per kamer samen, kies opties en bewaar uw ontwerp zonder prijsberekening.",
-        "Composez vos fenêtres en PVC pièce par pièce, choisissez les options et enregistrez votre projet sans calcul de prix.",
-        "Plan PVC windows room by room, choose options and save your design without a price calculation.",
+        "We werken aan een gedetailleerde configurator waarmee u later ramen per ruimte kunt samenstellen. Voorlopig helpen we u verder met raamadvies of een richtprijs.",
+        "Nous préparons un configurateur détaillé pour composer vos châssis pièce par pièce. En attendant, utilisez le conseil ou demandez une estimation.",
+        "We are developing a detailed planner for configuring windows room by room. In the meantime, get window advice or an indicative price.",
     ),
     "privacy": (
         "Privacy-informatie van RamenSpecialist.",
@@ -110,9 +110,9 @@ TITLES = {
         "Window and door price estimate | RamenSpecialist",
     ),
     "configurator": (
-        "PVC-raamconfigurator | RamenSpecialist",
-        "Configurateur de fenêtres en PVC | RamenSpecialist",
-        "PVC window planner | RamenSpecialist",
+        "Raamconfigurator in ontwikkeling | RamenSpecialist",
+        "Configurateur en développement | RamenSpecialist",
+        "Window planner in development | RamenSpecialist",
     ),
 }
 # Include current production URLs and routes from previously developed localization map.

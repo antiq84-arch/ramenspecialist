@@ -1,0 +1,8 @@
+# v8 — connected customer journey, not a live release
+Base: verified v7 7591cabc45301d5d4f43e41f286aa2a6bd2ecc0f.
+- Existing estimate parameters and pricing contract stay unchanged. No tier selector before price. Send two parameter-only calculation requests under one session with distinct request IDs; show both valid results and combined envelope only after both succeed. No assumed 20% spread. No prices hardcoded in production. Fixture prices are preview-only.
+- Draft and advice answers are kept in sessionStorage without phone, name, postcode, email, exact address, documents or prices. Offer review/optional attachment on forms; no auto-submission. Anonymous metrics never include context. Server validates exact context shape.
+- Callback request carries both calculation IDs. The new n8n intake must retrieve both trusted unexpired calculations and verify the same session and matching parameters except profile; use durable idempotency as in release-gates.md. No n8n connection yet.
+- OfferteCheck: five main topics, technical details collapsible, illustrative comparison marked as example. Email-first until secure upload is ready, noindex retained. Main goal is a RamenSpecialist proposal.
+- Public configurator status page is noindex; standalone prototype is under internal/configurator, never in the public directory.
+- Before a real launch: compare supplier options with identical dimensions and scope (70/76, double/triple glazing, colour, shutters, screens, vents); validate the pricing engine against expected actual offers; decide the range policy separately. No production deploy, no order/quote submission to supplier.

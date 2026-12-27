@@ -1,4 +1,5 @@
-window.SPWords={
+(function(root){
+root.SPWords={
   "nl": {
     "lang": "Taal",
     "progress": "Voortgang",
@@ -117,7 +118,12 @@ window.SPWords={
     "selected": "Gekozen",
     "size": "Richtmaat",
     "details": "Projectgegevens",
-    "own": "Mijn selectie"
+    "own": "Mijn selectie",
+    "compareTitle": "Twee uitvoeringen, één berekening",
+    "compareHelp": "We berekenen beide profielen met hetzelfde glas en dezelfde gekozen opties. De uiteindelijke prijs hangt af van uw definitieve keuzes en de opmeting.",
+    "budgetDescription": "70 mm PVC · een prijsbewuste keuze.",
+    "optimalDescription": "76 mm PVC · extra isolatiemogelijkheden.",
+    "savePrice": "Bewaar als PDF"
   },
   "fr": {
     "lang": "Langue",
@@ -237,7 +243,12 @@ window.SPWords={
     "selected": "Sélection",
     "size": "Dimensions indicatives",
     "details": "Détails du projet",
-    "own": "Ma sélection"
+    "own": "Ma sélection",
+    "compareTitle": "Deux finitions, un seul calcul",
+    "compareHelp": "Nous calculons les deux profilés avec le même vitrage et les mêmes options choisies. Le prix définitif dépend de vos choix et du mesurage.",
+    "budgetDescription": "PVC 70 mm · un choix économique.",
+    "optimalDescription": "PVC 76 mm · davantage de possibilités d’isolation.",
+    "savePrice": "Enregistrer en PDF"
   },
   "en": {
     "lang": "Language",
@@ -357,6 +368,13 @@ window.SPWords={
     "selected": "Selected",
     "size": "Reference size",
     "details": "Project details",
-    "own": "My selection"
+    "own": "My selection",
+    "compareTitle": "Two specifications, one calculation",
+    "compareHelp": "We calculate both profiles using the same glazing and selected options. The final price depends on your choices and the site survey.",
+    "budgetDescription": "70 mm PVC · a budget-conscious choice.",
+    "optimalDescription": "76 mm PVC · additional insulation options.",
+    "savePrice": "Save as PDF"
   }
 };
+
+})(typeof window === "object" ? window : globalThis);

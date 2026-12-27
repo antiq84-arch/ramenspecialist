@@ -74,7 +74,7 @@ test('localized calculator, mobile & desktop, error/retry, keyboard, callback du
         hits.push({path:url.pathname,body,referer:req.headers.referer,cookie:req.headers.cookie});
         if(url.pathname==='/api/price'){
           if(failPrice){failPrice=false;res.writeHead(503).end();return}
-          return res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({ok:true,calculation_id:'qa-calculation-id',currency:'EUR',vat_rate:body.project.vat_choice==='standard_21'?.21:.06,price_low_incl_vat:1500,price_high_incl_vat:1750,placement_included:true,manual_review:false}));
+          return res.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify({ok:true,calculation_id:'qa-calculation-id-'+body.options.profile,currency:'EUR',vat_rate:body.project.vat_choice==='standard_21'?.21:.06,price_low_incl_vat:1500,price_high_incl_vat:body.options.profile==='optimal'?1950:1750,placement_included:true,manual_review:false}));
         }
         if(url.pathname==='/api/callback'){
           // Simulate a lost response after saving; second request is idempotent.
@@ -110,6 +110,7 @@ test('localized calculator, mobile & desktop, error/retry, keyboard, callback du
     assert(await page.locator('[data-product=fixed] output').textContent()==='1');
     await page.locator('[data-action=next]').click();
     assert.equal(await page.locator('#phone').count(),0);
+    assert.equal(await page.locator('[name=profile]').count(),0);
     await page.locator('#glazing_triple').check();
     await page.locator('[data-action=next]').click();
     await page.locator('[data-action=next]').click();
@@ -125,7 +126,8 @@ test('localized calculator, mobile & desktop, error/retry, keyboard, callback du
     assert.match(await page.locator('.range').textContent(),/1.?500/);
     assert.equal(await page.locator('#phone').count(),0);
     assert(!hits.some(x=>x.path==='/api/callback'));
-    assert.equal(hits.filter(x=>x.path==='/api/price').length,2);
+    assert.equal(hits.filter(x=>x.path==='/api/price').length,4);
+    assert.equal(await page.locator('.price-variant').count(),2);
     assert.equal(hits.filter(x=>x.path==='/api/price')[0].body.project.postcode,'2070');
     assert.equal(hits.filter(x=>x.path==='/api/price')[0].body.options.glazing,'triple');
     await page.locator('[data-action=open]').click();
